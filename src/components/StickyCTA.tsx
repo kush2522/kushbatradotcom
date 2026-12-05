@@ -14,7 +14,7 @@ export default function StickyCTA() {
       <Link
         href="/contact#proposal"
         onClick={() => track("cta_click", { from: "sticky_mobile" })}
-        className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-violet px-5 py-3 text-sm font-medium text-ink-950"
+        className="btn btn-lg btn-primary w-full"
       >
         <CalendarDays size={16} /> Get a proposal in 48 hours
       </Link>

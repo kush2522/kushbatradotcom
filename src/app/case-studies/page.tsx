@@ -5,6 +5,7 @@ import BookCTA from "@/components/BookCTA";
 import { caseStudies } from "@/data/consulting";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/case-studies" },
   title: "Case Studies",
   description:
     "Enterprise GenAI outcomes: AI coding agents for 30,000+ engineers, AI code review across 50,000+ repos, agentic RAG across 70+ platforms, and $1.8M/month cloud savings.",

@@ -8,6 +8,7 @@ import { offerings, packages, productBySlug } from "@/data/products";
 import { contactHref } from "@/data/topics";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/offerings" },
   title: "Offerings",
   description:
     "Technology strategy, agentic ecosystem, software factory and DevOps, cloud, data platforms, AI governance and managed engineering, each with a demo.",
@@ -42,14 +43,14 @@ export default function OfferingsPage() {
                   <Link
                     key={p!.slug}
                     href={`/products/${p!.slug}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-violet px-5 py-2.5 text-sm font-medium text-ink-950 hover:scale-[1.02] transition-transform w-fit"
+                    className="btn btn-primary w-fit"
                   >
                     <PlayCircle size={16} /> {p!.name}
                   </Link>
                 ))}
                 <Link
                   href={contactHref(o.walkthroughTopic)}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm text-mist-200 hover:bg-white/5 transition-colors w-fit"
+                  className="btn btn-secondary w-fit"
                 >
                   <CalendarDays size={16} /> {demos.length ? "Book a guided walkthrough" : "Book a live walkthrough"}
                 </Link>
@@ -73,7 +74,7 @@ export default function OfferingsPage() {
                   <li key={x} className="flex gap-2"><span className="text-accent-cyan">•</span>{x}</li>
                 ))}
               </ul>
-              <Link href={contactHref(k.topic)} className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-mist-200 hover:bg-white/5 transition-colors">
+              <Link href={contactHref(k.topic)} className="mt-6 btn btn-secondary">
                 Get a proposal
               </Link>
             </div>

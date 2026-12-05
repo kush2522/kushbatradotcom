@@ -5,6 +5,7 @@ import PageHeader from "@/components/PageHeader";
 import { blogPosts } from "@/data/blog";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: "Insights",
   description:
     "Field notes on rolling out AI coding agents, agentic RAG, AI code review, MCP security and LLM cost control in the enterprise.",
@@ -40,7 +41,7 @@ export default function BlogPage() {
             <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-mist-400">
               <span className="flex items-center gap-1.5">
                 <Calendar size={13} />
-                {new Date(post.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+                {new Date(post.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}
               </span>
               <span className="flex items-center gap-1.5">
                 <Clock size={13} /> {post.readTime}

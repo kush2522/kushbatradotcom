@@ -5,6 +5,7 @@ import BookCTA from "@/components/BookCTA";
 import { trainingFormats, trainingPrograms } from "@/data/consulting";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/training" },
   title: "GenAI Training & Workshops",
   description:
     "Hands-on corporate training on AI coding agents (Claude Code, Codex, Cursor), production RAG and agents, GenAI leadership and secure AI.",

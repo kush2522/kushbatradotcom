@@ -84,7 +84,7 @@ export default function ContactForm() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track("book_call_click", { from: "form_success" })}
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-violet px-6 py-3 text-sm font-medium text-ink-950 hover:scale-[1.03] transition-transform"
+          className="mt-5 btn btn-lg btn-primary"
         >
           <CalendarDays size={16} /> Book a call
         </a>
@@ -160,7 +160,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-violet px-6 py-3 text-sm font-medium text-ink-950 hover:scale-[1.03] transition-transform disabled:opacity-60"
+        className="btn btn-lg btn-primary disabled:opacity-60"
       >
         <Send size={15} /> {status === "sending" ? "Sending…" : "Request my proposal"}
       </button>

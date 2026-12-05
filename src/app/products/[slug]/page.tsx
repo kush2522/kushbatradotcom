@@ -18,7 +18,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = productBySlug(slug);
   if (!p) return {};
-  return { title: `${p.name} — ${p.tagline}`, description: p.summary };
+  return { title: `${p.name} — ${p.tagline}`, description: p.summary, alternates: { canonical: `/products/${p.slug}` } };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -41,21 +41,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             href={p.demoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-violet px-5 py-2.5 font-medium text-ink-950 hover:scale-[1.03] transition-transform"
+            className="btn btn-primary"
           >
             <PlayCircle size={16} /> Open live demo
           </a>
           {p.status === "Sign-in required" && (
             <Link
               href={contactHref("Product demo or access request")}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-mist-200 hover:bg-white/5 transition-colors"
+              className="btn btn-secondary"
             >
               Request access
             </Link>
           )}
           <Link
             href="#docs"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-mist-200 hover:bg-white/5 transition-colors"
+            className="btn btn-secondary"
           >
             <BookOpen size={16} /> Documentation
           </Link>

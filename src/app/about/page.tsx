@@ -6,6 +6,7 @@ import Recognition from "@/components/Recognition";
 import BookCTA from "@/components/BookCTA";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description:
     "Kush Batra — former Director of Generative AI & Engineering at Capital One, now an independent enterprise GenAI advisor and trainer based in Bengaluru.",

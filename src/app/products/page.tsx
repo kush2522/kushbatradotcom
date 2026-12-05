@@ -5,6 +5,7 @@ import BookCTA from "@/components/BookCTA";
 import { products } from "@/data/products";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/products" },
   title: "Products",
   description:
     "Live products built by Kush Batra: Software Factory, AI Coding Tools, Brain and Recruova. Each with a demo, documentation and summary.",

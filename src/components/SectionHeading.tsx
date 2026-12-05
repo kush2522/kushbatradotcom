@@ -1,33 +1,33 @@
-"use client";
-
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 export default function SectionHeading({
   eyebrow,
   title,
   description,
+  link,
+  className = "mb-12",
 }: {
   eyebrow: string;
   title: string;
   description?: string;
+  link?: { href: string; label: string };
+  className?: string;
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      className="max-w-2xl mb-14"
-    >
-      <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent-cyan">
-        {eyebrow}
-      </span>
-      <h2 className="mt-3 font-display text-3xl sm:text-4xl text-mist-100 font-medium tracking-tight">
-        {title}
-      </h2>
-      {description && (
-        <p className="mt-4 text-mist-400 leading-relaxed">{description}</p>
+    <div className={`flex flex-wrap items-end justify-between gap-6 ${className}`}>
+      <div className="max-w-2xl">
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 className="mt-4 font-display text-3xl sm:text-[2.6rem] leading-[1.1] text-mist-100 font-medium tracking-[-0.02em]">
+          {title}
+        </h2>
+        {description && <p className="mt-4 text-mist-400 leading-relaxed">{description}</p>}
+      </div>
+      {link && (
+        <Link href={link.href} className="link-arrow">
+          {link.label} <ArrowUpRight size={15} />
+        </Link>
       )}
-    </motion.div>
+    </div>
   );
 }

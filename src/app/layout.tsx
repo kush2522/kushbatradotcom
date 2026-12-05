@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StickyCTA from "@/components/StickyCTA";
+import MotionProvider from "@/components/MotionProvider";
 import { Analytics } from "@vercel/analytics/next";
 import { profile } from "@/data/profile";
 
@@ -52,6 +53,13 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image", title: siteTitle, description: siteDescription },
+  authors: [{ name: profile.name, url: profile.siteUrl }],
+  creator: profile.name,
+};
+
+export const viewport: Viewport = {
+  themeColor: "#06070a",
+  colorScheme: "dark",
 };
 
 const jsonLd = {
@@ -68,6 +76,8 @@ const jsonLd = {
     name: profile.name,
     jobTitle: profile.title,
     sameAs: [profile.linkedin],
+    alumniOf: ["Capital One", "Paytm", "Mobileum", "Ericsson"],
+    knowsAbout: ["Generative AI", "AI coding agents", "Retrieval-augmented generation", "AI governance", "Platform engineering", "FinOps"],
   },
   serviceType: [
     "Generative AI consulting",
@@ -92,9 +102,17 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <div className="noise-overlay fixed inset-0 pointer-events-none z-0" />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn btn-primary"
+        >
+          Skip to content
+        </a>
+        <div aria-hidden className="noise-overlay fixed inset-0 pointer-events-none z-0" />
         <Navbar />
-        <main className="flex-1 relative z-10">{children}</main>
+        <main id="main" className="flex-1 relative z-10">
+          <MotionProvider>{children}</MotionProvider>
+        </main>
         <Footer />
         <StickyCTA />
         <Analytics />

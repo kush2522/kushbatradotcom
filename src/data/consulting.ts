@@ -306,7 +306,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "ai-coding-agents-at-a-bank",
-    client: "Top-10 US bank (Capital One)",
+    client: "Capital One",
     title: "AI coding agents for 30,000+ engineers, inside a regulated bank",
     metric: "30,000+",
     metricLabel: "users on Claude Code, Codex, Cowork & Windsurf",
@@ -327,7 +327,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ai-code-review-platform",
-    client: "Top-10 US bank (Capital One)",
+    client: "Capital One",
     title: "An agentic code reviewer across 50,000+ repositories",
     metric: "< $4",
     metricLabel: "median cost per reviewed PR at 350K+ PRs / month",
@@ -348,7 +348,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "dex-agentic-rag",
-    client: "Top-10 US bank (Capital One)",
+    client: "Capital One",
     title: "DeX: an agentic RAG assistant that knows when not to answer",
     metric: "80%",
     metricLabel: "of repeated support queries resolved",

@@ -7,6 +7,7 @@ import { profile } from "@/data/profile";
 import { BOOKING_URL, calendarInviteUrl, faqs } from "@/data/consulting";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact & Book a Call",
   description: "Book a free 30-minute call with Kush Batra, or get in touch by email, phone or WhatsApp.",
 };
@@ -19,8 +20,19 @@ export default function ContactPage() {
     { icon: Linkedin, label: "LinkedIn", value: "in/kush-batra", href: profile.linkedin },
   ];
 
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <PageHeader
         eyebrow="Contact"
         title="Get a scoped proposal in 48 hours."
@@ -50,7 +62,7 @@ export default function ContactPage() {
                   href={BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-violet px-6 py-3 text-sm font-medium text-ink-950 hover:scale-[1.03] transition-transform"
+                  className="btn btn-lg btn-primary"
                 >
                   <CalendarDays size={16} /> Open booking page
                 </a>
@@ -61,8 +73,8 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className={
                   BOOKING_URL
-                    ? "inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm text-mist-200 hover:bg-white/5 transition-colors"
-                    : "inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-violet px-6 py-3 text-sm font-medium text-ink-950 hover:scale-[1.03] transition-transform"
+                    ? "btn btn-lg btn-secondary"
+                    : "btn btn-lg btn-primary"
                 }
               >
                 <CalendarPlus size={16} /> Send a Google Calendar invite

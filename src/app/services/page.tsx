@@ -7,6 +7,7 @@ import BookCTA from "@/components/BookCTA";
 import { engagementModels, services } from "@/data/consulting";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
   title: "GenAI Consulting Services",
   description:
     "AI coding agents rollout, GenAI strategy and architecture, agentic RAG platforms, AI governance and fractional AI engineering leadership.",
