@@ -47,3 +47,15 @@ Visit http://localhost:3000.
 - Point the domain's DNS to Vercel per their custom-domain instructions (two CNAME/A records).
 
 Note: Vercel's Hobby tier is for non-commercial use. A consulting site that sells services should run on Vercel Pro.
+
+## Forge demo sites (`/website/<slug>`)
+
+Demo websites built by the Forge framework (the `websitebuilder` repo) are published at
+`https://www.kushbatra.com/website/<slug>/` **without touching `main`**:
+
+- Each demo is pushed to its own branch `website/<slug>`. Its static files live in `public/website/<slug>/` and its source in `websites/<slug>/`.
+- Vercel builds the branch as a preview with a stable alias, `kushbatradotcom-git-website-<slug>-kush2522.vercel.app`.
+- In production, `src/middleware.ts` proxies `/website/<slug>/*` to that alias and adds `X-Robots-Tag: noindex`.
+- `next.config.mjs` rewrites map clean URLs (`/website/<slug>/about`) to their `index.html`.
+
+One-time setup: Vercel → Project → Settings → Deployment Protection → enable **Protection Bypass for Automation**, then redeploy production. This lets the proxy reach protected previews. Removing a demo means deleting its branch.
