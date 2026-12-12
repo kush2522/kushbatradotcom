@@ -1,0 +1,55 @@
+---
+// Indicative "from" prices for one route. Server-renders the approved rate table (empty until the pricing team
+// publishes); the client re-renders from the browser rate store so admin edits and sample mode show instantly.
+import { fromPrice, INDICATIVE_LABEL, type CountryId, type ServiceId } from "../lib/pricing";
+import { bundledApproved } from "../lib/rate-store";
+import { SERVICE_LABELS, SERVICE_FORMAT, url } from "../lib/catalog";
+interface Props { origin: CountryId; destination: CountryId; services: ServiceId[] }
+const { origin, destination, services } = Astro.props;
+const rows = services.map((s) => ({ s, p: fromPrice(bundledApproved, origin, destination, s) }));
+const anyPrice = rows.some((r) => r.p);
+---
+<div class="price-table" data-price-table data-o={origin} data-d={destination} data-services={services.join(",")}>
+  <p class="label-indicative"><b>{INDICATIVE_LABEL}</b></p>
+  <div class="notice notice-warn" data-pt-sample hidden><p>Sample rates for demonstration. These are not company rates.</p></div>
+  <table class="data stack">
+    <caption class="visually-hidden">Indicative prices by service</caption>
+    <thead><tr><th>Service</th><th>Pricing basis</th><th class="n">Indicative price</th><th>Transit</th></tr></thead>
+    <tbody>
+      {rows.map(({ s, p }) => (
+        <tr data-s={s}>
+          <td data-label="Service"><a href={url(`pricing-calculator?from=${origin}&to=${destination}&service=${s}`)}>{SERVICE_LABELS[s]}</a></td>
+          <td data-label="Basis">{SERVICE_FORMAT[s]}</td>
+          <td data-label="Price" class="n" data-price>{p ? p.text : "Quoted individually"}</td>
+          <td data-label="Transit" data-transit>Confirmed with quote</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="small muted" data-pt-empty hidden={anyPrice}>Rates for this route are quoted individually while the pricing team publishes the current rate sheet. <a href={url(`quote?from=${origin}&to=${destination}`)}>Request a quote</a> or <a href={url(`pricing-calculator?from=${origin}&to=${destination}`)}>open the calculator</a>.</p>
+</div>
+<script>
+  import { fromPrice, findLane, type CountryId, type ServiceId } from "../lib/pricing";
+  import { activeTable } from "../lib/rate-store";
+  const run = () => document.querySelectorAll<HTMLElement>("[data-price-table]").forEach((el) => {
+    const { table, allowSample } = activeTable();
+    const o = el.dataset.o as CountryId, d = el.dataset.d as CountryId;
+    let any = false, sample = false;
+    el.querySelectorAll<HTMLTableRowElement>("tr[data-s]").forEach((tr) => {
+      const s = tr.dataset.s as ServiceId;
+      const p = fromPrice(table, o, d, s, allowSample);
+      const lane = findLane(table, { origin: o, destination: d, service: s }, allowSample);
+      tr.querySelector("[data-price]")!.textContent = p ? p.text : "Quoted individually";
+      tr.querySelector("[data-transit]")!.textContent = !("kind" in lane) && lane.transitDays ? `${lane.transitDays.min}–${lane.transitDays.max} days` : "Confirmed with quote";
+      if (p) { any = true; sample ||= p.sample; }
+    });
+    (el.querySelector("[data-pt-empty]") as HTMLElement).hidden = any;
+    (el.querySelector("[data-pt-sample]") as HTMLElement).hidden = !sample;
+  });
+  run(); addEventListener("rates-changed", run); addEventListener("storage", run);
+</script>
+<style>
+  .price-table .label-indicative { color: var(--maroon-700); margin-bottom: var(--space-3); }
+  .price-table .notice { margin-bottom: var(--space-3); }
+  [data-pt-empty] { margin-top: var(--space-3); }
+</style>

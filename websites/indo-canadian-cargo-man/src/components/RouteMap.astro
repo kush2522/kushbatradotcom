@@ -1,0 +1,54 @@
+---
+import { HUBS, arcPath, landDots } from "../lib/hubs";
+import { COUNTRY_ORDER } from "../lib/catalog";
+import type { CountryId } from "../lib/pricing";
+interface Props { tone?: "deep" | "light"; route?: [CountryId, CountryId]; animate?: boolean; class?: string }
+const { tone = "light", route, animate = false, class: cls } = Astro.props;
+const dots = landDots();
+const show: CountryId[] = route ? [route[0], route[1]] : COUNTRY_ORDER;
+const hubs = show.flatMap((c) => (route ? [HUBS[c][0]] : HUBS[c]));
+const pairs: { d: string; sea: boolean; hi: boolean }[] = [];
+if (route) {
+  pairs.push({ d: arcPath(HUBS[route[0]][0], HUBS[route[1]][0]), sea: false, hi: true });
+} else {
+  const P = (c: CountryId, i = 0) => HUBS[c][i];
+  pairs.push(
+    { d: arcPath(P("canada"), P("india")), sea: false, hi: true },
+    { d: arcPath(P("canada"), P("dubai")), sea: false, hi: false },
+    { d: arcPath(P("usa"), P("india", 1)), sea: true, hi: false },
+    { d: arcPath(P("usa"), P("dubai")), sea: true, hi: false },
+    { d: arcPath(P("canada", 1), P("usa")), sea: false, hi: false },
+    { d: arcPath(P("dubai"), P("india", 1)), sea: true, hi: false },
+  );
+}
+const deep = tone === "deep";
+---
+<svg class:list={["route-map", cls, { deep, animate }]} viewBox="0 0 1200 560" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
+  <path d={dots} class="land" />
+  {pairs.map((p) => <path d={p.d} class:list={["arc", { sea: p.sea, hi: p.hi }]} pathLength="1" />)}
+  {hubs.map((h) => (
+    <g class="hub">
+      <circle cx={h.x} cy={h.y} r="9" class="ring" />
+      <circle cx={h.x} cy={h.y} r="4" class="dot" />
+      <text x={h.x + 14} y={h.y + (h.code === "BOM" ? 18 : -10)} class="lbl">{h.code} {h.city.toUpperCase()}</text>
+    </g>
+  ))}
+</svg>
+<style>
+  .route-map { width: 100%; height: auto; aspect-ratio: 1200 / 560; }
+  .land { fill: var(--stone-200); }
+  .deep .land { fill: var(--maroon-300); opacity: 0.35; }
+  .arc { fill: none; stroke: var(--maroon-300); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .arc.sea { stroke-dasharray: 0.004 0.012; }
+  .arc.hi { stroke: var(--maroon-700); stroke-width: 2.25; }
+  .deep .arc { stroke: rgb(255 255 255 / 0.55); }
+  .deep .arc.hi { stroke: #fff; }
+  .ring { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+  .deep .ring { stroke: rgb(255 255 255 / 0.5); }
+  .dot { fill: var(--red-600); }
+  .lbl { font-family: var(--font-mono); font-size: 15px; font-weight: 500; letter-spacing: 0.06em; fill: var(--ink-900); }
+  .deep .lbl { fill: #fff; }
+  .animate .arc.hi { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--dur-draw) var(--ease-in-out) 300ms forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .animate .arc.hi { stroke-dashoffset: 0; animation: none; } }
+</style>

@@ -1,0 +1,81 @@
+{
+  "officialWebsite": "https://www.indocanadiancargoman.com/",
+  "nameAsUsed": "Indo-Canadian Cargo Man (the personal brand of Ish Chowdhry; the site footer copyright reads \"IshStrategix\")",
+  "tagline": "Driving growth through global trade, investments, and Non-Resident Indian (NRI) investment opportunities in India.",
+  "about": "Ish Chowdhry is an Indian-born Canadian logistics and trade advisor who presents himself as the \"Indo-Canadian Cargo Man\". He reports 20+ years of experience in logistics, supply chain, cargo, relocation and investment strategy, plus aviation logistics experience at airports in Delhi, Hyderabad, the Maldives and Turkey. He advises on India–Canada cargo, freight strategy, cross-border trade and NRI investment (all self-reported on the official site).",
+  "founded": "",
+  "services": [
+    "International cargo services (air cargo, sea freight, international shipment coordination)",
+    "Commercial cargo solutions (cargo planning, transportation)",
+    "Cross-border logistics (India, Canada, international)",
+    "Import and export support (documentation and customs process guidance)",
+    "Customs clearance",
+    "Relocation assistance (families, students, professionals, businesses)",
+    "Supply chain coordination",
+    "Corporate / commercial relocation support",
+    "Logistics and trade consulting (cargo and freight strategy, global trade compliance, supply chain optimisation)",
+    "Non-logistics services also listed: NRI investment support, real estate opportunities in India, Indian stock market insights"
+  ],
+  "routesServed": [
+    "India <-> Canada (primary focus across the site)",
+    "Countries stated as operating markets: India, Canada, United Arab Emirates (Dubai), United States"
+  ],
+  "offices": [
+    {
+      "country": "India",
+      "city": "Gurgaon (Gurugram)",
+      "address": "",
+      "phone": "",
+      "email": "",
+      "hours": "",
+      "type": "unknown",
+      "source": "https://www.indocanadiancargoman.com/"
+    },
+    {
+      "country": "Canada",
+      "city": "",
+      "address": "",
+      "phone": "",
+      "email": "",
+      "hours": "",
+      "type": "unknown",
+      "source": "https://www.indocanadiancargoman.com/"
+    }
+  ],
+  "phones": [],
+  "whatsapp": "",
+  "emails": [
+    "IshStrategix@gmail.com"
+  ],
+  "socials": [
+    { "label": "LinkedIn (Ish Chowdhry, linked from the official site)", "url": "https://www.linkedin.com/in/ishchowdhry/" },
+    { "label": "Substack (linked from the official site as \"From Our Substack\"; author shown as Deepak)", "url": "https://deepak373208.substack.com/" }
+  ],
+  "logoUrl": "https://www.indocanadiancargoman.com/assets/img/cargoman.png",
+  "notes": [
+    "POSITIONING GAP (blocker for copy): the official site is a personal advisory and consulting brand (Ish Chowdhry / IshStrategix), not an operating carrier with four offices. The brief's line \"One Partner. Every Shipment. Across Every Border.\" and the four-office model do not appear on the site. The client must confirm the business model, legal entity name and offices before publication.",
+    "The site lists its location as \"Canada and Gurgaon India\" with no street address. The Canadian city is not stated.",
+    "Phone numbers on the site look like template placeholders and are NOT used: the displayed '+888 (555) 546-33' is not a valid number, its tel: link points to a different number (+18008543680), and the header block shows '+11002345909'. No verified phone exists.",
+    "The address '66 Broklyant,Road 1240 Canada' (contact page and footer) looks like template filler and is NOT used. The header block also shows template filler ('Main Street, Melbourne, Australia', 'info@example.com', 'Mod-friday, 09am -05pm').",
+    "The WhatsApp and Facebook/Twitter/YouTube icons on the site link to '#'. No verified WhatsApp number or social accounts beyond LinkedIn exist.",
+    "The testimonials on the home page (generic names that praise 'AI-driven services') and the media page (Financial Times, Davos, Bloomberg, 'Singapore Office Opening') appear to be theme template content. Do NOT reuse them as reviews or press.",
+    "These claims are self-reported and unverified, so don't publish them as stats without client proof: '98% Client Satisfaction', '4.8 / 1200+ Clients Rating', '30 mn USD revenue targets', 'Meet With ICIC Bank International Banking Partner', '50+ Countries Covered'.",
+    "These affiliations are self-reported (verify before use): BNI (Business Network International) and Pacific Foundation of Canada (advisory involvement). He also claims CFP and CTA certifications.",
+    "Existing insight articles on the site, useful as blog-topic signals: Incoterms for India–Canada traders, NRI property buying questions, pharma logistics India–Canada, exporting Indian food to Canada.",
+    "No Google Business Profile, directory listing or registered company record was found for 'Indo Canadian Cargo Man' or its spelling variants (searched 2026-12-12). Exact-phrase web searches return only unrelated 'Indo-Canadian' news.",
+    "Similarly named businesses must not be conflated: Cargojet (Ajay Virmani) and 'Indocanada Marketig Inc.' (Thornhill, Panjiva) are unrelated.",
+    "Technical snapshot of the official site: Apache, no XML sitemap (404), no canonical, no JSON-LD. site-audit score 43/100."
+  ],
+  "sources": [
+    "https://www.indocanadiancargoman.com/",
+    "https://www.indocanadiancargoman.com/about",
+    "https://www.indocanadiancargoman.com/contact",
+    "https://www.indocanadiancargoman.com/services",
+    "https://www.indocanadiancargoman.com/worldwide-moving",
+    "https://www.indocanadiancargoman.com/media",
+    "https://www.indocanadiancargoman.com/insights/",
+    "https://www.indocanadiancargoman.com/assets/img/cargoman.png",
+    "https://www.linkedin.com/in/ishchowdhry/",
+    "https://deepak373208.substack.com/"
+  ]
+}

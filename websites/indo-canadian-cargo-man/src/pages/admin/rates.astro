@@ -1,0 +1,361 @@
+---
+import Base from "../../layouts/Base.astro";
+import { COUNTRY_ORDER, COUNTRY_NAMES, SERVICE_LABELS, SERVICE_ORDER } from "../../lib/catalog";
+---
+<Base title="Rate admin (demo) | Indo Canadian Cargo Man" description="Browser-local rate table editor for the Indo Canadian Cargo Man website demo." path="/admin/rates" bar={false}>
+  <div class="theme-ink admin-top">
+    <div class="container row admin-bar">
+      <div>
+        <p class="eyebrow">Pricing team</p>
+        <h1 class="admin-h1">Rate admin</h1>
+        <p class="small muted">Demo editor: changes are saved in this browser only. On the live site this is the CMS pricing database, behind sign-in.</p>
+      </div>
+      <div class="row">
+        <label class="btn btn-outline btn-sm" for="imp">Import JSON</label><input id="imp" type="file" accept="application/json" class="visually-hidden" data-import />
+        <button class="btn btn-outline btn-sm" type="button" data-export>Export JSON</button>
+        <button class="btn btn-outline btn-sm" type="button" data-load-sample>Load sample rates</button>
+        <button class="btn btn-outline btn-sm" type="button" data-reset>Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container admin">
+    <div class="notice notice-danger" role="alert" data-errors hidden></div>
+    <div class="notice notice-ok" role="status" data-toast hidden></div>
+
+    <div class="tablist" role="tablist" aria-label="Admin sections">
+      <button type="button" role="tab" aria-selected="true" aria-controls="p-lanes" id="t-lanes" data-tab>Rates by route</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="p-sur" id="t-sur" tabindex="-1" data-tab>Surcharges</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="p-fx" id="t-fx" tabindex="-1" data-tab>Currencies</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="p-leads" id="t-leads" tabindex="-1" data-tab>Leads <span class="chip chip-mute" data-lead-count>0</span></button>
+    </div>
+
+    <section role="tabpanel" id="p-lanes" aria-labelledby="t-lanes">
+      <div class="row toolbar">
+        <select class="input sm" data-f="origin" aria-label="Filter origin"><option value="">All origins</option>{COUNTRY_ORDER.map((c) => <option value={c}>{COUNTRY_NAMES[c]}</option>)}</select>
+        <select class="input sm" data-f="destination" aria-label="Filter destination"><option value="">All destinations</option>{COUNTRY_ORDER.map((c) => <option value={c}>{COUNTRY_NAMES[c]}</option>)}</select>
+        <select class="input sm" data-f="service" aria-label="Filter service"><option value="">All services</option>{SERVICE_ORDER.map((s) => <option value={s}>{SERVICE_LABELS[s]}</option>)}</select>
+        <span class="grow"></span>
+        <button class="btn btn-secondary btn-sm" type="button" data-add>Add rate row</button>
+      </div>
+      <p class="small muted" data-summary-line></p>
+      <div class="scroller">
+        <table class="data admin-table">
+          <thead><tr><th>Route</th><th>Service</th><th>Pricing</th><th>Cur.</th><th class="n">Min</th><th>Transit (days)</th><th>Valid from</th><th>Valid to</th><th>Status</th><th>On</th><th></th></tr></thead>
+          <tbody data-rows></tbody>
+        </table>
+      </div>
+      <div class="empty" data-empty hidden>
+        <h2>No rates yet</h2>
+        <p>The public calculator and route pages fall back to quote requests until rates are added here. Import your rate sheet, add a row, or load the sample rates to preview the experience.</p>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="p-sur" aria-labelledby="t-sur" hidden>
+      <p class="small muted">Fuel and other surcharges are applied on top of freight. Percentages apply to freight after the minimum charge; flat amounts are converted into the lane currency.</p>
+      <div class="scroller"><table class="data admin-table"><thead><tr><th>Label</th><th>Type</th><th class="n">Value</th><th>Cur.</th><th>Services</th><th>Origins</th><th>On</th><th></th></tr></thead><tbody data-sur></tbody></table></div>
+      <button class="btn btn-secondary btn-sm" type="button" data-add-sur>Add surcharge</button>
+    </section>
+
+    <section role="tabpanel" id="p-fx" aria-labelledby="t-fx" hidden>
+      <p class="small muted">Units per 1 USD. Used only to show indicative estimates in another currency. Leave as 0 to disable conversion into that currency.</p>
+      <div class="fx" data-fx></div>
+    </section>
+
+    <section role="tabpanel" id="p-leads" aria-labelledby="t-leads" hidden>
+      <p class="small muted">Demo lead inbox. Quote requests from this browser appear here. On the live site they go to the CRM and are routed by form type and country.</p>
+      <div class="row"><button class="btn btn-secondary btn-sm" type="button" data-csv>Export CSV</button><button class="btn btn-outline btn-sm" type="button" data-clear-leads>Clear</button></div>
+      <div class="scroller"><table class="data admin-table"><thead><tr><th>Ref</th><th>Received</th><th>Form</th><th>Route</th><th>Name</th><th>Contact</th><th>Estimate</th></tr></thead><tbody data-leads></tbody></table></div>
+    </section>
+
+    <dialog class="editor" data-editor aria-labelledby="ed-title">
+      <form method="dialog" class="ed-form" data-ed-form>
+        <h2 id="ed-title" class="h-ed">Edit rate</h2>
+        <div class="form-grid two">
+          <div class="field"><label for="e-o">Origin</label><select class="input" id="e-o" name="origin">{COUNTRY_ORDER.map((c) => <option value={c}>{COUNTRY_NAMES[c]}</option>)}</select></div>
+          <div class="field"><label for="e-d">Destination</label><select class="input" id="e-d" name="destination">{COUNTRY_ORDER.map((c) => <option value={c}>{COUNTRY_NAMES[c]}</option>)}</select></div>
+          <div class="field"><label for="e-s">Service</label><select class="input" id="e-s" name="service">{SERVICE_ORDER.map((s) => <option value={s}>{SERVICE_LABELS[s]}</option>)}</select></div>
+          <div class="field"><label for="e-c">Currency</label><select class="input" id="e-c" name="currency">{["CAD", "USD", "INR", "AED"].map((c) => <option>{c}</option>)}</select></div>
+          <div class="field"><label for="e-min">Minimum charge</label><input class="input" id="e-min" name="minCharge" type="number" step="0.01" min="0" /></div>
+          <div class="field"><label for="e-st">Status</label><select class="input" id="e-st" name="status"><option value="approved">Approved (shown publicly)</option><option value="sample">Sample (demo only)</option></select></div>
+          <div class="field"><label for="e-tmin">Transit min (days)</label><input class="input" id="e-tmin" name="tmin" type="number" min="0" /></div>
+          <div class="field"><label for="e-tmax">Transit max (days)</label><input class="input" id="e-tmax" name="tmax" type="number" min="0" /><p class="help">Leave both empty if transit is not verified.</p></div>
+          <div class="field"><label for="e-vf">Valid from</label><input class="input" id="e-vf" name="validFrom" type="date" required /></div>
+          <div class="field"><label for="e-vt">Valid to</label><input class="input" id="e-vt" name="validTo" type="date" required /></div>
+          <div class="field full"><label for="e-model">Pricing model</label>
+            <select class="input" id="e-model" name="model">
+              <option value="weight-slab">Weight slabs (courier)</option><option value="per-box">Per box</option><option value="chargeable-kg">Per chargeable kg (air)</option>
+              <option value="per-cbm">Per CBM / CFT (LCL, relocation)</option><option value="per-container">Per container (FCL)</option><option value="per-pallet">Per pallet / FTL (road)</option><option value="per-package">Per package + kg (e-commerce)</option>
+            </select></div>
+          <div class="full" data-pricing></div>
+          <div class="field full"><label for="e-inc">Included (one per line)</label><textarea class="input" id="e-inc" name="includes"></textarea></div>
+          <div class="field full"><label for="e-exc">Exclusions and additional charges (one per line)</label><textarea class="input" id="e-exc" name="exclusions"></textarea></div>
+          <label class="check full"><input type="checkbox" name="enabled" /> Enabled (uncheck to hide this price immediately when rates change)</label>
+        </div>
+        <p class="err" data-ed-err></p>
+        <div class="row ed-actions"><button class="btn" value="save" data-ed-save>Save row</button><button class="btn btn-outline" value="cancel" formnovalidate>Cancel</button></div>
+      </form>
+    </dialog>
+  </div>
+
+  <script>
+    import { validateTable, CURRENCIES, type Lane, type Pricing, type RateTable, type Surcharge, type Currency } from "../../lib/pricing";
+    import { loadTable, saveTable, resetTable, bundledSample, loadLeads, clearLeads, setSampleMode } from "../../lib/rate-store";
+    import { COUNTRY_NAMES, SERVICE_LABELS, SERVICE_ORDER, COUNTRY_ORDER, HOME_CURRENCY } from "../../lib/catalog";
+    import { routeCode } from "../../lib/hubs";
+
+    let table: RateTable = structuredClone(loadTable());
+    const q = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+    const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+    const today = new Date().toISOString().slice(0, 10);
+
+    function toast(msg: string) { const t = q("[data-toast]"); t.innerHTML = `<p>${msg}</p>`; t.hidden = false; setTimeout(() => (t.hidden = true), 4000); }
+    function commit(msg = "Saved. The calculator and route pages in this browser now use these rates.") {
+      const errors = validateTable(table);
+      const box = q("[data-errors]");
+      box.hidden = !errors.length;
+      box.innerHTML = errors.length ? `<p><b>Not saved: ${errors.length} problem${errors.length > 1 ? "s" : ""}.</b></p><ul>${errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : "";
+      if (errors.length) return;
+      table.updatedAt = today; table.updatedBy = "Rate admin (browser)";
+      saveTable(table);
+      toast(msg); renderAll();
+    }
+
+    const summary = (p: Pricing) =>
+      p.model === "weight-slab" ? `Slabs: ${p.slabs.map((s) => `≤${s.upToKg}kg ${s.rate}${s.basis === "per-kg" ? "/kg" : " flat"}`).join(" · ")}`
+      : p.model === "per-box" ? `Boxes: ${p.boxes.map((b) => `${b.id} ${b.rate}`).join(" · ")}`
+      : p.model === "chargeable-kg" ? `${p.ratePerKg}/chg kg · min ${p.minKg}kg · ÷${p.volumetricDivisor}`
+      : p.model === "per-cbm" ? `${p.ratePerCbm}/CBM · min ${p.minCbm} · max ${p.maxCbm}`
+      : p.model === "per-container" ? p.containers.map((c) => `${c.size} ${c.rate}`).join(" · ")
+      : p.model === "per-pallet" ? `${p.ratePerPallet}/pallet · FTL ${p.ftlRate ?? "quote"}`
+      : `${p.ratePerPackage}/pkg + ${p.ratePerKg}/kg`;
+
+    function renderLanes() {
+      const f = (k: string) => q<HTMLSelectElement>(`[data-f=${k}]`).value;
+      const rows = table.lanes.filter((l) => (!f("origin") || l.origin === f("origin")) && (!f("destination") || l.destination === f("destination")) && (!f("service") || l.service === f("service")));
+      q("[data-rows]").innerHTML = rows.map((l) => {
+        const expired = l.validTo < today;
+        return `<tr data-id="${esc(l.id)}" class="${l.enabled ? "" : "off"}">
+          <td class="mono">${esc(routeCode(l.origin, l.destination))}<br><span class="tiny muted">${esc(COUNTRY_NAMES[l.origin])} → ${esc(COUNTRY_NAMES[l.destination])}</span></td>
+          <td>${esc(SERVICE_LABELS[l.service])}</td>
+          <td class="tiny mono">${esc(summary(l.pricing))}</td>
+          <td class="mono">${l.currency}</td>
+          <td class="n">${l.minCharge || "—"}</td>
+          <td class="mono">${l.transitDays ? `${l.transitDays.min}–${l.transitDays.max}` : "—"}</td>
+          <td class="mono tiny">${l.validFrom}</td>
+          <td class="mono tiny">${l.validTo} ${expired ? '<span class="chip chip-danger">Expired</span>' : ""}</td>
+          <td>${l.status === "approved" ? '<span class="chip chip-ok">Approved</span>' : '<span class="chip chip-warn">Sample</span>'}</td>
+          <td><input type="checkbox" aria-label="Enabled" data-toggle ${l.enabled ? "checked" : ""}></td>
+          <td class="acts"><button type="button" class="linkbtn" data-edit>Edit</button> <button type="button" class="linkbtn" data-dup>Duplicate</button> <button type="button" class="linkbtn danger" data-del>Delete</button></td></tr>`;
+      }).join("");
+      q("[data-empty]").hidden = table.lanes.length > 0;
+      const approved = table.lanes.filter((l) => l.status === "approved" && l.enabled && l.validTo >= today).length;
+      q("[data-summary-line]").textContent = `${table.lanes.length} rate rows · ${approved} approved and live · ${rows.length} shown · last updated ${table.updatedAt || "never"}`;
+    }
+
+    function renderSur() {
+      q("[data-sur]").innerHTML = table.surcharges.map((s, i) => `<tr data-i="${i}">
+        <td><input class="input sm" data-k="label" value="${esc(s.label)}" aria-label="Label"></td>
+        <td><select class="input sm" data-k="type" aria-label="Type"><option ${s.type === "percent" ? "selected" : ""} value="percent">%</option><option ${s.type === "flat" ? "selected" : ""} value="flat">Flat</option></select></td>
+        <td class="n"><input class="input sm num-in" type="number" step="0.01" data-k="value" value="${s.value}" aria-label="Value"></td>
+        <td><select class="input sm" data-k="currency" aria-label="Currency">${CURRENCIES.map((c) => `<option ${c === s.currency ? "selected" : ""}>${c}</option>`).join("")}</select></td>
+        <td><input class="input sm" data-k="services" value="${s.services === "all" ? "all" : s.services.join(", ")}" aria-label="Services (comma separated or all)"></td>
+        <td><input class="input sm" data-k="origins" value="${s.origins === "all" ? "all" : s.origins.join(", ")}" aria-label="Origins (comma separated or all)"></td>
+        <td><input type="checkbox" data-k="enabled" ${s.enabled ? "checked" : ""} aria-label="Enabled"></td>
+        <td><button type="button" class="linkbtn danger" data-del-sur>Delete</button></td></tr>`).join("") || `<tr><td colspan="8" class="muted">No surcharges.</td></tr>`;
+    }
+
+    function renderFx() {
+      q("[data-fx]").innerHTML = CURRENCIES.map((c) => `<div class="field"><label for="fx-${c}">${c} per 1 USD</label><input class="input" id="fx-${c}" type="number" step="0.0001" min="0" value="${table.fx.perUsd[c] ?? 0}" data-fx-c="${c}" ${c === "USD" ? "readonly" : ""}></div>`).join("") +
+        `<div class="field"><label for="fx-asof">Rates as of</label><input class="input" id="fx-asof" value="${esc(table.fx.asOf)}" data-fx-asof></div><button class="btn btn-secondary btn-sm" type="button" data-fx-save>Save currencies</button>`;
+    }
+
+    function renderLeads() {
+      const leads = loadLeads();
+      q("[data-lead-count]").textContent = String(leads.length);
+      q("[data-leads]").innerHTML = leads.map((l) => `<tr><td class="mono">${esc(l.id)}</td><td class="tiny">${esc(new Date(l.at).toLocaleString())}</td><td>${esc(l.form)}</td><td>${esc(l.route)}</td><td>${esc(l.data.name)}</td><td class="tiny">${esc(l.data.email)} ${esc(l.data.phone)}</td><td class="tiny">${esc(l.estimate ?? "")}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">No requests yet. Submit a quote form or the calculator to see one here.</td></tr>`;
+    }
+    const renderAll = () => { renderLanes(); renderSur(); renderFx(); renderLeads(); };
+
+    // ---- Lane editor (dialog) ----
+    const dlg = q<HTMLDialogElement>("[data-editor]");
+    const ef = q<HTMLFormElement>("[data-ed-form]");
+    let editing: Lane | null = null;
+    const defaults: Record<Pricing["model"], Pricing> = {
+      "weight-slab": { model: "weight-slab", maxKg: 30, slabs: [{ upToKg: 0.5, rate: 0, basis: "flat" }, { upToKg: 30, rate: 0, basis: "per-kg" }] },
+      "per-box": { model: "per-box", boxes: [{ id: "small", label: "Small box (up to 10 kg)", maxKg: 10, rate: 0 }] },
+      "chargeable-kg": { model: "chargeable-kg", ratePerKg: 0, minKg: 45, volumetricDivisor: 6000, maxKg: 2000 },
+      "per-cbm": { model: "per-cbm", ratePerCbm: 0, minCbm: 1, maxCbm: 15 },
+      "per-container": { model: "per-container", containers: [{ size: "20ft", rate: 0 }, { size: "40ft", rate: 0 }] },
+      "per-pallet": { model: "per-pallet", ratePerPallet: 0, maxPallets: 12, ftlRate: null },
+      "per-package": { model: "per-package", ratePerPackage: 0, ratePerKg: 0, maxKgPerPackage: 30 },
+    };
+    const defaultModel: Record<string, Pricing["model"]> = { courier: "weight-slab", "small-package": "per-box", air: "chargeable-kg", "ocean-lcl": "per-cbm", "ocean-fcl": "per-container", relocation: "per-cbm", road: "per-pallet", ecommerce: "per-package" };
+
+    // Generic editor for the pricing object: numbers → inputs, arrays of objects → small tables with add/remove.
+    let pricing: Pricing;
+    function renderPricing() {
+      const p = pricing as unknown as Record<string, unknown>;
+      let html = `<fieldset class="pricing-box"><legend>Rates (${esc(p.model)})</legend><div class="form-grid two">`;
+      for (const [k, v] of Object.entries(p)) {
+        if (k === "model") continue;
+        if (Array.isArray(v)) {
+          const cols = Object.keys(v[0] ?? {});
+          html += `<div class="full"><p class="small"><b>${esc(k)}</b></p><table class="data mini"><thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}<th></th></tr></thead><tbody>${v.map((row: Record<string, unknown>, i: number) => `<tr>${cols.map((c) => `<td><input class="input sm" data-arr="${k}" data-i="${i}" data-c="${c}" value="${esc(row[c])}" ${typeof row[c] === "number" ? 'type="number" step="0.01"' : ""} aria-label="${esc(k)} ${i + 1} ${esc(c)}"></td>`).join("")}<td><button type="button" class="linkbtn danger" data-arr-del="${k}" data-i="${i}">Remove</button></td></tr>`).join("")}</tbody></table><button type="button" class="linkbtn" data-arr-add="${k}">+ Add ${k === "slabs" ? "slab" : k === "boxes" ? "box" : "row"}</button></div>`;
+        } else {
+          html += `<div class="field"><label>${esc(k)}<input class="input" data-key="${k}" type="number" step="0.01" value="${v ?? ""}" placeholder="${v === null ? "quote only" : ""}"></label></div>`;
+        }
+      }
+      q("[data-pricing]").innerHTML = html + "</div></fieldset>";
+    }
+    q("[data-pricing]").addEventListener("input", (e) => {
+      const t = e.target as HTMLInputElement;
+      const p = pricing as unknown as Record<string, any>;
+      if (t.dataset.key) p[t.dataset.key] = t.value === "" ? null : Number(t.value);
+      if (t.dataset.arr) { const cell = p[t.dataset.arr][Number(t.dataset.i)]; cell[t.dataset.c!] = typeof cell[t.dataset.c!] === "number" ? Number(t.value) : t.value; }
+    });
+    q("[data-pricing]").addEventListener("click", (e) => {
+      const t = e.target as HTMLElement;
+      const p = pricing as unknown as Record<string, any>;
+      if (t.dataset.arrAdd) { const arr = p[t.dataset.arrAdd]; arr.push(structuredClone(arr[arr.length - 1] ?? {})); renderPricing(); }
+      if (t.dataset.arrDel) { p[t.dataset.arrDel].splice(Number(t.dataset.i), 1); renderPricing(); }
+    });
+    (ef.elements.namedItem("model") as HTMLSelectElement).addEventListener("change", (e) => { pricing = structuredClone(defaults[(e.target as HTMLSelectElement).value as Pricing["model"]]); renderPricing(); });
+
+    function openEditor(l: Lane | null) {
+      editing = l;
+      const base: Lane = l ?? { id: "", origin: "canada", destination: "india", service: "air", currency: "CAD", pricing: structuredClone(defaults["chargeable-kg"]), minCharge: 0, transitDays: null, validFrom: today, validTo: `${new Date().getFullYear()}-12-31`, enabled: true, status: "approved", includes: [], exclusions: ["Destination duties and taxes"], notes: "" };
+      q("#ed-title").textContent = l ? "Edit rate" : "Add rate";
+      const set = (n: string, v: string) => ((ef.elements.namedItem(n) as HTMLInputElement).value = v);
+      set("origin", base.origin); set("destination", base.destination); set("service", base.service); set("currency", base.currency);
+      set("minCharge", String(base.minCharge || "")); set("status", base.status); set("tmin", base.transitDays ? String(base.transitDays.min) : ""); set("tmax", base.transitDays ? String(base.transitDays.max) : "");
+      set("validFrom", base.validFrom); set("validTo", base.validTo); set("model", base.pricing.model);
+      set("includes", base.includes.join("\n")); set("exclusions", base.exclusions.join("\n"));
+      (ef.elements.namedItem("enabled") as HTMLInputElement).checked = base.enabled;
+      pricing = structuredClone(base.pricing);
+      renderPricing();
+      q("[data-ed-err]").textContent = "";
+      dlg.showModal();
+    }
+    (ef.elements.namedItem("service") as HTMLSelectElement).addEventListener("change", (e) => {
+      if (editing) return;
+      const m = defaultModel[(e.target as HTMLSelectElement).value];
+      (ef.elements.namedItem("model") as HTMLSelectElement).value = m; pricing = structuredClone(defaults[m as Pricing["model"]]); renderPricing();
+    });
+    (ef.elements.namedItem("origin") as HTMLSelectElement).addEventListener("change", (e) => { if (!editing) (ef.elements.namedItem("currency") as HTMLSelectElement).value = HOME_CURRENCY[(e.target as HTMLSelectElement).value as keyof typeof HOME_CURRENCY]; });
+
+    q("[data-ed-save]").addEventListener("click", (e) => {
+      e.preventDefault();
+      const f = new FormData(ef);
+      const g = (k: string) => String(f.get(k) ?? "");
+      const lane: Lane = {
+        id: editing?.id || `${g("origin")}-${g("destination")}-${g("service")}-${Date.now().toString(36)}`,
+        origin: g("origin") as Lane["origin"], destination: g("destination") as Lane["destination"], service: g("service") as Lane["service"], currency: g("currency") as Currency,
+        pricing, minCharge: Number(g("minCharge")) || 0, transitDays: g("tmin") && g("tmax") ? { min: Number(g("tmin")), max: Number(g("tmax")) } : null,
+        validFrom: g("validFrom"), validTo: g("validTo"), enabled: f.get("enabled") === "on", status: g("status") as Lane["status"],
+        includes: g("includes").split("\n").map((s) => s.trim()).filter(Boolean), exclusions: g("exclusions").split("\n").map((s) => s.trim()).filter(Boolean), notes: editing?.notes ?? "",
+      };
+      if (lane.origin === lane.destination) { q("[data-ed-err]").textContent = "Origin and destination must differ."; return; }
+      if (!(lane.validFrom <= lane.validTo)) { q("[data-ed-err]").textContent = "‘Valid from’ must be on or before ‘Valid to’."; return; }
+      const idx = table.lanes.findIndex((l) => l.id === lane.id);
+      if (idx >= 0) table.lanes[idx] = lane; else table.lanes.unshift(lane);
+      dlg.close();
+      commit(editing ? "Rate row updated." : "Rate row added.");
+    });
+
+    q("[data-rows]").addEventListener("click", (e) => {
+      const t = e.target as HTMLElement;
+      const id = t.closest("tr")?.dataset.id;
+      const lane = table.lanes.find((l) => l.id === id);
+      if (!lane) return;
+      if (t.matches("[data-edit]")) openEditor(lane);
+      if (t.matches("[data-dup]")) { table.lanes.unshift({ ...structuredClone(lane), id: `${lane.id}-copy-${Date.now().toString(36)}` }); commit("Row duplicated."); }
+      if (t.matches("[data-del]")) { table.lanes = table.lanes.filter((l) => l.id !== id); commit("Row deleted."); }
+      if (t.matches("[data-toggle]")) { lane.enabled = (t as HTMLInputElement).checked; commit(lane.enabled ? "Price enabled." : "Price disabled: the calculator now asks for a quote on this route."); }
+    });
+    document.querySelectorAll("[data-f]").forEach((el) => el.addEventListener("change", renderLanes));
+    q("[data-add]").addEventListener("click", () => openEditor(null));
+
+    q("[data-sur]").addEventListener("change", (e) => {
+      const t = e.target as HTMLInputElement;
+      const i = Number(t.closest("tr")?.dataset.i);
+      const s = table.surcharges[i] as Surcharge & Record<string, unknown>;
+      const k = t.dataset.k!;
+      if (k === "enabled") s.enabled = t.checked;
+      else if (k === "value") s.value = Number(t.value);
+      else if (k === "services") s.services = t.value.trim() === "all" ? "all" : (t.value.split(",").map((x) => x.trim()).filter((x) => (SERVICE_ORDER as string[]).includes(x)) as Surcharge["services"]);
+      else if (k === "origins") s.origins = t.value.trim() === "all" ? "all" : (t.value.split(",").map((x) => x.trim()).filter((x) => (COUNTRY_ORDER as string[]).includes(x)) as Surcharge["origins"]);
+      else s[k] = t.value;
+      commit("Surcharge saved.");
+    });
+    q("[data-sur]").addEventListener("click", (e) => { const t = e.target as HTMLElement; if (t.matches("[data-del-sur]")) { table.surcharges.splice(Number(t.closest("tr")!.dataset.i), 1); commit("Surcharge removed."); } });
+    q("[data-add-sur]").addEventListener("click", () => { table.surcharges.push({ id: `s${Date.now().toString(36)}`, label: "Fuel surcharge", type: "percent", value: 0, currency: "USD", services: "all", origins: "all", enabled: false }); commit("Surcharge added (disabled until you set a value)."); });
+    q("[data-fx]").addEventListener("click", (e) => {
+      if (!(e.target as HTMLElement).matches("[data-fx-save]")) return;
+      document.querySelectorAll<HTMLInputElement>("[data-fx-c]").forEach((i) => (table.fx.perUsd[i.dataset.fxC as Currency] = Number(i.value) || 0));
+      table.fx.asOf = q<HTMLInputElement>("[data-fx-asof]").value; commit("Currencies saved.");
+    });
+
+    q("[data-export]").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(table, null, 2)], { type: "application/json" });
+      const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `rates-${today}.json` }); a.click(); URL.revokeObjectURL(a.href);
+    });
+    q<HTMLInputElement>("[data-import]").addEventListener("change", async (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0]; if (!file) return;
+      try { const next = JSON.parse(await file.text()) as RateTable; if (!Array.isArray(next.lanes) || !next.fx) throw new Error("Missing lanes or fx."); table = next; commit(`Imported ${next.lanes.length} rate rows.`); }
+      catch (err) { const box = q("[data-errors]"); box.hidden = false; box.innerHTML = `<p><b>Import failed.</b> ${esc((err as Error).message)}</p>`; }
+    });
+    q("[data-load-sample]").addEventListener("click", () => {
+      const s = structuredClone(bundledSample);
+      table.lanes = [...table.lanes.filter((l) => l.status !== "sample"), ...s.lanes];
+      if (!Object.values(table.fx.perUsd).every((v) => v > 0)) table.fx = s.fx;
+      if (!table.surcharges.length) table.surcharges = s.surcharges;
+      setSampleMode(true);
+      commit(`Loaded ${s.lanes.length} sample rows (marked Sample: illustrative only, never shown as company prices without sample mode).`);
+    });
+    q("[data-reset]").addEventListener("click", () => { resetTable(); setSampleMode(false); table = structuredClone(loadTable()); renderAll(); toast("Reset to the published rate table."); });
+    q("[data-csv]").addEventListener("click", () => {
+      const leads = loadLeads();
+      const cols = ["id", "at", "form", "route", "name", "email", "phone", "estimate"];
+      const csv = [cols.join(","), ...leads.map((l) => [l.id, l.at, l.form, l.route, l.data.name, l.data.email, l.data.phone, l.estimate ?? ""].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
+      const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: `leads-${today}.csv` }); a.click();
+    });
+    q("[data-clear-leads]").addEventListener("click", () => { clearLeads(); renderLeads(); });
+
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>("[data-tab]")];
+    const selectTab = (t: HTMLButtonElement) => tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")!)!.hidden = !on; });
+    tabs.forEach((t, i) => { t.addEventListener("click", () => selectTab(t)); t.addEventListener("keydown", (e) => { const n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (n) { const nx = tabs[(i + n + tabs.length) % tabs.length]; selectTab(nx); nx.focus(); } }); });
+    if (location.hash === "#leads") selectTab(tabs[3]);
+    renderAll();
+  </script>
+  <style>
+    .admin-top { padding-block: var(--space-6); }
+    .admin-bar { justify-content: space-between; align-items: flex-end; }
+    .admin-h1 { font-size: var(--step-4); margin: 0 0 var(--space-2); }
+    .admin { padding-block: var(--space-6) var(--space-8); display: grid; gap: var(--space-4); }
+    .toolbar { margin-top: var(--space-4); }
+    .grow { flex: 1; }
+    .input.sm { min-height: 36px; padding: 6px 8px; font-size: var(--step--1); width: auto; }
+    .num-in { width: 90px !important; }
+    .scroller { overflow: auto; max-height: 70vh; border: var(--border); border-radius: var(--radius-2); }
+    .admin-table { font-size: var(--step--2); }
+    .admin-table th { position: sticky; top: 0; z-index: 1; }
+    .admin-table td { padding: 8px 10px; }
+    .admin-table tr.off td { opacity: 0.55; }
+    .acts { white-space: nowrap; }
+    .linkbtn { background: none; border: 0; color: var(--maroon-700); font: 600 var(--step--1) var(--font-text); text-decoration: underline; cursor: pointer; min-height: 32px; padding: 0 4px; }
+    .linkbtn.danger { color: var(--red-700); }
+    .fx { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-items: end; max-width: 900px; }
+    .editor { width: min(820px, 96vw); max-height: 92vh; border: 0; border-radius: var(--radius-3); padding: 0; box-shadow: var(--shadow-3); }
+    .editor::backdrop { background: rgb(22 17 15 / 0.55); }
+    .ed-form { padding: var(--space-6); }
+    .h-ed { font-size: var(--step-3); }
+    .pricing-box { border: var(--border); padding: var(--space-4); border-radius: var(--radius-2); }
+    .pricing-box legend { font-weight: 700; padding: 0 6px; }
+    .pricing-box .field label { display: grid; gap: 6px; font-size: var(--step--1); font-weight: 600; }
+    .mini td { padding: 4px; }
+    .ed-actions { margin-top: var(--space-4); }
+    .ed-form .form-grid { align-items: start; }
+    .empty { padding: var(--space-7); text-align: center; border: 1px dashed var(--line-strong); border-radius: var(--radius-2); }
+  </style>
+</Base>

@@ -1,0 +1,85 @@
+---
+import Base from "../../layouts/Base.astro";
+import RouteMap from "../../components/RouteMap.astro";
+import Faq from "../../components/Faq.astro";
+import PriceTable from "../../components/PriceTable.astro";
+import QuoteForms from "../../components/QuoteForms.astro";
+import OfficeCard from "../../components/OfficeCard.astro";
+import { ROUTES } from "../../data/routes";
+import { COUNTRIES } from "../../data/countries";
+import { SERVICES } from "../../data/services";
+import { officeFor } from "../../data/offices";
+import { COUNTRY_NAMES, SERVICE_LABELS, url, routeSlug, isNorthAmerica } from "../../lib/catalog";
+import { routeCode } from "../../lib/hubs";
+import { faqSchema } from "../../lib/schema";
+export function getStaticPaths() { return ROUTES.map((r) => ({ params: { slug: r.slug }, props: { r } })); }
+const { r } = Astro.props;
+const o = COUNTRIES.find((c) => c.id === r.origin)!, d = COUNTRIES.find((c) => c.id === r.destination)!;
+const svcPages = SERVICES.filter((s) => s.calculatorServices.some((x) => r.services.includes(x)));
+// Per seo-plan §2: India lanes and Canada↔USA lead with courier; Dubai expat lanes lead with relocation.
+const quoteType: "courier" | "relocation" = r.origin === "india" || r.destination === "india" || isNorthAmerica(r.origin, r.destination) ? "courier" : "relocation";
+const reverse = ROUTES.find((x) => x.origin === r.destination && x.destination === r.origin);
+const nav = [["services", "Services"], ["prices", "Prices"], ["shipment", "Shipment info"], ["customs", "Customs & docs"], ["faq", "FAQ"], ["quote", "Quote"], ["offices", "Offices"]];
+---
+<Base title={r.seo.title} description={r.seo.description} path={`/routes/${r.slug}`} crumbs={[{ name: "Countries", path: "countries" }, { name: o.name, path: `countries/${o.slug}` }, { name: `To ${d.short}`, path: `routes/${r.slug}` }]} schema={[faqSchema(r.faqs)]}>
+  <section class="hero section-alt">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow mono">{routeCode(r.origin, r.destination)}</p>
+        <h1>{r.h1}</h1>
+        <p class="lede">{r.lede}</p>
+        <div class="row"><a class="btn" href="#quote">Get a quote</a><a class="btn btn-outline" href={url(`pricing-calculator?from=${r.origin}&to=${r.destination}`)}>Estimate the cost</a></div>
+      </div>
+      <RouteMap route={[r.origin, r.destination]} class="map-frame" />
+    </div>
+  </section>
+  <nav class="route-nav" aria-label="On this page"><div class="container"><ul>{nav.map(([id, l]) => <li><a href={`#${id}`}>{l}</a></li>)}</ul></div></nav>
+
+  <section class="section" id="services"><div class="container">
+    <p class="eyebrow">Services</p><h2>Services from {o.short} to {d.short}</h2>
+    <div class="grid g3">{svcPages.map((s) => (
+      <article class="card card-link card-rule"><h3><a class="cover" href={url(`services/${s.slug}`)}>{s.name}</a></h3><p class="small muted">{s.lede}</p>
+        <p class="tags">{s.calculatorServices.filter((x) => r.services.includes(x)).map((x) => SERVICE_LABELS[x]).join(" · ")}</p></article>
+    ))}</div>
+  </div></section>
+
+  <section class="section section-alt" id="prices"><div class="container">
+    <p class="eyebrow">Indicative pricing</p><h2>Prices from {o.short} to {d.short}</h2>
+    <PriceTable origin={r.origin} destination={r.destination} services={r.services} />
+  </div></section>
+
+  <section class="section" id="shipment"><div class="container">
+    <p class="eyebrow">Shipment information</p><h2>Before you ship</h2>
+    <div class="grid g2">{r.shipmentInfo.map((b) => <article class="card"><h3>{b.title}</h3><p class="small">{b.body}</p></article>)}</div>
+  </div></section>
+
+  <section class="section section-alt" id="customs"><div class="container-text">
+    <p class="eyebrow">Customs and documentation</p><h2>Customs and documents</h2>
+    <div class="acc">{r.customs.map((b, i) => <details open={i === 0}><summary>{b.title}</summary><div class="panel"><p>{b.body}</p></div></details>)}</div>
+    <p class="small muted cust-src">Official sources: <a href={o.customsAuthority.url} rel="noopener">{o.customsAuthority.name}</a> (export) · <a href={d.customsAuthority.url} rel="noopener">{d.customsAuthority.name}</a> (import). General guidance only; requirements are confirmed with your quote.</p>
+  </div></section>
+
+  <section class="section"><div class="container-text"><Faq items={r.faqs} /></div></section>
+
+  <section class="section section-alt" id="quote"><div class="container-text">
+    <QuoteForms type={quoteType} origin={r.origin} destination={r.destination} heading={`Get a quote from ${o.short} to ${d.short}`} />
+  </div></section>
+
+  <section class="section" id="offices"><div class="container">
+    <p class="eyebrow">Offices</p><h2>Your contacts on this route</h2>
+    <div class="grid g2"><OfficeCard office={officeFor(r.origin)} /><OfficeCard office={officeFor(r.destination)} /></div>
+    <p class="small row rel-links">
+      <a class="link-arrow" href={url(`countries/${o.slug}`)}>{o.name} hub</a>
+      <a class="link-arrow" href={url(`countries/${d.slug}`)}>{d.name} hub</a>
+      {reverse && <a class="link-arrow" href={url(`routes/${routeSlug(reverse.origin, reverse.destination)}`)}>{d.short} to {o.short}</a>}
+    </p>
+  </div></section>
+</Base>
+<style>
+  .route-nav { position: sticky; top: var(--header-h); z-index: var(--z-sticky); background: var(--white); border-bottom: var(--border); }
+  .route-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; }
+  .route-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; white-space: nowrap; font-size: var(--step--1); font-weight: 600; color: var(--ink-900); text-decoration: none; }
+  .route-nav a:hover { color: var(--maroon-700); }
+  .cust-src { margin-top: var(--space-4); }
+  .rel-links { margin-top: var(--space-5); gap: var(--space-5); }
+</style>

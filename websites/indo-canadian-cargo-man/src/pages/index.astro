@@ -1,0 +1,111 @@
+---
+import Base from "../layouts/Base.astro";
+import RouteMap from "../components/RouteMap.astro";
+import Icon from "../components/Icon.astro";
+import Sections from "../components/Sections.astro";
+import CtaBand from "../components/CtaBand.astro";
+import OfficeCard from "../components/OfficeCard.astro";
+import { PAGES } from "../data/pages";
+import { SERVICE_NAV, BUSINESS } from "../data/business";
+import { OFFICES } from "../data/offices";
+import { ARTICLES } from "../data/articles";
+import { COUNTRY_ORDER, COUNTRY_NAMES, url } from "../lib/catalog";
+const p = PAGES.home;
+const website = { "@context": "https://schema.org", "@type": "WebSite", name: BUSINESS.name, url: new URL(url(""), Astro.site).toString() };
+---
+<Base title={p.seo.title} description={p.seo.description} path="" schema={[website]}>
+  <section class="hero hero-home theme-deep texture">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Canada · USA · India · Dubai</p>
+        <h1>{BUSINESS.tagline}</h1>
+        <p class="lede">{p.lede}</p>
+        <div class="row">
+          <a class="btn" href={url("quote")}>Get a quote</a>
+          <a class="btn btn-secondary" href={url("pricing-calculator")}>Estimate the cost</a>
+        </div>
+        <p class="trust-line">By <a href={BUSINESS.officialWebsite} rel="noopener">Indo Canadian Cargo Man ↗</a> · Relocation, air, ocean, road, courier and e-commerce logistics</p>
+      </div>
+      <RouteMap tone="deep" animate class="map-frame" />
+    </div>
+  </section>
+
+  <section class="section-sunk picker-wrap">
+    <form class="container picker" action={url("pricing-calculator")} method="get" data-picker>
+      <p class="picker-t"><b>Where are you shipping?</b></p>
+      <label class="visually-hidden" for="pk-from">From</label>
+      <select class="input" id="pk-from" name="from">{COUNTRY_ORDER.map((c) => <option value={c}>{COUNTRY_NAMES[c]}</option>)}</select>
+      <span class="mono picker-arrow" aria-hidden="true">→</span>
+      <label class="visually-hidden" for="pk-to">To</label>
+      <select class="input" id="pk-to" name="to">{COUNTRY_ORDER.map((c, i) => <option value={c} selected={i === 2}>{COUNTRY_NAMES[c]}</option>)}</select>
+      <button class="btn btn-secondary" type="submit">See route</button>
+    </form>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Services</p>
+      <h2>Seven services. One point of contact.</h2>
+      <div class="grid g3 svc-grid">
+        {SERVICE_NAV.map((s) => (
+          <article class="card card-link">
+            <span class="icon-tile"><Icon name={s.icon as any} /></span>
+            <h3><a class="cover" href={url(`services/${s.slug}`)}>{s.name}</a></h3>
+            <p class="small muted">{s.blurb}</p>
+            <span class="link-arrow small">Explore</span>
+          </article>
+        ))}
+        <article class="card card-link card-calc theme-deep">
+          <span class="icon-tile"><Icon name="calc" /></span>
+          <h3><a class="cover" href={url("pricing-calculator")}>Pricing calculator</a></h3>
+          <p class="small">See an indicative cost for your route and service before you enquire.</p>
+          <span class="link-arrow small">Calculate</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <Sections sections={p.sections} />
+
+  <section class="section section-alt">
+    <div class="container">
+      <p class="eyebrow">Global presence</p>
+      <h2>Four markets, connected</h2>
+      <div class="grid g4">{OFFICES.map((o) => <OfficeCard office={o} />)}</div>
+      <p class="small"><a class="link-arrow" href={url("offices")}>All office locations</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Industry insights</p>
+      <h2>Guides before you ship</h2>
+      <div class="grid g3">
+        {ARTICLES.map((a) => (
+          <article class="card card-link">
+            <p class="tags">{a.readMinutes} min read</p>
+            <h3><a class="cover" href={url(`insights/${a.slug}`)}>{a.title}</a></h3>
+            <p class="small muted">{a.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<script>
+  const f = document.querySelector<HTMLFormElement>("[data-picker]")!;
+  f.addEventListener("submit", (e) => {
+    const o = (f.elements.namedItem("from") as HTMLSelectElement).value, d = (f.elements.namedItem("to") as HTMLSelectElement).value;
+    if (o !== d) { e.preventDefault(); location.href = f.action.replace(/pricing-calculator$/, `routes/${o}-to-${d}`); }
+  });
+</script>
+<style>
+  .picker-wrap { padding-block: var(--space-5); }
+  .picker { display: grid; gap: var(--space-3); align-items: center; }
+  @media (min-width: 768px) { .picker { grid-template-columns: auto 1fr auto 1fr auto; } }
+  .picker-t { margin: 0; }
+  .picker-arrow { text-align: center; font-size: var(--step-2); color: var(--maroon-700); }
+  .card-calc { border-color: transparent; }
+  .card-calc .link-arrow { color: var(--white); }
+</style>

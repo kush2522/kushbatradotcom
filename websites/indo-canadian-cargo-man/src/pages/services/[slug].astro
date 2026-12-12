@@ -1,0 +1,62 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Faq from "../../components/Faq.astro";
+import QuoteForms from "../../components/QuoteForms.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { SERVICES } from "../../data/services";
+import { SERVICE_NAV } from "../../data/business";
+import { ROUTES } from "../../data/routes";
+import { COUNTRY_NAMES, url } from "../../lib/catalog";
+import { routeCode } from "../../lib/hubs";
+import { faqSchema, serviceSchema } from "../../lib/schema";
+export function getStaticPaths() { return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props;
+const icon = SERVICE_NAV.find((n) => n.slug === s.slug)?.icon ?? "box";
+const routes = ROUTES.filter((r) => r.services.some((x) => s.calculatorServices.includes(x)));
+const calcHref = url(`pricing-calculator?service=${s.calculatorServices[0] ?? ""}`);
+---
+<Base title={s.seo.title} description={s.seo.description} path={`/services/${s.slug}`} crumbs={[{ name: "Services", path: "services" }, { name: s.name, path: `services/${s.slug}` }]}
+  schema={[serviceSchema(s.name, s.seo.description, ["Canada", "United States", "India", "United Arab Emirates"]), faqSchema(s.faqs)]}>
+  <section class="hero section-alt">
+    <div class="container svc-hero">
+      <div>
+        <p class="eyebrow">{s.pricingFormat}</p>
+        <h1>{s.h1}</h1>
+        <p class="lede">{s.lede}</p>
+        <div class="row"><a class="btn" href="#quote">Get a {s.quoteForm} quote</a><a class="btn btn-outline" href={calcHref}>Estimate the cost</a></div>
+      </div>
+      <div class="svc-icon" aria-hidden="true"><Icon name={icon as any} size={160} /></div>
+    </div>
+  </section>
+  <section class="section"><div class="container">
+    <p class="eyebrow">What's included</p><h2>{s.name}: what we arrange</h2>
+    <ul class="checklist cols">{s.offerings.map((o) => <li><strong>{o.name}</strong><span class="muted small">{o.detail}</span></li>)}</ul>
+  </div></section>
+  <section class="section section-alt"><div class="container split">
+    <div><p class="eyebrow">Pricing</p><h2>How {s.name.toLowerCase()} is priced</h2><p class="label-indicative">Indicative Prices – Final Charges Subject to Confirmation</p></div>
+    <div class="prose"><p><b>{s.pricingFormat}.</b> {s.pricingExplainer}</p><p><a class="link-arrow" href={calcHref}>Try the pricing calculator</a></p>
+      <h3>Ideal for</h3><ul class="checklist">{s.idealFor.map((i) => <li>{i}</li>)}</ul></div>
+  </div></section>
+  <section class="section"><div class="container">
+    <p class="eyebrow">Process</p><h2>How it works</h2>
+    <ol class="steps" style={`--cols:${Math.min(s.howItWorks.length, 5)}`}>{s.howItWorks.map((h) => <li><strong>{h.step}</strong><span class="small muted">{h.detail}</span></li>)}</ol>
+  </div></section>
+  {routes.length > 0 && (
+    <section class="section section-alt"><div class="container">
+      <p class="eyebrow">Routes</p><h2>Where we offer {s.name.toLowerCase()}</h2>
+      <div class="grid g4">{routes.map((r) => <article class="card card-link"><p class="route-code">{routeCode(r.origin, r.destination)}</p><h3 class="rt"><a class="cover" href={url(`routes/${r.slug}`)}>{COUNTRY_NAMES[r.origin]} to {COUNTRY_NAMES[r.destination]}</a></h3></article>)}</div>
+    </div></section>
+  )}
+  <section class="section"><div class="container-text"><Faq items={s.faqs} /></div></section>
+  <section class="section section-alt" id="quote"><div class="container-text"><QuoteForms type={s.quoteForm} heading={`Request a ${s.quoteForm} quote`} /></div></section>
+  <CtaBand />
+</Base>
+<style>
+  .svc-hero { display: grid; gap: var(--space-6); align-items: center; }
+  @media (min-width: 1024px) { .svc-hero { grid-template-columns: 1fr auto; } }
+  .svc-icon { color: var(--maroon-700); display: none; }
+  @media (min-width: 1024px) { .svc-icon { display: block; } }
+  .checklist strong + span { display: block; }
+  .rt { font-size: var(--step-0); margin: 0; }
+</style>

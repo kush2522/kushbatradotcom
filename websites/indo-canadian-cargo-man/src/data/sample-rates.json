@@ -1,0 +1,3238 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-12",
+  "updatedBy": "Forge demo generator (illustrative data)",
+  "fx": {
+    "asOf": "illustrative",
+    "perUsd": {
+      "USD": 1,
+      "CAD": 1.38,
+      "INR": 84,
+      "AED": 3.6725
+    }
+  },
+  "surcharges": [
+    {
+      "id": "fuel",
+      "label": "Fuel surcharge",
+      "type": "percent",
+      "value": 12,
+      "currency": "USD",
+      "services": [
+        "courier",
+        "small-package",
+        "air",
+        "road",
+        "ecommerce"
+      ],
+      "origins": "all",
+      "enabled": true
+    },
+    {
+      "id": "security",
+      "label": "Security and handling",
+      "type": "flat",
+      "value": 15,
+      "currency": "USD",
+      "services": [
+        "air"
+      ],
+      "origins": "all",
+      "enabled": true
+    },
+    {
+      "id": "docs",
+      "label": "Documentation fee",
+      "type": "flat",
+      "value": 45,
+      "currency": "USD",
+      "services": [
+        "ocean-lcl",
+        "ocean-fcl",
+        "relocation"
+      ],
+      "origins": "all",
+      "enabled": true
+    }
+  ],
+  "lanes": [
+    {
+      "id": "canada-usa-courier",
+      "service": "courier",
+      "origin": "canada",
+      "destination": "usa",
+      "currency": "CAD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 2,
+        "max": 4
+      },
+      "includes": [
+        "Door pickup and delivery",
+        "Online tracking"
+      ],
+      "exclusions": [
+        "Destination duties and taxes",
+        "Remote-area surcharge where applicable"
+      ],
+      "pricing": {
+        "model": "weight-slab",
+        "maxKg": 30,
+        "slabs": [
+          {
+            "upToKg": 0.5,
+            "rate": 30.5,
+            "basis": "flat"
+          },
+          {
+            "upToKg": 2,
+            "rate": 19.5,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 10,
+            "rate": 12.5,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 30,
+            "rate": 9.5,
+            "basis": "per-kg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "canada-usa-small-package",
+      "service": "small-package",
+      "origin": "canada",
+      "destination": "usa",
+      "currency": "CAD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 3,
+        "max": 6
+      },
+      "includes": [
+        "Door pickup",
+        "Basic liability cover"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Packing material"
+      ],
+      "pricing": {
+        "model": "per-box",
+        "boxes": [
+          {
+            "id": "small",
+            "label": "Small box (up to 10 kg)",
+            "maxKg": 10,
+            "rate": 62
+          },
+          {
+            "id": "medium",
+            "label": "Medium box (up to 20 kg)",
+            "maxKg": 20,
+            "rate": 103.5
+          },
+          {
+            "id": "large",
+            "label": "Large box (up to 32 kg)",
+            "maxKg": 32,
+            "rate": 152
+          }
+        ]
+      }
+    },
+    {
+      "id": "canada-usa-air",
+      "service": "air",
+      "origin": "canada",
+      "destination": "usa",
+      "currency": "CAD",
+      "minCharge": 276,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 3,
+        "max": 5
+      },
+      "includes": [
+        "Airport-to-airport freight",
+        "Airline security screening"
+      ],
+      "exclusions": [
+        "Customs clearance and duties",
+        "Pickup and delivery unless selected",
+        "Storage at destination"
+      ],
+      "pricing": {
+        "model": "chargeable-kg",
+        "ratePerKg": 6,
+        "minKg": 45,
+        "volumetricDivisor": 6000,
+        "maxKg": 2000
+      }
+    },
+    {
+      "id": "canada-usa-road",
+      "service": "road",
+      "origin": "canada",
+      "destination": "usa",
+      "currency": "CAD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 2,
+        "max": 5
+      },
+      "includes": [
+        "Cross-border LTL linehaul",
+        "Standard liftgate where booked"
+      ],
+      "exclusions": [
+        "Customs brokerage",
+        "Duties and taxes",
+        "Inside delivery"
+      ],
+      "pricing": {
+        "model": "per-pallet",
+        "ratePerPallet": 393.5,
+        "maxPallets": 12,
+        "ftlRate": 4692
+      }
+    },
+    {
+      "id": "canada-usa-relocation",
+      "service": "relocation",
+      "origin": "canada",
+      "destination": "usa",
+      "currency": "CAD",
+      "minCharge": 1242,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 7,
+        "max": 21
+      },
+      "includes": [
+        "Professional packing and loading",
+        "Export documentation",
+        "Door-to-door coordination"
+      ],
+      "exclusions": [
+        "Destination duties and inspections",
+        "Storage",
+        "Stairs/long-carry fees",
+        "Insurance unless selected"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 165.5,
+        "minCbm": 5,
+        "maxCbm": 28
+      }
+    },
+    {
+      "id": "canada-usa-ecommerce",
+      "service": "ecommerce",
+      "origin": "canada",
+      "destination": "usa",
+      "currency": "CAD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 3,
+        "max": 6
+      },
+      "includes": [
+        "Receiving from multiple vendors",
+        "Consolidation into one shipment"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Storage beyond 30 days"
+      ],
+      "pricing": {
+        "model": "per-package",
+        "ratePerPackage": 5.5,
+        "ratePerKg": 7,
+        "maxKgPerPackage": 30
+      }
+    },
+    {
+      "id": "canada-india-courier",
+      "service": "courier",
+      "origin": "canada",
+      "destination": "india",
+      "currency": "CAD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 4,
+        "max": 7
+      },
+      "includes": [
+        "Door pickup and delivery",
+        "Online tracking"
+      ],
+      "exclusions": [
+        "Destination duties and taxes",
+        "Remote-area surcharge where applicable"
+      ],
+      "pricing": {
+        "model": "weight-slab",
+        "maxKg": 30,
+        "slabs": [
+          {
+            "upToKg": 0.5,
+            "rate": 52.5,
+            "basis": "flat"
+          },
+          {
+            "upToKg": 2,
+            "rate": 36,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 10,
+            "rate": 23.5,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 30,
+            "rate": 18,
+            "basis": "per-kg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "canada-india-small-package",
+      "service": "small-package",
+      "origin": "canada",
+      "destination": "india",
+      "currency": "CAD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 7,
+        "max": 12
+      },
+      "includes": [
+        "Door pickup",
+        "Basic liability cover"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Packing material"
+      ],
+      "pricing": {
+        "model": "per-box",
+        "boxes": [
+          {
+            "id": "small",
+            "label": "Small box (up to 10 kg)",
+            "maxKg": 10,
+            "rate": 131
+          },
+          {
+            "id": "medium",
+            "label": "Medium box (up to 20 kg)",
+            "maxKg": 20,
+            "rate": 227.5
+          },
+          {
+            "id": "large",
+            "label": "Large box (up to 32 kg)",
+            "maxKg": 32,
+            "rate": 331
+          }
+        ]
+      }
+    },
+    {
+      "id": "canada-india-air",
+      "service": "air",
+      "origin": "canada",
+      "destination": "india",
+      "currency": "CAD",
+      "minCharge": 469,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 5,
+        "max": 9
+      },
+      "includes": [
+        "Airport-to-airport freight",
+        "Airline security screening"
+      ],
+      "exclusions": [
+        "Customs clearance and duties",
+        "Pickup and delivery unless selected",
+        "Storage at destination"
+      ],
+      "pricing": {
+        "model": "chargeable-kg",
+        "ratePerKg": 10.5,
+        "minKg": 45,
+        "volumetricDivisor": 6000,
+        "maxKg": 2000
+      }
+    },
+    {
+      "id": "canada-india-ocean-lcl",
+      "service": "ocean-lcl",
+      "origin": "canada",
+      "destination": "india",
+      "currency": "CAD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 35,
+        "max": 55
+      },
+      "includes": [
+        "Port-to-port consolidation",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination port and terminal charges",
+        "Customs duties",
+        "Inland transport"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 186.5,
+        "minCbm": 1,
+        "maxCbm": 15
+      }
+    },
+    {
+      "id": "canada-india-ocean-fcl",
+      "service": "ocean-fcl",
+      "origin": "canada",
+      "destination": "india",
+      "currency": "CAD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 30,
+        "max": 50
+      },
+      "includes": [
+        "Container ocean freight",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination terminal handling",
+        "Customs duties",
+        "Container detention beyond free days"
+      ],
+      "pricing": {
+        "model": "per-container",
+        "containers": [
+          {
+            "size": "20ft",
+            "rate": 3657
+          },
+          {
+            "size": "40ft",
+            "rate": 5382
+          },
+          {
+            "size": "40ft-hc",
+            "rate": 5727
+          }
+        ]
+      }
+    },
+    {
+      "id": "canada-india-relocation",
+      "service": "relocation",
+      "origin": "canada",
+      "destination": "india",
+      "currency": "CAD",
+      "minCharge": 2070,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 45,
+        "max": 75
+      },
+      "includes": [
+        "Professional packing and loading",
+        "Export documentation",
+        "Door-to-door coordination"
+      ],
+      "exclusions": [
+        "Destination duties and inspections",
+        "Storage",
+        "Stairs/long-carry fees",
+        "Insurance unless selected"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 227.5,
+        "minCbm": 5,
+        "maxCbm": 28
+      }
+    },
+    {
+      "id": "canada-india-ecommerce",
+      "service": "ecommerce",
+      "origin": "canada",
+      "destination": "india",
+      "currency": "CAD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 6,
+        "max": 10
+      },
+      "includes": [
+        "Receiving from multiple vendors",
+        "Consolidation into one shipment"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Storage beyond 30 days"
+      ],
+      "pricing": {
+        "model": "per-package",
+        "ratePerPackage": 8.5,
+        "ratePerKg": 12.5,
+        "maxKgPerPackage": 30
+      }
+    },
+    {
+      "id": "canada-dubai-courier",
+      "service": "courier",
+      "origin": "canada",
+      "destination": "dubai",
+      "currency": "CAD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 4,
+        "max": 7
+      },
+      "includes": [
+        "Door pickup and delivery",
+        "Online tracking"
+      ],
+      "exclusions": [
+        "Destination duties and taxes",
+        "Remote-area surcharge where applicable"
+      ],
+      "pricing": {
+        "model": "weight-slab",
+        "maxKg": 30,
+        "slabs": [
+          {
+            "upToKg": 0.5,
+            "rate": 52.5,
+            "basis": "flat"
+          },
+          {
+            "upToKg": 2,
+            "rate": 36,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 10,
+            "rate": 23.5,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 30,
+            "rate": 18,
+            "basis": "per-kg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "canada-dubai-small-package",
+      "service": "small-package",
+      "origin": "canada",
+      "destination": "dubai",
+      "currency": "CAD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 7,
+        "max": 12
+      },
+      "includes": [
+        "Door pickup",
+        "Basic liability cover"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Packing material"
+      ],
+      "pricing": {
+        "model": "per-box",
+        "boxes": [
+          {
+            "id": "small",
+            "label": "Small box (up to 10 kg)",
+            "maxKg": 10,
+            "rate": 131
+          },
+          {
+            "id": "medium",
+            "label": "Medium box (up to 20 kg)",
+            "maxKg": 20,
+            "rate": 227.5
+          },
+          {
+            "id": "large",
+            "label": "Large box (up to 32 kg)",
+            "maxKg": 32,
+            "rate": 331
+          }
+        ]
+      }
+    },
+    {
+      "id": "canada-dubai-air",
+      "service": "air",
+      "origin": "canada",
+      "destination": "dubai",
+      "currency": "CAD",
+      "minCharge": 469,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 5,
+        "max": 9
+      },
+      "includes": [
+        "Airport-to-airport freight",
+        "Airline security screening"
+      ],
+      "exclusions": [
+        "Customs clearance and duties",
+        "Pickup and delivery unless selected",
+        "Storage at destination"
+      ],
+      "pricing": {
+        "model": "chargeable-kg",
+        "ratePerKg": 10.5,
+        "minKg": 45,
+        "volumetricDivisor": 6000,
+        "maxKg": 2000
+      }
+    },
+    {
+      "id": "canada-dubai-ocean-lcl",
+      "service": "ocean-lcl",
+      "origin": "canada",
+      "destination": "dubai",
+      "currency": "CAD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 35,
+        "max": 55
+      },
+      "includes": [
+        "Port-to-port consolidation",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination port and terminal charges",
+        "Customs duties",
+        "Inland transport"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 186.5,
+        "minCbm": 1,
+        "maxCbm": 15
+      }
+    },
+    {
+      "id": "canada-dubai-ocean-fcl",
+      "service": "ocean-fcl",
+      "origin": "canada",
+      "destination": "dubai",
+      "currency": "CAD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 30,
+        "max": 50
+      },
+      "includes": [
+        "Container ocean freight",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination terminal handling",
+        "Customs duties",
+        "Container detention beyond free days"
+      ],
+      "pricing": {
+        "model": "per-container",
+        "containers": [
+          {
+            "size": "20ft",
+            "rate": 3657
+          },
+          {
+            "size": "40ft",
+            "rate": 5382
+          },
+          {
+            "size": "40ft-hc",
+            "rate": 5727
+          }
+        ]
+      }
+    },
+    {
+      "id": "canada-dubai-relocation",
+      "service": "relocation",
+      "origin": "canada",
+      "destination": "dubai",
+      "currency": "CAD",
+      "minCharge": 2070,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 45,
+        "max": 75
+      },
+      "includes": [
+        "Professional packing and loading",
+        "Export documentation",
+        "Door-to-door coordination"
+      ],
+      "exclusions": [
+        "Destination duties and inspections",
+        "Storage",
+        "Stairs/long-carry fees",
+        "Insurance unless selected"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 227.5,
+        "minCbm": 5,
+        "maxCbm": 28
+      }
+    },
+    {
+      "id": "canada-dubai-ecommerce",
+      "service": "ecommerce",
+      "origin": "canada",
+      "destination": "dubai",
+      "currency": "CAD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 6,
+        "max": 10
+      },
+      "includes": [
+        "Receiving from multiple vendors",
+        "Consolidation into one shipment"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Storage beyond 30 days"
+      ],
+      "pricing": {
+        "model": "per-package",
+        "ratePerPackage": 8.5,
+        "ratePerKg": 12.5,
+        "maxKgPerPackage": 30
+      }
+    },
+    {
+      "id": "usa-canada-courier",
+      "service": "courier",
+      "origin": "usa",
+      "destination": "canada",
+      "currency": "USD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 2,
+        "max": 4
+      },
+      "includes": [
+        "Door pickup and delivery",
+        "Online tracking"
+      ],
+      "exclusions": [
+        "Destination duties and taxes",
+        "Remote-area surcharge where applicable"
+      ],
+      "pricing": {
+        "model": "weight-slab",
+        "maxKg": 30,
+        "slabs": [
+          {
+            "upToKg": 0.5,
+            "rate": 22,
+            "basis": "flat"
+          },
+          {
+            "upToKg": 2,
+            "rate": 14,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 10,
+            "rate": 9,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 30,
+            "rate": 7,
+            "basis": "per-kg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "usa-canada-small-package",
+      "service": "small-package",
+      "origin": "usa",
+      "destination": "canada",
+      "currency": "USD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 3,
+        "max": 6
+      },
+      "includes": [
+        "Door pickup",
+        "Basic liability cover"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Packing material"
+      ],
+      "pricing": {
+        "model": "per-box",
+        "boxes": [
+          {
+            "id": "small",
+            "label": "Small box (up to 10 kg)",
+            "maxKg": 10,
+            "rate": 45
+          },
+          {
+            "id": "medium",
+            "label": "Medium box (up to 20 kg)",
+            "maxKg": 20,
+            "rate": 75
+          },
+          {
+            "id": "large",
+            "label": "Large box (up to 32 kg)",
+            "maxKg": 32,
+            "rate": 110
+          }
+        ]
+      }
+    },
+    {
+      "id": "usa-canada-air",
+      "service": "air",
+      "origin": "usa",
+      "destination": "canada",
+      "currency": "USD",
+      "minCharge": 200,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 3,
+        "max": 5
+      },
+      "includes": [
+        "Airport-to-airport freight",
+        "Airline security screening"
+      ],
+      "exclusions": [
+        "Customs clearance and duties",
+        "Pickup and delivery unless selected",
+        "Storage at destination"
+      ],
+      "pricing": {
+        "model": "chargeable-kg",
+        "ratePerKg": 4.5,
+        "minKg": 45,
+        "volumetricDivisor": 6000,
+        "maxKg": 2000
+      }
+    },
+    {
+      "id": "usa-canada-road",
+      "service": "road",
+      "origin": "usa",
+      "destination": "canada",
+      "currency": "USD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 2,
+        "max": 5
+      },
+      "includes": [
+        "Cross-border LTL linehaul",
+        "Standard liftgate where booked"
+      ],
+      "exclusions": [
+        "Customs brokerage",
+        "Duties and taxes",
+        "Inside delivery"
+      ],
+      "pricing": {
+        "model": "per-pallet",
+        "ratePerPallet": 285,
+        "maxPallets": 12,
+        "ftlRate": 3400
+      }
+    },
+    {
+      "id": "usa-canada-relocation",
+      "service": "relocation",
+      "origin": "usa",
+      "destination": "canada",
+      "currency": "USD",
+      "minCharge": 900,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 7,
+        "max": 21
+      },
+      "includes": [
+        "Professional packing and loading",
+        "Export documentation",
+        "Door-to-door coordination"
+      ],
+      "exclusions": [
+        "Destination duties and inspections",
+        "Storage",
+        "Stairs/long-carry fees",
+        "Insurance unless selected"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 120,
+        "minCbm": 5,
+        "maxCbm": 28
+      }
+    },
+    {
+      "id": "usa-canada-ecommerce",
+      "service": "ecommerce",
+      "origin": "usa",
+      "destination": "canada",
+      "currency": "USD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 3,
+        "max": 6
+      },
+      "includes": [
+        "Receiving from multiple vendors",
+        "Consolidation into one shipment"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Storage beyond 30 days"
+      ],
+      "pricing": {
+        "model": "per-package",
+        "ratePerPackage": 4,
+        "ratePerKg": 5,
+        "maxKgPerPackage": 30
+      }
+    },
+    {
+      "id": "usa-india-courier",
+      "service": "courier",
+      "origin": "usa",
+      "destination": "india",
+      "currency": "USD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 4,
+        "max": 7
+      },
+      "includes": [
+        "Door pickup and delivery",
+        "Online tracking"
+      ],
+      "exclusions": [
+        "Destination duties and taxes",
+        "Remote-area surcharge where applicable"
+      ],
+      "pricing": {
+        "model": "weight-slab",
+        "maxKg": 30,
+        "slabs": [
+          {
+            "upToKg": 0.5,
+            "rate": 38,
+            "basis": "flat"
+          },
+          {
+            "upToKg": 2,
+            "rate": 26,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 10,
+            "rate": 17,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 30,
+            "rate": 13,
+            "basis": "per-kg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "usa-india-small-package",
+      "service": "small-package",
+      "origin": "usa",
+      "destination": "india",
+      "currency": "USD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 7,
+        "max": 12
+      },
+      "includes": [
+        "Door pickup",
+        "Basic liability cover"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Packing material"
+      ],
+      "pricing": {
+        "model": "per-box",
+        "boxes": [
+          {
+            "id": "small",
+            "label": "Small box (up to 10 kg)",
+            "maxKg": 10,
+            "rate": 95
+          },
+          {
+            "id": "medium",
+            "label": "Medium box (up to 20 kg)",
+            "maxKg": 20,
+            "rate": 165
+          },
+          {
+            "id": "large",
+            "label": "Large box (up to 32 kg)",
+            "maxKg": 32,
+            "rate": 240
+          }
+        ]
+      }
+    },
+    {
+      "id": "usa-india-air",
+      "service": "air",
+      "origin": "usa",
+      "destination": "india",
+      "currency": "USD",
+      "minCharge": 340,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 5,
+        "max": 9
+      },
+      "includes": [
+        "Airport-to-airport freight",
+        "Airline security screening"
+      ],
+      "exclusions": [
+        "Customs clearance and duties",
+        "Pickup and delivery unless selected",
+        "Storage at destination"
+      ],
+      "pricing": {
+        "model": "chargeable-kg",
+        "ratePerKg": 7.5,
+        "minKg": 45,
+        "volumetricDivisor": 6000,
+        "maxKg": 2000
+      }
+    },
+    {
+      "id": "usa-india-ocean-lcl",
+      "service": "ocean-lcl",
+      "origin": "usa",
+      "destination": "india",
+      "currency": "USD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 35,
+        "max": 55
+      },
+      "includes": [
+        "Port-to-port consolidation",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination port and terminal charges",
+        "Customs duties",
+        "Inland transport"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 135,
+        "minCbm": 1,
+        "maxCbm": 15
+      }
+    },
+    {
+      "id": "usa-india-ocean-fcl",
+      "service": "ocean-fcl",
+      "origin": "usa",
+      "destination": "india",
+      "currency": "USD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 30,
+        "max": 50
+      },
+      "includes": [
+        "Container ocean freight",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination terminal handling",
+        "Customs duties",
+        "Container detention beyond free days"
+      ],
+      "pricing": {
+        "model": "per-container",
+        "containers": [
+          {
+            "size": "20ft",
+            "rate": 2650
+          },
+          {
+            "size": "40ft",
+            "rate": 3900
+          },
+          {
+            "size": "40ft-hc",
+            "rate": 4150
+          }
+        ]
+      }
+    },
+    {
+      "id": "usa-india-relocation",
+      "service": "relocation",
+      "origin": "usa",
+      "destination": "india",
+      "currency": "USD",
+      "minCharge": 1500,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 45,
+        "max": 75
+      },
+      "includes": [
+        "Professional packing and loading",
+        "Export documentation",
+        "Door-to-door coordination"
+      ],
+      "exclusions": [
+        "Destination duties and inspections",
+        "Storage",
+        "Stairs/long-carry fees",
+        "Insurance unless selected"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 165,
+        "minCbm": 5,
+        "maxCbm": 28
+      }
+    },
+    {
+      "id": "usa-india-ecommerce",
+      "service": "ecommerce",
+      "origin": "usa",
+      "destination": "india",
+      "currency": "USD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 6,
+        "max": 10
+      },
+      "includes": [
+        "Receiving from multiple vendors",
+        "Consolidation into one shipment"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Storage beyond 30 days"
+      ],
+      "pricing": {
+        "model": "per-package",
+        "ratePerPackage": 6,
+        "ratePerKg": 9,
+        "maxKgPerPackage": 30
+      }
+    },
+    {
+      "id": "usa-dubai-courier",
+      "service": "courier",
+      "origin": "usa",
+      "destination": "dubai",
+      "currency": "USD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 4,
+        "max": 7
+      },
+      "includes": [
+        "Door pickup and delivery",
+        "Online tracking"
+      ],
+      "exclusions": [
+        "Destination duties and taxes",
+        "Remote-area surcharge where applicable"
+      ],
+      "pricing": {
+        "model": "weight-slab",
+        "maxKg": 30,
+        "slabs": [
+          {
+            "upToKg": 0.5,
+            "rate": 38,
+            "basis": "flat"
+          },
+          {
+            "upToKg": 2,
+            "rate": 26,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 10,
+            "rate": 17,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 30,
+            "rate": 13,
+            "basis": "per-kg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "usa-dubai-small-package",
+      "service": "small-package",
+      "origin": "usa",
+      "destination": "dubai",
+      "currency": "USD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 7,
+        "max": 12
+      },
+      "includes": [
+        "Door pickup",
+        "Basic liability cover"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Packing material"
+      ],
+      "pricing": {
+        "model": "per-box",
+        "boxes": [
+          {
+            "id": "small",
+            "label": "Small box (up to 10 kg)",
+            "maxKg": 10,
+            "rate": 95
+          },
+          {
+            "id": "medium",
+            "label": "Medium box (up to 20 kg)",
+            "maxKg": 20,
+            "rate": 165
+          },
+          {
+            "id": "large",
+            "label": "Large box (up to 32 kg)",
+            "maxKg": 32,
+            "rate": 240
+          }
+        ]
+      }
+    },
+    {
+      "id": "usa-dubai-air",
+      "service": "air",
+      "origin": "usa",
+      "destination": "dubai",
+      "currency": "USD",
+      "minCharge": 340,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 5,
+        "max": 9
+      },
+      "includes": [
+        "Airport-to-airport freight",
+        "Airline security screening"
+      ],
+      "exclusions": [
+        "Customs clearance and duties",
+        "Pickup and delivery unless selected",
+        "Storage at destination"
+      ],
+      "pricing": {
+        "model": "chargeable-kg",
+        "ratePerKg": 7.5,
+        "minKg": 45,
+        "volumetricDivisor": 6000,
+        "maxKg": 2000
+      }
+    },
+    {
+      "id": "usa-dubai-ocean-lcl",
+      "service": "ocean-lcl",
+      "origin": "usa",
+      "destination": "dubai",
+      "currency": "USD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 35,
+        "max": 55
+      },
+      "includes": [
+        "Port-to-port consolidation",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination port and terminal charges",
+        "Customs duties",
+        "Inland transport"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 135,
+        "minCbm": 1,
+        "maxCbm": 15
+      }
+    },
+    {
+      "id": "usa-dubai-ocean-fcl",
+      "service": "ocean-fcl",
+      "origin": "usa",
+      "destination": "dubai",
+      "currency": "USD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 30,
+        "max": 50
+      },
+      "includes": [
+        "Container ocean freight",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination terminal handling",
+        "Customs duties",
+        "Container detention beyond free days"
+      ],
+      "pricing": {
+        "model": "per-container",
+        "containers": [
+          {
+            "size": "20ft",
+            "rate": 2650
+          },
+          {
+            "size": "40ft",
+            "rate": 3900
+          },
+          {
+            "size": "40ft-hc",
+            "rate": 4150
+          }
+        ]
+      }
+    },
+    {
+      "id": "usa-dubai-relocation",
+      "service": "relocation",
+      "origin": "usa",
+      "destination": "dubai",
+      "currency": "USD",
+      "minCharge": 1500,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 45,
+        "max": 75
+      },
+      "includes": [
+        "Professional packing and loading",
+        "Export documentation",
+        "Door-to-door coordination"
+      ],
+      "exclusions": [
+        "Destination duties and inspections",
+        "Storage",
+        "Stairs/long-carry fees",
+        "Insurance unless selected"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 165,
+        "minCbm": 5,
+        "maxCbm": 28
+      }
+    },
+    {
+      "id": "usa-dubai-ecommerce",
+      "service": "ecommerce",
+      "origin": "usa",
+      "destination": "dubai",
+      "currency": "USD",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 6,
+        "max": 10
+      },
+      "includes": [
+        "Receiving from multiple vendors",
+        "Consolidation into one shipment"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Storage beyond 30 days"
+      ],
+      "pricing": {
+        "model": "per-package",
+        "ratePerPackage": 6,
+        "ratePerKg": 9,
+        "maxKgPerPackage": 30
+      }
+    },
+    {
+      "id": "india-canada-courier",
+      "service": "courier",
+      "origin": "india",
+      "destination": "canada",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 4,
+        "max": 7
+      },
+      "includes": [
+        "Door pickup and delivery",
+        "Online tracking"
+      ],
+      "exclusions": [
+        "Destination duties and taxes",
+        "Remote-area surcharge where applicable"
+      ],
+      "pricing": {
+        "model": "weight-slab",
+        "maxKg": 30,
+        "slabs": [
+          {
+            "upToKg": 0.5,
+            "rate": 3190,
+            "basis": "flat"
+          },
+          {
+            "upToKg": 2,
+            "rate": 2180,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 10,
+            "rate": 1430,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 30,
+            "rate": 1090,
+            "basis": "per-kg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "india-canada-small-package",
+      "service": "small-package",
+      "origin": "india",
+      "destination": "canada",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 7,
+        "max": 12
+      },
+      "includes": [
+        "Door pickup",
+        "Basic liability cover"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Packing material"
+      ],
+      "pricing": {
+        "model": "per-box",
+        "boxes": [
+          {
+            "id": "small",
+            "label": "Small box (up to 10 kg)",
+            "maxKg": 10,
+            "rate": 7980
+          },
+          {
+            "id": "medium",
+            "label": "Medium box (up to 20 kg)",
+            "maxKg": 20,
+            "rate": 13860
+          },
+          {
+            "id": "large",
+            "label": "Large box (up to 32 kg)",
+            "maxKg": 32,
+            "rate": 20160
+          }
+        ]
+      }
+    },
+    {
+      "id": "india-canada-air",
+      "service": "air",
+      "origin": "india",
+      "destination": "canada",
+      "currency": "INR",
+      "minCharge": 28560,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 5,
+        "max": 9
+      },
+      "includes": [
+        "Airport-to-airport freight",
+        "Airline security screening"
+      ],
+      "exclusions": [
+        "Customs clearance and duties",
+        "Pickup and delivery unless selected",
+        "Storage at destination"
+      ],
+      "pricing": {
+        "model": "chargeable-kg",
+        "ratePerKg": 630,
+        "minKg": 45,
+        "volumetricDivisor": 6000,
+        "maxKg": 2000
+      }
+    },
+    {
+      "id": "india-canada-ocean-lcl",
+      "service": "ocean-lcl",
+      "origin": "india",
+      "destination": "canada",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 35,
+        "max": 55
+      },
+      "includes": [
+        "Port-to-port consolidation",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination port and terminal charges",
+        "Customs duties",
+        "Inland transport"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 11340,
+        "minCbm": 1,
+        "maxCbm": 15
+      }
+    },
+    {
+      "id": "india-canada-ocean-fcl",
+      "service": "ocean-fcl",
+      "origin": "india",
+      "destination": "canada",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 30,
+        "max": 50
+      },
+      "includes": [
+        "Container ocean freight",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination terminal handling",
+        "Customs duties",
+        "Container detention beyond free days"
+      ],
+      "pricing": {
+        "model": "per-container",
+        "containers": [
+          {
+            "size": "20ft",
+            "rate": 222600
+          },
+          {
+            "size": "40ft",
+            "rate": 327600
+          },
+          {
+            "size": "40ft-hc",
+            "rate": 348600
+          }
+        ]
+      }
+    },
+    {
+      "id": "india-canada-relocation",
+      "service": "relocation",
+      "origin": "india",
+      "destination": "canada",
+      "currency": "INR",
+      "minCharge": 126000,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 45,
+        "max": 75
+      },
+      "includes": [
+        "Professional packing and loading",
+        "Export documentation",
+        "Door-to-door coordination"
+      ],
+      "exclusions": [
+        "Destination duties and inspections",
+        "Storage",
+        "Stairs/long-carry fees",
+        "Insurance unless selected"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 13860,
+        "minCbm": 5,
+        "maxCbm": 28
+      }
+    },
+    {
+      "id": "india-canada-ecommerce",
+      "service": "ecommerce",
+      "origin": "india",
+      "destination": "canada",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 6,
+        "max": 10
+      },
+      "includes": [
+        "Receiving from multiple vendors",
+        "Consolidation into one shipment"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Storage beyond 30 days"
+      ],
+      "pricing": {
+        "model": "per-package",
+        "ratePerPackage": 500,
+        "ratePerKg": 760,
+        "maxKgPerPackage": 30
+      }
+    },
+    {
+      "id": "india-usa-courier",
+      "service": "courier",
+      "origin": "india",
+      "destination": "usa",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 4,
+        "max": 7
+      },
+      "includes": [
+        "Door pickup and delivery",
+        "Online tracking"
+      ],
+      "exclusions": [
+        "Destination duties and taxes",
+        "Remote-area surcharge where applicable"
+      ],
+      "pricing": {
+        "model": "weight-slab",
+        "maxKg": 30,
+        "slabs": [
+          {
+            "upToKg": 0.5,
+            "rate": 3190,
+            "basis": "flat"
+          },
+          {
+            "upToKg": 2,
+            "rate": 2180,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 10,
+            "rate": 1430,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 30,
+            "rate": 1090,
+            "basis": "per-kg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "india-usa-small-package",
+      "service": "small-package",
+      "origin": "india",
+      "destination": "usa",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 7,
+        "max": 12
+      },
+      "includes": [
+        "Door pickup",
+        "Basic liability cover"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Packing material"
+      ],
+      "pricing": {
+        "model": "per-box",
+        "boxes": [
+          {
+            "id": "small",
+            "label": "Small box (up to 10 kg)",
+            "maxKg": 10,
+            "rate": 7980
+          },
+          {
+            "id": "medium",
+            "label": "Medium box (up to 20 kg)",
+            "maxKg": 20,
+            "rate": 13860
+          },
+          {
+            "id": "large",
+            "label": "Large box (up to 32 kg)",
+            "maxKg": 32,
+            "rate": 20160
+          }
+        ]
+      }
+    },
+    {
+      "id": "india-usa-air",
+      "service": "air",
+      "origin": "india",
+      "destination": "usa",
+      "currency": "INR",
+      "minCharge": 28560,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 5,
+        "max": 9
+      },
+      "includes": [
+        "Airport-to-airport freight",
+        "Airline security screening"
+      ],
+      "exclusions": [
+        "Customs clearance and duties",
+        "Pickup and delivery unless selected",
+        "Storage at destination"
+      ],
+      "pricing": {
+        "model": "chargeable-kg",
+        "ratePerKg": 630,
+        "minKg": 45,
+        "volumetricDivisor": 6000,
+        "maxKg": 2000
+      }
+    },
+    {
+      "id": "india-usa-ocean-lcl",
+      "service": "ocean-lcl",
+      "origin": "india",
+      "destination": "usa",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 35,
+        "max": 55
+      },
+      "includes": [
+        "Port-to-port consolidation",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination port and terminal charges",
+        "Customs duties",
+        "Inland transport"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 11340,
+        "minCbm": 1,
+        "maxCbm": 15
+      }
+    },
+    {
+      "id": "india-usa-ocean-fcl",
+      "service": "ocean-fcl",
+      "origin": "india",
+      "destination": "usa",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 30,
+        "max": 50
+      },
+      "includes": [
+        "Container ocean freight",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination terminal handling",
+        "Customs duties",
+        "Container detention beyond free days"
+      ],
+      "pricing": {
+        "model": "per-container",
+        "containers": [
+          {
+            "size": "20ft",
+            "rate": 222600
+          },
+          {
+            "size": "40ft",
+            "rate": 327600
+          },
+          {
+            "size": "40ft-hc",
+            "rate": 348600
+          }
+        ]
+      }
+    },
+    {
+      "id": "india-usa-relocation",
+      "service": "relocation",
+      "origin": "india",
+      "destination": "usa",
+      "currency": "INR",
+      "minCharge": 126000,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 45,
+        "max": 75
+      },
+      "includes": [
+        "Professional packing and loading",
+        "Export documentation",
+        "Door-to-door coordination"
+      ],
+      "exclusions": [
+        "Destination duties and inspections",
+        "Storage",
+        "Stairs/long-carry fees",
+        "Insurance unless selected"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 13860,
+        "minCbm": 5,
+        "maxCbm": 28
+      }
+    },
+    {
+      "id": "india-usa-ecommerce",
+      "service": "ecommerce",
+      "origin": "india",
+      "destination": "usa",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 6,
+        "max": 10
+      },
+      "includes": [
+        "Receiving from multiple vendors",
+        "Consolidation into one shipment"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Storage beyond 30 days"
+      ],
+      "pricing": {
+        "model": "per-package",
+        "ratePerPackage": 500,
+        "ratePerKg": 760,
+        "maxKgPerPackage": 30
+      }
+    },
+    {
+      "id": "india-dubai-courier",
+      "service": "courier",
+      "origin": "india",
+      "destination": "dubai",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 4,
+        "max": 7
+      },
+      "includes": [
+        "Door pickup and delivery",
+        "Online tracking"
+      ],
+      "exclusions": [
+        "Destination duties and taxes",
+        "Remote-area surcharge where applicable"
+      ],
+      "pricing": {
+        "model": "weight-slab",
+        "maxKg": 30,
+        "slabs": [
+          {
+            "upToKg": 0.5,
+            "rate": 3190,
+            "basis": "flat"
+          },
+          {
+            "upToKg": 2,
+            "rate": 2180,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 10,
+            "rate": 1430,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 30,
+            "rate": 1090,
+            "basis": "per-kg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "india-dubai-small-package",
+      "service": "small-package",
+      "origin": "india",
+      "destination": "dubai",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 7,
+        "max": 12
+      },
+      "includes": [
+        "Door pickup",
+        "Basic liability cover"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Packing material"
+      ],
+      "pricing": {
+        "model": "per-box",
+        "boxes": [
+          {
+            "id": "small",
+            "label": "Small box (up to 10 kg)",
+            "maxKg": 10,
+            "rate": 7980
+          },
+          {
+            "id": "medium",
+            "label": "Medium box (up to 20 kg)",
+            "maxKg": 20,
+            "rate": 13860
+          },
+          {
+            "id": "large",
+            "label": "Large box (up to 32 kg)",
+            "maxKg": 32,
+            "rate": 20160
+          }
+        ]
+      }
+    },
+    {
+      "id": "india-dubai-air",
+      "service": "air",
+      "origin": "india",
+      "destination": "dubai",
+      "currency": "INR",
+      "minCharge": 28560,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 5,
+        "max": 9
+      },
+      "includes": [
+        "Airport-to-airport freight",
+        "Airline security screening"
+      ],
+      "exclusions": [
+        "Customs clearance and duties",
+        "Pickup and delivery unless selected",
+        "Storage at destination"
+      ],
+      "pricing": {
+        "model": "chargeable-kg",
+        "ratePerKg": 630,
+        "minKg": 45,
+        "volumetricDivisor": 6000,
+        "maxKg": 2000
+      }
+    },
+    {
+      "id": "india-dubai-ocean-lcl",
+      "service": "ocean-lcl",
+      "origin": "india",
+      "destination": "dubai",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 35,
+        "max": 55
+      },
+      "includes": [
+        "Port-to-port consolidation",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination port and terminal charges",
+        "Customs duties",
+        "Inland transport"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 11340,
+        "minCbm": 1,
+        "maxCbm": 15
+      }
+    },
+    {
+      "id": "india-dubai-ocean-fcl",
+      "service": "ocean-fcl",
+      "origin": "india",
+      "destination": "dubai",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 30,
+        "max": 50
+      },
+      "includes": [
+        "Container ocean freight",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination terminal handling",
+        "Customs duties",
+        "Container detention beyond free days"
+      ],
+      "pricing": {
+        "model": "per-container",
+        "containers": [
+          {
+            "size": "20ft",
+            "rate": 222600
+          },
+          {
+            "size": "40ft",
+            "rate": 327600
+          },
+          {
+            "size": "40ft-hc",
+            "rate": 348600
+          }
+        ]
+      }
+    },
+    {
+      "id": "india-dubai-relocation",
+      "service": "relocation",
+      "origin": "india",
+      "destination": "dubai",
+      "currency": "INR",
+      "minCharge": 126000,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 45,
+        "max": 75
+      },
+      "includes": [
+        "Professional packing and loading",
+        "Export documentation",
+        "Door-to-door coordination"
+      ],
+      "exclusions": [
+        "Destination duties and inspections",
+        "Storage",
+        "Stairs/long-carry fees",
+        "Insurance unless selected"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 13860,
+        "minCbm": 5,
+        "maxCbm": 28
+      }
+    },
+    {
+      "id": "india-dubai-ecommerce",
+      "service": "ecommerce",
+      "origin": "india",
+      "destination": "dubai",
+      "currency": "INR",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 6,
+        "max": 10
+      },
+      "includes": [
+        "Receiving from multiple vendors",
+        "Consolidation into one shipment"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Storage beyond 30 days"
+      ],
+      "pricing": {
+        "model": "per-package",
+        "ratePerPackage": 500,
+        "ratePerKg": 760,
+        "maxKgPerPackage": 30
+      }
+    },
+    {
+      "id": "dubai-canada-courier",
+      "service": "courier",
+      "origin": "dubai",
+      "destination": "canada",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 4,
+        "max": 7
+      },
+      "includes": [
+        "Door pickup and delivery",
+        "Online tracking"
+      ],
+      "exclusions": [
+        "Destination duties and taxes",
+        "Remote-area surcharge where applicable"
+      ],
+      "pricing": {
+        "model": "weight-slab",
+        "maxKg": 30,
+        "slabs": [
+          {
+            "upToKg": 0.5,
+            "rate": 139.5,
+            "basis": "flat"
+          },
+          {
+            "upToKg": 2,
+            "rate": 95.5,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 10,
+            "rate": 62.5,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 30,
+            "rate": 47.5,
+            "basis": "per-kg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dubai-canada-small-package",
+      "service": "small-package",
+      "origin": "dubai",
+      "destination": "canada",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 7,
+        "max": 12
+      },
+      "includes": [
+        "Door pickup",
+        "Basic liability cover"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Packing material"
+      ],
+      "pricing": {
+        "model": "per-box",
+        "boxes": [
+          {
+            "id": "small",
+            "label": "Small box (up to 10 kg)",
+            "maxKg": 10,
+            "rate": 349
+          },
+          {
+            "id": "medium",
+            "label": "Medium box (up to 20 kg)",
+            "maxKg": 20,
+            "rate": 606
+          },
+          {
+            "id": "large",
+            "label": "Large box (up to 32 kg)",
+            "maxKg": 32,
+            "rate": 881.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "dubai-canada-air",
+      "service": "air",
+      "origin": "dubai",
+      "destination": "canada",
+      "currency": "AED",
+      "minCharge": 1248.5,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 5,
+        "max": 9
+      },
+      "includes": [
+        "Airport-to-airport freight",
+        "Airline security screening"
+      ],
+      "exclusions": [
+        "Customs clearance and duties",
+        "Pickup and delivery unless selected",
+        "Storage at destination"
+      ],
+      "pricing": {
+        "model": "chargeable-kg",
+        "ratePerKg": 27.5,
+        "minKg": 45,
+        "volumetricDivisor": 6000,
+        "maxKg": 2000
+      }
+    },
+    {
+      "id": "dubai-canada-ocean-lcl",
+      "service": "ocean-lcl",
+      "origin": "dubai",
+      "destination": "canada",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 35,
+        "max": 55
+      },
+      "includes": [
+        "Port-to-port consolidation",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination port and terminal charges",
+        "Customs duties",
+        "Inland transport"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 496,
+        "minCbm": 1,
+        "maxCbm": 15
+      }
+    },
+    {
+      "id": "dubai-canada-ocean-fcl",
+      "service": "ocean-fcl",
+      "origin": "dubai",
+      "destination": "canada",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 30,
+        "max": 50
+      },
+      "includes": [
+        "Container ocean freight",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination terminal handling",
+        "Customs duties",
+        "Container detention beyond free days"
+      ],
+      "pricing": {
+        "model": "per-container",
+        "containers": [
+          {
+            "size": "20ft",
+            "rate": 9732
+          },
+          {
+            "size": "40ft",
+            "rate": 14323
+          },
+          {
+            "size": "40ft-hc",
+            "rate": 15241
+          }
+        ]
+      }
+    },
+    {
+      "id": "dubai-canada-relocation",
+      "service": "relocation",
+      "origin": "dubai",
+      "destination": "canada",
+      "currency": "AED",
+      "minCharge": 5509,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 45,
+        "max": 75
+      },
+      "includes": [
+        "Professional packing and loading",
+        "Export documentation",
+        "Door-to-door coordination"
+      ],
+      "exclusions": [
+        "Destination duties and inspections",
+        "Storage",
+        "Stairs/long-carry fees",
+        "Insurance unless selected"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 606,
+        "minCbm": 5,
+        "maxCbm": 28
+      }
+    },
+    {
+      "id": "dubai-canada-ecommerce",
+      "service": "ecommerce",
+      "origin": "dubai",
+      "destination": "canada",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 6,
+        "max": 10
+      },
+      "includes": [
+        "Receiving from multiple vendors",
+        "Consolidation into one shipment"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Storage beyond 30 days"
+      ],
+      "pricing": {
+        "model": "per-package",
+        "ratePerPackage": 22,
+        "ratePerKg": 33,
+        "maxKgPerPackage": 30
+      }
+    },
+    {
+      "id": "dubai-usa-courier",
+      "service": "courier",
+      "origin": "dubai",
+      "destination": "usa",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 4,
+        "max": 7
+      },
+      "includes": [
+        "Door pickup and delivery",
+        "Online tracking"
+      ],
+      "exclusions": [
+        "Destination duties and taxes",
+        "Remote-area surcharge where applicable"
+      ],
+      "pricing": {
+        "model": "weight-slab",
+        "maxKg": 30,
+        "slabs": [
+          {
+            "upToKg": 0.5,
+            "rate": 139.5,
+            "basis": "flat"
+          },
+          {
+            "upToKg": 2,
+            "rate": 95.5,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 10,
+            "rate": 62.5,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 30,
+            "rate": 47.5,
+            "basis": "per-kg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dubai-usa-small-package",
+      "service": "small-package",
+      "origin": "dubai",
+      "destination": "usa",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 7,
+        "max": 12
+      },
+      "includes": [
+        "Door pickup",
+        "Basic liability cover"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Packing material"
+      ],
+      "pricing": {
+        "model": "per-box",
+        "boxes": [
+          {
+            "id": "small",
+            "label": "Small box (up to 10 kg)",
+            "maxKg": 10,
+            "rate": 349
+          },
+          {
+            "id": "medium",
+            "label": "Medium box (up to 20 kg)",
+            "maxKg": 20,
+            "rate": 606
+          },
+          {
+            "id": "large",
+            "label": "Large box (up to 32 kg)",
+            "maxKg": 32,
+            "rate": 881.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "dubai-usa-air",
+      "service": "air",
+      "origin": "dubai",
+      "destination": "usa",
+      "currency": "AED",
+      "minCharge": 1248.5,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 5,
+        "max": 9
+      },
+      "includes": [
+        "Airport-to-airport freight",
+        "Airline security screening"
+      ],
+      "exclusions": [
+        "Customs clearance and duties",
+        "Pickup and delivery unless selected",
+        "Storage at destination"
+      ],
+      "pricing": {
+        "model": "chargeable-kg",
+        "ratePerKg": 27.5,
+        "minKg": 45,
+        "volumetricDivisor": 6000,
+        "maxKg": 2000
+      }
+    },
+    {
+      "id": "dubai-usa-ocean-lcl",
+      "service": "ocean-lcl",
+      "origin": "dubai",
+      "destination": "usa",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 35,
+        "max": 55
+      },
+      "includes": [
+        "Port-to-port consolidation",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination port and terminal charges",
+        "Customs duties",
+        "Inland transport"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 496,
+        "minCbm": 1,
+        "maxCbm": 15
+      }
+    },
+    {
+      "id": "dubai-usa-ocean-fcl",
+      "service": "ocean-fcl",
+      "origin": "dubai",
+      "destination": "usa",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 30,
+        "max": 50
+      },
+      "includes": [
+        "Container ocean freight",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination terminal handling",
+        "Customs duties",
+        "Container detention beyond free days"
+      ],
+      "pricing": {
+        "model": "per-container",
+        "containers": [
+          {
+            "size": "20ft",
+            "rate": 9732
+          },
+          {
+            "size": "40ft",
+            "rate": 14323
+          },
+          {
+            "size": "40ft-hc",
+            "rate": 15241
+          }
+        ]
+      }
+    },
+    {
+      "id": "dubai-usa-relocation",
+      "service": "relocation",
+      "origin": "dubai",
+      "destination": "usa",
+      "currency": "AED",
+      "minCharge": 5509,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 45,
+        "max": 75
+      },
+      "includes": [
+        "Professional packing and loading",
+        "Export documentation",
+        "Door-to-door coordination"
+      ],
+      "exclusions": [
+        "Destination duties and inspections",
+        "Storage",
+        "Stairs/long-carry fees",
+        "Insurance unless selected"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 606,
+        "minCbm": 5,
+        "maxCbm": 28
+      }
+    },
+    {
+      "id": "dubai-usa-ecommerce",
+      "service": "ecommerce",
+      "origin": "dubai",
+      "destination": "usa",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 6,
+        "max": 10
+      },
+      "includes": [
+        "Receiving from multiple vendors",
+        "Consolidation into one shipment"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Storage beyond 30 days"
+      ],
+      "pricing": {
+        "model": "per-package",
+        "ratePerPackage": 22,
+        "ratePerKg": 33,
+        "maxKgPerPackage": 30
+      }
+    },
+    {
+      "id": "dubai-india-courier",
+      "service": "courier",
+      "origin": "dubai",
+      "destination": "india",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 4,
+        "max": 7
+      },
+      "includes": [
+        "Door pickup and delivery",
+        "Online tracking"
+      ],
+      "exclusions": [
+        "Destination duties and taxes",
+        "Remote-area surcharge where applicable"
+      ],
+      "pricing": {
+        "model": "weight-slab",
+        "maxKg": 30,
+        "slabs": [
+          {
+            "upToKg": 0.5,
+            "rate": 139.5,
+            "basis": "flat"
+          },
+          {
+            "upToKg": 2,
+            "rate": 95.5,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 10,
+            "rate": 62.5,
+            "basis": "per-kg"
+          },
+          {
+            "upToKg": 30,
+            "rate": 47.5,
+            "basis": "per-kg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dubai-india-small-package",
+      "service": "small-package",
+      "origin": "dubai",
+      "destination": "india",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 7,
+        "max": 12
+      },
+      "includes": [
+        "Door pickup",
+        "Basic liability cover"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Packing material"
+      ],
+      "pricing": {
+        "model": "per-box",
+        "boxes": [
+          {
+            "id": "small",
+            "label": "Small box (up to 10 kg)",
+            "maxKg": 10,
+            "rate": 349
+          },
+          {
+            "id": "medium",
+            "label": "Medium box (up to 20 kg)",
+            "maxKg": 20,
+            "rate": 606
+          },
+          {
+            "id": "large",
+            "label": "Large box (up to 32 kg)",
+            "maxKg": 32,
+            "rate": 881.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "dubai-india-air",
+      "service": "air",
+      "origin": "dubai",
+      "destination": "india",
+      "currency": "AED",
+      "minCharge": 1248.5,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 5,
+        "max": 9
+      },
+      "includes": [
+        "Airport-to-airport freight",
+        "Airline security screening"
+      ],
+      "exclusions": [
+        "Customs clearance and duties",
+        "Pickup and delivery unless selected",
+        "Storage at destination"
+      ],
+      "pricing": {
+        "model": "chargeable-kg",
+        "ratePerKg": 27.5,
+        "minKg": 45,
+        "volumetricDivisor": 6000,
+        "maxKg": 2000
+      }
+    },
+    {
+      "id": "dubai-india-ocean-lcl",
+      "service": "ocean-lcl",
+      "origin": "dubai",
+      "destination": "india",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 35,
+        "max": 55
+      },
+      "includes": [
+        "Port-to-port consolidation",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination port and terminal charges",
+        "Customs duties",
+        "Inland transport"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 496,
+        "minCbm": 1,
+        "maxCbm": 15
+      }
+    },
+    {
+      "id": "dubai-india-ocean-fcl",
+      "service": "ocean-fcl",
+      "origin": "dubai",
+      "destination": "india",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 30,
+        "max": 50
+      },
+      "includes": [
+        "Container ocean freight",
+        "Bill of lading"
+      ],
+      "exclusions": [
+        "Destination terminal handling",
+        "Customs duties",
+        "Container detention beyond free days"
+      ],
+      "pricing": {
+        "model": "per-container",
+        "containers": [
+          {
+            "size": "20ft",
+            "rate": 9732
+          },
+          {
+            "size": "40ft",
+            "rate": 14323
+          },
+          {
+            "size": "40ft-hc",
+            "rate": 15241
+          }
+        ]
+      }
+    },
+    {
+      "id": "dubai-india-relocation",
+      "service": "relocation",
+      "origin": "dubai",
+      "destination": "india",
+      "currency": "AED",
+      "minCharge": 5509,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 45,
+        "max": 75
+      },
+      "includes": [
+        "Professional packing and loading",
+        "Export documentation",
+        "Door-to-door coordination"
+      ],
+      "exclusions": [
+        "Destination duties and inspections",
+        "Storage",
+        "Stairs/long-carry fees",
+        "Insurance unless selected"
+      ],
+      "pricing": {
+        "model": "per-cbm",
+        "ratePerCbm": 606,
+        "minCbm": 5,
+        "maxCbm": 28
+      }
+    },
+    {
+      "id": "dubai-india-ecommerce",
+      "service": "ecommerce",
+      "origin": "dubai",
+      "destination": "india",
+      "currency": "AED",
+      "minCharge": 0,
+      "validFrom": "2026-01-01",
+      "validTo": "2027-06-30",
+      "enabled": true,
+      "status": "sample",
+      "notes": "Illustrative sample rate for the website demo. Not a company price.",
+      "transitDays": {
+        "min": 6,
+        "max": 10
+      },
+      "includes": [
+        "Receiving from multiple vendors",
+        "Consolidation into one shipment"
+      ],
+      "exclusions": [
+        "Duties and taxes",
+        "Storage beyond 30 days"
+      ],
+      "pricing": {
+        "model": "per-package",
+        "ratePerPackage": 22,
+        "ratePerKg": 33,
+        "maxKgPerPackage": 30
+      }
+    }
+  ]
+}

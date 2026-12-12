@@ -1,0 +1,54 @@
+---
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import OfficeCard from "../../components/OfficeCard.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { COUNTRIES } from "../../data/countries";
+import { ROUTES } from "../../data/routes";
+import { officeFor } from "../../data/offices";
+import { COUNTRY_NAMES, SERVICE_LABELS, COUNTRY_SHORT, url } from "../../lib/catalog";
+import { routeCode } from "../../lib/hubs";
+import { faqSchema } from "../../lib/schema";
+export function getStaticPaths() { return COUNTRIES.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props;
+const outbound = ROUTES.filter((r) => r.origin === c.id);
+const inbound = ROUTES.filter((r) => r.destination === c.id);
+const services = [...new Set([...outbound, ...inbound].flatMap((r) => r.services))];
+---
+<Base title={c.seo.title} description={c.seo.description} path={`/countries/${c.slug}`} crumbs={[{ name: "Countries", path: "countries" }, { name: c.name, path: `countries/${c.slug}` }]} schema={[faqSchema(c.faqs)]}>
+  <section class="hero theme-deep texture hero-rel">
+    <span class="ghost-code" aria-hidden="true">{COUNTRY_SHORT[c.id]}</span>
+    <div class="container">
+      <p class="eyebrow">Country hub · {c.currency} · {c.timeZone}</p>
+      <h1>{c.h1}</h1>
+      <p class="lede">{c.lede}</p>
+      <div class="row"><a class="btn" href={url(`quote?from=${c.id}`)}>Get a quote</a><a class="btn btn-secondary" href={url(`pricing-calculator?from=${c.id}`)}>Estimate the cost</a></div>
+    </div>
+  </section>
+  <section class="section"><div class="container">
+    <p class="eyebrow">Routes</p><h2>Shipping from {c.short}</h2>
+    <div class="grid g3">{outbound.map((r) => (
+      <article class="card card-link card-rule"><p class="route-code">{routeCode(r.origin, r.destination)}</p>
+        <h3><a class="cover" href={url(`routes/${r.slug}`)}>{COUNTRY_NAMES[r.origin]} to {COUNTRY_NAMES[r.destination]}</a></h3>
+        <p class="tags">{r.services.length} services</p></article>
+    ))}</div>
+    <h2 class="mt">Shipping to {c.short}</h2>
+    <div class="grid g3">{inbound.map((r) => (
+      <article class="card card-link"><p class="route-code">{routeCode(r.origin, r.destination)}</p>
+        <h3><a class="cover" href={url(`routes/${r.slug}`)}>{COUNTRY_NAMES[r.origin]} to {COUNTRY_NAMES[r.destination]}</a></h3>
+        <p class="tags">{r.services.length} services</p></article>
+    ))}</div>
+  </div></section>
+  <section class="section section-alt"><div class="container split">
+    <div><p class="eyebrow">Why {c.short}</p><h2>What we handle in {c.short}</h2><ul class="checklist">{c.highlights.map((h) => <li>{h}</li>)}</ul></div>
+    <div><h3>Services on {c.short} routes</h3><ul class="checklist">{services.map((s) => <li>{SERVICE_LABELS[s]}</li>)}</ul>
+      <div class="notice"><p>Customs in {c.short} is administered by the <a href={c.customsAuthority.url} rel="noopener">{c.customsAuthority.name}</a>. Rules change; we confirm current documentation with every quote.</p></div></div>
+  </div></section>
+  <section class="section"><div class="container split">
+    <div><p class="eyebrow">Office</p><h2>Our {c.short} contact point</h2><p class="muted">Local enquiries, surveys and documentation support.</p></div>
+    <OfficeCard office={officeFor(c.id)} />
+  </div></section>
+  <section class="section section-alt"><div class="container-text"><Faq items={c.faqs} /></div></section>
+  <CtaBand quoteHref={url(`quote?from=${c.id}`)} calcHref={url(`pricing-calculator?from=${c.id}`)} />
+</Base>
+<style>.mt { margin-top: var(--space-7); }</style>

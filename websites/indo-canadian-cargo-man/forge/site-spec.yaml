@@ -1,0 +1,561 @@
+# Forge site spec: Indo Canadian Cargo Man (demo)
+version: 1
+mode: demo
+project:
+  name: "Indo Canadian Cargo Man: Global Relocation & Logistics"
+  slug: indo-canadian-cargo-man
+  officialWebsite: "https://www.indocanadiancargoman.com/"
+  positioning: "One Partner. Every Shipment. Across Every Border."
+  markets: [canada, usa, india, dubai]
+  audience: [individuals, families, NRIs, corporate, commercial shippers, e-commerce, small enterprises]
+  primaryConversion: quote_request
+stack: { framework: astro, output: static, hosting: "kushbatra.com/website/indo-canadian-cargo-man (demo proxy)" }
+demo:
+  base: /website/indo-canadian-cargo-man
+  noindex: true
+features:
+  - id: pricing-calculator
+    notes: "Approved rate tables only; quote request when no approved, enabled, in-date lane. Sample mode clearly watermarked. CAD/USD/INR/AED."
+  - id: rate-admin
+    notes: "Demo: browser-local editor at /admin/rates (lanes, slabs, surcharges, FX, validity, disable). Production: CMS-backed pricing DB behind auth, owned by client."
+  - id: quote-forms
+    notes: "Relocation, courier, freight. Demo stores leads locally; production posts to CRM webhook with routing by form and country."
+  - id: whatsapp
+    notes: "Prefilled message with reference ID once a verified WhatsApp number is supplied."
+  - id: analytics
+    notes: "GA4 + Search Console at launch under client-owned accounts; dataLayer generate_lead event already emitted."
+needsClientInput:
+  - Office addresses, phones, emails and hours for Canada, USA, India, Dubai; office vs partner status
+  - Approved rate sheets per lane, FX policy, surcharges and validity
+  - Verified WhatsApp number and quote inbox; CRM choice
+  - Licences/registrations, years in operation, team bios (none published until verified)
+pages:
+  - path: "/"
+    template: home
+    purpose: "Brand entry; routes users to the 7 services, 4 country hubs, 12 routes, calculator and quote."
+    primaryQuery: "international shipping and relocation company"
+    secondaryQueries: ["indo canadian cargo man","canada india cargo company","international movers canada india usa dubai"]
+    intent: navigational
+    indexable: true
+    render: ssg
+    schema: ["Organization","WebSite"]
+    meta: { title: "Global Relocation & Freight | Indo Canadian Cargo Man", description: "Relocation, air and ocean freight, courier and e-commerce logistics across Canada, the USA, India and Dubai. Check indicative pricing or request a quote." }
+    cta: "Get a quote"
+    linksTo: ["/services","/countries","/routes/canada-to-india","/routes/india-to-canada","/pricing-calculator","/quote","/offices","/insights","/about"]
+  - path: "/about"
+    template: about
+    purpose: "E-E-A-T and entity page: verified company facts, people, offices, partners shown separately."
+    primaryQuery: "indo canadian cargo man"
+    secondaryQueries: ["indo canadian cargo man reviews","who is indo canadian cargo man"]
+    intent: navigational
+    indexable: true
+    render: ssg
+    schema: ["AboutPage","Organization","BreadcrumbList"]
+    meta: { title: "About Us | Indo Canadian Cargo Man", description: "Who we are, the four markets we serve and how we handle relocation, freight and courier shipments between Canada, the USA, India and Dubai. Meet the team." }
+    cta: "Contact an office"
+    linksTo: ["/offices","/services","/countries","/contact"]
+  - path: "/services"
+    template: services-hub
+    purpose: "Hub for the 7 service spokes (not in the client menu as a label; reached via the Services dropdown heading and breadcrumbs)."
+    primaryQuery: "international logistics services"
+    secondaryQueries: ["freight and relocation services","shipping services canada india usa uae"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["CollectionPage","BreadcrumbList"]
+    meta: { title: "Logistics & Relocation Services | Indo Canadian Cargo Man", description: "Seven services, one partner: relocation, air freight, ocean freight, road, courier, e-commerce logistics and commercial cargo across four markets. Compare them." }
+    cta: "Get a quote"
+    linksTo: ["/services/international-relocation","/services/air-freight","/services/ocean-freight","/services/road-transportation","/services/courier","/services/ecommerce-logistics","/services/commercial-cargo","/quote"]
+  - path: "/services/international-relocation"
+    template: service
+    purpose: "Service spoke: what it is, modes, how it is priced, which routes it runs on, documents, FAQs."
+    primaryQuery: "international relocation services"
+    secondaryQueries: ["international movers","overseas moving company","corporate relocation services"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "International Relocation & Moving | Indo Canadian Cargo Man", description: "Door-to-door international moves for families, NRIs and corporate transferees between Canada, the USA, India and Dubai: packing, freight, customs and delivery." }
+    cta: "Get a quote"
+    linksTo: ["/services","/quote/relocation","/routes/canada-to-india","/routes/usa-to-dubai","/routes/india-to-canada","/services/ocean-freight","/insights/transfer-of-residence-india","/insights/moving-to-dubai-shipping-household-goods","/countries"]
+  - path: "/services/air-freight"
+    template: service
+    purpose: "Service spoke: what it is, modes, how it is priced, which routes it runs on, documents, FAQs."
+    primaryQuery: "air freight services"
+    secondaryQueries: ["international air cargo","air freight forwarder","air cargo to india"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "Air Freight Services | Indo Canadian Cargo Man", description: "Air cargo for time-sensitive personal and commercial shipments across Canada, the USA, India and Dubai. Chargeable weight explained, and indicative pricing." }
+    cta: "Get a quote"
+    linksTo: ["/services","/quote/freight","/pricing-calculator","/insights/cbm-vs-per-kg-shipping-cost","/services/ocean-freight","/services/commercial-cargo","/routes/canada-to-india","/routes/india-to-usa","/countries"]
+  - path: "/services/ocean-freight"
+    template: service
+    purpose: "Service spoke: what it is, modes, how it is priced, which routes it runs on, documents, FAQs."
+    primaryQuery: "ocean freight services"
+    secondaryQueries: ["sea freight shipping","lcl shipping","fcl container shipping"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "Ocean Freight: LCL & FCL Shipping | Indo Canadian Cargo Man", description: "Sea freight for household goods and commercial cargo: shared LCL by the cubic metre or full 20ft and 40ft containers between Canada, the USA, India and Dubai." }
+    cta: "Get a quote"
+    linksTo: ["/services","/quote/freight","/pricing-calculator","/insights/cbm-vs-per-kg-shipping-cost","/services/air-freight","/services/international-relocation","/routes/canada-to-india","/routes/dubai-to-india","/countries"]
+  - path: "/services/road-transportation"
+    template: service
+    purpose: "Service spoke: what it is, modes, how it is priced, which routes it runs on, documents, FAQs."
+    primaryQuery: "cross border trucking canada usa"
+    secondaryQueries: ["ltl freight canada to usa","ftl trucking canada usa","cross border freight"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "Canada–USA Cross-Border Trucking | Indo Canadian Cargo Man", description: "LTL pallets and full truckloads between Canada and the USA, plus domestic road legs that connect air and ocean shipments to your door. Request a freight quote." }
+    cta: "Get a quote"
+    linksTo: ["/services","/quote/freight","/routes/canada-to-usa","/routes/usa-to-canada","/services/commercial-cargo","/services/ecommerce-logistics","/countries/canada","/countries/usa","/countries"]
+  - path: "/services/courier"
+    template: service
+    purpose: "Service spoke: what it is, modes, how it is priced, which routes it runs on, documents, FAQs."
+    primaryQuery: "international courier services"
+    secondaryQueries: ["send parcel to india","international courier for documents","small package shipping international"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "International Courier Services | Indo Canadian Cargo Man", description: "Send documents, parcels and boxes between Canada, the USA, India and Dubai. Per-kg and per-box pricing, packing guidance and a courier quote in one form." }
+    cta: "Get a quote"
+    linksTo: ["/services","/quote/courier","/pricing-calculator","/routes/canada-to-india","/routes/india-to-canada","/routes/india-to-usa","/routes/dubai-to-india","/insights/cbm-vs-per-kg-shipping-cost","/countries"]
+  - path: "/services/ecommerce-logistics"
+    template: service
+    purpose: "Service spoke: what it is, modes, how it is priced, which routes it runs on, documents, FAQs."
+    primaryQuery: "cross border ecommerce logistics"
+    secondaryQueries: ["international ecommerce shipping","ship from india to usa for online sellers","ecommerce fulfilment canada usa"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "Cross-Border E-commerce Logistics | Indo Canadian Cargo Man", description: "Cross-border shipping for online sellers between India, Canada, the USA and Dubai: consolidated freight, parcel injection and customs paperwork." }
+    cta: "Get a quote"
+    linksTo: ["/services","/quote/freight","/services/courier","/services/air-freight","/routes/india-to-usa","/routes/india-to-canada","/routes/canada-to-usa","/countries"]
+  - path: "/services/commercial-cargo"
+    template: service
+    purpose: "Service spoke: what it is, modes, how it is priced, which routes it runs on, documents, FAQs."
+    primaryQuery: "commercial cargo shipping"
+    secondaryQueries: ["freight forwarding company","b2b freight forwarding","international pallet shipping"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "Commercial Cargo Shipping | Indo Canadian Cargo Man", description: "Freight forwarding for businesses: pallets, machinery, retail stock and project cargo by air, sea and road across Canada, the USA, India and the UAE." }
+    cta: "Get a quote"
+    linksTo: ["/services","/quote/freight","/services/air-freight","/services/ocean-freight","/services/road-transportation","/countries","/insights/cbm-vs-per-kg-shipping-cost","/countries"]
+  - path: "/countries"
+    template: countries-hub
+    purpose: "Hub for 4 country hubs and the 4x3 route matrix (all 12 routes linked from here)."
+    primaryQuery: "shipping between canada usa india and uae"
+    secondaryQueries: ["international shipping routes","canada india usa dubai cargo"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["CollectionPage","BreadcrumbList"]
+    meta: { title: "Countries & Shipping Routes | Indo Canadian Cargo Man", description: "Four markets, twelve directional routes. Choose where you are shipping from and to for services, customs guidance, indicative pricing and a quote request." }
+    cta: "Pick a route"
+    linksTo: ["/countries/canada","/countries/usa","/countries/india","/countries/dubai","/routes/canada-to-india","/routes/canada-to-usa","/routes/canada-to-dubai","/routes/usa-to-canada","/routes/usa-to-india","/routes/usa-to-dubai","/routes/india-to-canada","/routes/india-to-usa","/routes/india-to-dubai","/routes/dubai-to-canada","/routes/dubai-to-usa","/routes/dubai-to-india","/pricing-calculator"]
+  - path: "/countries/canada"
+    template: country
+    purpose: "Market hub: services available in this market, all 6 routes touching it (3 out, 3 in), import basics with official links, office."
+    primaryQuery: "international shipping company canada"
+    secondaryQueries: ["freight forwarder canada","cargo company brampton","international movers canada"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "International Shipping in Canada | Indo Canadian Cargo Man", description: "Shipping, freight and relocation to and from Canada: routes to India, the USA and Dubai, CBSA import basics, our Canada office and a quote request." }
+    cta: "Get a quote"
+    linksTo: ["/countries","/routes/canada-to-usa","/routes/usa-to-canada","/routes/canada-to-india","/routes/india-to-canada","/routes/canada-to-dubai","/routes/dubai-to-canada","/offices/canada","/services/international-relocation","/services/courier","/services/air-freight","/services/ocean-freight","/services/road-transportation","/pricing-calculator?from=canada"]
+  - path: "/countries/usa"
+    template: country
+    purpose: "Market hub: services available in this market, all 6 routes touching it (3 out, 3 in), import basics with official links, office."
+    primaryQuery: "international shipping company usa"
+    secondaryQueries: ["freight forwarder usa","international movers usa","ship from usa overseas"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "International Shipping in the USA | Indo Canadian Cargo Man", description: "Shipping, freight and relocation to and from the USA: routes to Canada, India and Dubai, US customs basics, our US office and a quote in minutes." }
+    cta: "Get a quote"
+    linksTo: ["/countries","/routes/usa-to-canada","/routes/canada-to-usa","/routes/usa-to-india","/routes/india-to-usa","/routes/usa-to-dubai","/routes/dubai-to-usa","/offices/usa","/services/international-relocation","/services/courier","/services/air-freight","/services/ocean-freight","/services/road-transportation","/pricing-calculator?from=usa"]
+  - path: "/countries/india"
+    template: country
+    purpose: "Market hub: services available in this market, all 6 routes touching it (3 out, 3 in), import basics with official links, office."
+    primaryQuery: "international cargo services india"
+    secondaryQueries: ["international courier from india","freight forwarder india","nri relocation services"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "International Cargo Services India | Indo Canadian Cargo Man", description: "International cargo, courier and relocation to and from India: routes to Canada, the USA and Dubai, Indian customs and TR basics, office and quotes." }
+    cta: "Get a quote"
+    linksTo: ["/countries","/routes/india-to-canada","/routes/canada-to-india","/routes/india-to-usa","/routes/usa-to-india","/routes/india-to-dubai","/routes/dubai-to-india","/offices/india","/services/international-relocation","/services/courier","/services/air-freight","/services/ocean-freight","/pricing-calculator?from=india"]
+  - path: "/countries/dubai"
+    template: country
+    purpose: "Market hub: services available in this market, all 6 routes touching it (3 out, 3 in), import basics with official links, office."
+    primaryQuery: "international shipping company dubai"
+    secondaryQueries: ["cargo company in dubai","international movers dubai","freight forwarder uae"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "Dubai & UAE International Shipping | Indo Canadian Cargo Man", description: "Shipping, cargo and relocation to and from Dubai and the UAE: routes to Canada, the USA and India, UAE customs basics, our Dubai office and quotes." }
+    cta: "Get a quote"
+    linksTo: ["/countries","/routes/dubai-to-canada","/routes/canada-to-dubai","/routes/dubai-to-usa","/routes/usa-to-dubai","/routes/dubai-to-india","/routes/india-to-dubai","/offices/dubai","/services/international-relocation","/services/courier","/services/air-freight","/services/ocean-freight","/pricing-calculator?from=dubai"]
+  - path: "/routes/canada-to-india"
+    template: route
+    purpose: "Directional route Canada -> India: modes, what people ship on this lane, destination import rules (official links), documents, rate-table pricing or quote fallback, FAQs."
+    primaryQuery: "shipping from canada to india"
+    secondaryQueries: ["courier from canada to india","cargo to india from canada","moving from canada to india"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "Canada to India Shipping & Courier | Indo Canadian Cargo Man", description: "Ship parcels, personal effects and household goods from Canada to India by air or sea, door to door. Customs and TR guidance, indicative pricing and a quote." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/countries/canada","/countries/india","/routes/india-to-canada","/insights/transfer-of-residence-india","/services/courier","/services/international-relocation","/services/air-freight","/services/ocean-freight","/offices/canada","/offices/india","/pricing-calculator?from=canada&to=india","/quote/courier?from=canada&to=india"]
+  - path: "/routes/canada-to-usa"
+    template: route
+    purpose: "Directional route Canada -> USA: modes, what people ship on this lane, destination import rules (official links), documents, rate-table pricing or quote fallback, FAQs."
+    primaryQuery: "shipping from canada to usa"
+    secondaryQueries: ["moving from canada to usa","cross border shipping canada to usa","ltl freight canada to usa"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "Canada to USA Shipping & Moving | Indo Canadian Cargo Man", description: "Cross-border shipping from Canada to the USA: LTL and full-truckload freight, household moves and parcels. US customs basics and indicative pricing." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/countries/canada","/countries/usa","/routes/usa-to-canada","/services/road-transportation","/services/international-relocation","/services/ecommerce-logistics","/services/courier","/offices/canada","/offices/usa","/pricing-calculator?from=canada&to=usa","/quote/courier?from=canada&to=usa"]
+  - path: "/routes/canada-to-dubai"
+    template: route
+    purpose: "Directional route Canada -> Dubai: modes, what people ship on this lane, destination import rules (official links), documents, rate-table pricing or quote fallback, FAQs."
+    primaryQuery: "shipping from canada to dubai"
+    secondaryQueries: ["moving from canada to dubai","cargo from canada to uae","courier from canada to dubai"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "Canada to Dubai Shipping & Moving | Indo Canadian Cargo Man", description: "Moving to Dubai from Canada? Ship household goods by sea, urgent items by air and parcels by courier. UAE customs basics, indicative pricing and a quote." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/countries/canada","/countries/dubai","/routes/dubai-to-canada","/insights/moving-to-dubai-shipping-household-goods","/services/international-relocation","/services/ocean-freight","/services/air-freight","/services/courier","/offices/canada","/offices/dubai","/pricing-calculator?from=canada&to=dubai","/quote/relocation?from=canada&to=dubai"]
+  - path: "/routes/usa-to-canada"
+    template: route
+    purpose: "Directional route USA -> Canada: modes, what people ship on this lane, destination import rules (official links), documents, rate-table pricing or quote fallback, FAQs."
+    primaryQuery: "shipping from usa to canada"
+    secondaryQueries: ["moving from usa to canada","cross border freight usa to canada","courier from usa to canada"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "USA to Canada Shipping & Moving | Indo Canadian Cargo Man", description: "Moving or shipping from the USA to Canada: household goods, LTL and truckload freight and parcels. CBSA settler basics, indicative pricing and a quote request." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/countries/usa","/countries/canada","/routes/canada-to-usa","/services/road-transportation","/services/international-relocation","/services/ecommerce-logistics","/services/courier","/offices/usa","/offices/canada","/pricing-calculator?from=usa&to=canada","/quote/courier?from=usa&to=canada"]
+  - path: "/routes/usa-to-india"
+    template: route
+    purpose: "Directional route USA -> India: modes, what people ship on this lane, destination import rules (official links), documents, rate-table pricing or quote fallback, FAQs."
+    primaryQuery: "shipping from usa to india"
+    secondaryQueries: ["courier from usa to india","cargo from usa to india","moving from usa to india"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "USA to India Shipping & Courier | Indo Canadian Cargo Man", description: "Send parcels, cargo and household goods from the USA to India by air or sea. Transfer of Residence basics, documents, indicative pricing and a fast quote form." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/countries/usa","/countries/india","/routes/india-to-usa","/insights/transfer-of-residence-india","/services/courier","/services/international-relocation","/services/air-freight","/services/ocean-freight","/offices/usa","/offices/india","/pricing-calculator?from=usa&to=india","/quote/courier?from=usa&to=india"]
+  - path: "/routes/usa-to-dubai"
+    template: route
+    purpose: "Directional route USA -> Dubai: modes, what people ship on this lane, destination import rules (official links), documents, rate-table pricing or quote fallback, FAQs."
+    primaryQuery: "moving from usa to dubai"
+    secondaryQueries: ["shipping from usa to dubai","shipping household goods usa to dubai","cargo from usa to uae"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "USA to Dubai Shipping & Moving | Indo Canadian Cargo Man", description: "Relocating from the USA to Dubai: sea freight for household goods, air freight for essentials and courier for documents. UAE customs basics and a quote request." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/countries/usa","/countries/dubai","/routes/dubai-to-usa","/insights/moving-to-dubai-shipping-household-goods","/services/international-relocation","/services/ocean-freight","/services/air-freight","/services/commercial-cargo","/offices/usa","/offices/dubai","/pricing-calculator?from=usa&to=dubai","/quote/relocation?from=usa&to=dubai"]
+  - path: "/routes/india-to-canada"
+    template: route
+    purpose: "Directional route India -> Canada: modes, what people ship on this lane, destination import rules (official links), documents, rate-table pricing or quote fallback, FAQs."
+    primaryQuery: "courier from india to canada"
+    secondaryQueries: ["shipping from india to canada","cargo from india to canada","moving from india to canada"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "India to Canada Courier & Cargo | Indo Canadian Cargo Man", description: "Send courier, cargo and household goods from India to Canada: student boxes, family parcels and full moves. CBSA basics, indicative pricing and a quick quote." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/countries/india","/countries/canada","/routes/canada-to-india","/services/courier","/services/international-relocation","/services/air-freight","/services/ecommerce-logistics","/services/ocean-freight","/offices/india","/offices/canada","/pricing-calculator?from=india&to=canada","/quote/courier?from=india&to=canada"]
+  - path: "/routes/india-to-usa"
+    template: route
+    purpose: "Directional route India -> USA: modes, what people ship on this lane, destination import rules (official links), documents, rate-table pricing or quote fallback, FAQs."
+    primaryQuery: "courier from india to usa"
+    secondaryQueries: ["shipping from india to usa","cargo from india to usa","india to usa parcel service"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "India to USA Courier & Cargo | Indo Canadian Cargo Man", description: "Courier, cargo and e-commerce shipments from India to the USA: parcels, commercial freight and personal effects. US customs basics and indicative pricing." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/countries/india","/countries/usa","/routes/usa-to-india","/services/courier","/services/ecommerce-logistics","/services/air-freight","/services/commercial-cargo","/services/ocean-freight","/offices/india","/offices/usa","/pricing-calculator?from=india&to=usa","/quote/courier?from=india&to=usa"]
+  - path: "/routes/india-to-dubai"
+    template: route
+    purpose: "Directional route India -> Dubai: modes, what people ship on this lane, destination import rules (official links), documents, rate-table pricing or quote fallback, FAQs."
+    primaryQuery: "courier from india to dubai"
+    secondaryQueries: ["cargo from india to dubai","shipping from india to uae","india to dubai cargo per kg"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "India to Dubai Courier & Cargo | Indo Canadian Cargo Man", description: "Send courier and cargo from India to Dubai and the UAE: parcels, commercial freight and relocation shipments. UAE customs basics and indicative pricing." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/countries/india","/countries/dubai","/routes/dubai-to-india","/services/courier","/services/commercial-cargo","/services/air-freight","/services/ocean-freight","/services/international-relocation","/offices/india","/offices/dubai","/pricing-calculator?from=india&to=dubai","/quote/courier?from=india&to=dubai"]
+  - path: "/routes/dubai-to-canada"
+    template: route
+    purpose: "Directional route Dubai -> Canada: modes, what people ship on this lane, destination import rules (official links), documents, rate-table pricing or quote fallback, FAQs."
+    primaryQuery: "moving from dubai to canada"
+    secondaryQueries: ["shipping from dubai to canada","cargo from dubai to canada","courier from uae to canada"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "Dubai to Canada Shipping & Moving | Indo Canadian Cargo Man", description: "Moving from Dubai to Canada: household goods by sea, urgent items by air and parcels by courier. CBSA settler and goods-to-follow basics, plus a quote request." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/countries/dubai","/countries/canada","/routes/canada-to-dubai","/services/international-relocation","/services/ocean-freight","/services/air-freight","/services/courier","/offices/dubai","/offices/canada","/pricing-calculator?from=dubai&to=canada","/quote/relocation?from=dubai&to=canada"]
+  - path: "/routes/dubai-to-usa"
+    template: route
+    purpose: "Directional route Dubai -> USA: modes, what people ship on this lane, destination import rules (official links), documents, rate-table pricing or quote fallback, FAQs."
+    primaryQuery: "shipping from dubai to usa"
+    secondaryQueries: ["moving from dubai to usa","cargo from dubai to usa","courier from uae to usa"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "Dubai to USA Shipping & Moving | Indo Canadian Cargo Man", description: "Ship cargo, parcels and household goods from Dubai to the USA by air or sea. US customs basics for returning residents, indicative pricing and a quote request." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/countries/dubai","/countries/usa","/routes/usa-to-dubai","/services/international-relocation","/services/ocean-freight","/services/air-freight","/services/commercial-cargo","/services/courier","/offices/dubai","/offices/usa","/pricing-calculator?from=dubai&to=usa","/quote/relocation?from=dubai&to=usa"]
+  - path: "/routes/dubai-to-india"
+    template: route
+    purpose: "Directional route Dubai -> India: modes, what people ship on this lane, destination import rules (official links), documents, rate-table pricing or quote fallback, FAQs."
+    primaryQuery: "cargo from dubai to india"
+    secondaryQueries: ["dubai to india cargo door to door","courier from dubai to india","shipping household goods from dubai to india"]
+    intent: commercial
+    indexable: true
+    render: ssg
+    schema: ["Service","BreadcrumbList"]
+    meta: { title: "Dubai to India Cargo & Courier | Indo Canadian Cargo Man", description: "Door-to-door cargo and courier from Dubai to India, plus household goods for families moving home. TR and baggage basics, indicative pricing and a quote." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/countries/dubai","/countries/india","/routes/india-to-dubai","/insights/transfer-of-residence-india","/services/courier","/services/international-relocation","/services/ocean-freight","/services/air-freight","/offices/dubai","/offices/india","/pricing-calculator?from=dubai&to=india","/quote/courier?from=dubai&to=india"]
+  - path: "/pricing-calculator"
+    template: calculator
+    purpose: "Tool. Server-rendered explainer (per-kg vs CBM vs container, surcharges, validity) plus the interactive widget. Params prefill only."
+    primaryQuery: "international shipping cost calculator"
+    secondaryQueries: ["canada to india shipping cost calculator","cbm calculator","volumetric weight calculator"]
+    intent: transactional
+    indexable: true
+    render: ssg
+    schema: ["WebApplication","BreadcrumbList"]
+    meta: { title: "Shipping Cost Calculator | Indo Canadian Cargo Man", description: "Estimate courier, air, sea, pallet and container costs between Canada, the USA, India and Dubai in CAD, USD, INR or AED. Indicative only; confirm with a quote." }
+    cta: "Request a confirmed quote"
+    linksTo: ["/quote","/insights/cbm-vs-per-kg-shipping-cost","/countries","/services/courier","/services/ocean-freight","/services/air-freight"]
+  - path: "/offices"
+    template: offices-hub
+    purpose: "Hub for 4 office pages; partners clearly separated."
+    primaryQuery: "indo canadian cargo man office"
+    secondaryQueries: ["indo canadian cargo man address","indo canadian cargo man phone number"]
+    intent: navigational
+    indexable: true
+    render: ssg
+    schema: ["CollectionPage","BreadcrumbList"]
+    meta: { title: "Office Locations & Hours | Indo Canadian Cargo Man", description: "Find our offices in Canada, the USA, India and Dubai with hours, local time zones, maps and directions. Partners are listed separately from our own offices." }
+    cta: "Contact an office"
+    linksTo: ["/offices/canada","/offices/usa","/offices/india","/offices/dubai","/contact"]
+  - path: "/offices/canada"
+    template: office
+    purpose: "Local page. City goes in H1/title once confirmed. No LocalBusiness markup with unverified NAP."
+    primaryQuery: "indo canadian cargo man canada"
+    secondaryQueries: ["cargo company near me (Canadian city TBC)","courier office (city TBC)"]
+    intent: local
+    indexable: true
+    render: ssg
+    schema: ["LocalBusiness","BreadcrumbList"]
+    meta: { title: "Canada Office: Hours & Directions | Indo Canadian Cargo Man", description: "Visit or call our Canada office: address, opening hours, local time zone, map and directions, plus the services and routes handled from this location." }
+    cta: "Call / WhatsApp / directions"
+    linksTo: ["/offices","/countries/canada","/routes/canada-to-usa","/routes/canada-to-india","/routes/canada-to-dubai","/quote"]
+  - path: "/offices/usa"
+    template: office
+    purpose: "Local page. City goes in H1/title once confirmed. No LocalBusiness markup with unverified NAP."
+    primaryQuery: "indo canadian cargo man usa"
+    secondaryQueries: ["cargo company near me (US city TBC)","courier office (city TBC)"]
+    intent: local
+    indexable: true
+    render: ssg
+    schema: ["LocalBusiness","BreadcrumbList"]
+    meta: { title: "USA Office: Hours & Directions | Indo Canadian Cargo Man", description: "Visit or call our US office: address, opening hours, local time zone, map and directions, plus the services and routes handled from this location." }
+    cta: "Call / WhatsApp / directions"
+    linksTo: ["/offices","/countries/usa","/routes/usa-to-canada","/routes/usa-to-india","/routes/usa-to-dubai","/quote"]
+  - path: "/offices/india"
+    template: office
+    purpose: "Local page. City goes in H1/title once confirmed. No LocalBusiness markup with unverified NAP."
+    primaryQuery: "indo canadian cargo man india"
+    secondaryQueries: ["cargo company near me (Indian city TBC)","courier office (city TBC)"]
+    intent: local
+    indexable: true
+    render: ssg
+    schema: ["LocalBusiness","BreadcrumbList"]
+    meta: { title: "India Office: Hours & Directions | Indo Canadian Cargo Man", description: "Visit or call our India office: address, opening hours, local time zone, map and directions, plus the services and routes handled from this location." }
+    cta: "Call / WhatsApp / directions"
+    linksTo: ["/offices","/countries/india","/routes/india-to-canada","/routes/india-to-usa","/routes/india-to-dubai","/quote"]
+  - path: "/offices/dubai"
+    template: office
+    purpose: "Local page. City goes in H1/title once confirmed. No LocalBusiness markup with unverified NAP."
+    primaryQuery: "indo canadian cargo man dubai"
+    secondaryQueries: ["cargo company near me dubai","courier office dubai"]
+    intent: local
+    indexable: true
+    render: ssg
+    schema: ["LocalBusiness","BreadcrumbList"]
+    meta: { title: "Dubai Office: Hours & Directions | Indo Canadian Cargo Man", description: "Visit or call our Dubai office: address, opening hours, local time zone, map and directions, plus the services and routes handled from this location." }
+    cta: "Call / WhatsApp / directions"
+    linksTo: ["/offices","/countries/dubai","/routes/dubai-to-canada","/routes/dubai-to-usa","/routes/dubai-to-india","/quote"]
+  - path: "/insights"
+    template: blog-index
+    purpose: "Article hub; paginated with real links once >12 posts."
+    primaryQuery: "international shipping guides"
+    secondaryQueries: ["moving abroad shipping tips","customs guides canada india uae"]
+    intent: informational
+    indexable: true
+    render: ssg
+    schema: ["Blog","BreadcrumbList"]
+    meta: { title: "Shipping & Relocation Insights | Indo Canadian Cargo Man", description: "Practical guides to international shipping and relocation between Canada, the USA, India and Dubai: customs, pricing, documents and planning your move." }
+    cta: "Read"
+    linksTo: ["/insights/transfer-of-residence-india","/insights/cbm-vs-per-kg-shipping-cost","/insights/moving-to-dubai-shipping-household-goods"]
+  - path: "/insights/transfer-of-residence-india"
+    template: article
+    purpose: "Informational spoke feeding routes/services; needs a real named author (Person) and review date."
+    primaryQuery: "transfer of residence india"
+    secondaryQueries: ["tr baggage rules india","shipping household goods to india from canada","unaccompanied baggage india customs"]
+    intent: informational
+    indexable: true
+    render: ssg
+    schema: ["Article","BreadcrumbList"]
+    meta: { title: "India Transfer of Residence Guide | Indo Canadian Cargo Man", description: "Returning to India? How Transfer of Residence works for household goods: eligibility, unaccompanied baggage, documents and duty, with links to CBIC rules." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/insights","/routes/canada-to-india","/routes/usa-to-india","/routes/dubai-to-india","/countries/india","/services/international-relocation","/quote/relocation"]
+  - path: "/insights/cbm-vs-per-kg-shipping-cost"
+    template: article
+    purpose: "Informational spoke feeding routes/services; needs a real named author (Person) and review date."
+    primaryQuery: "how to calculate cbm for shipping"
+    secondaryQueries: ["volumetric weight calculation","chargeable weight air freight","cbm to cft"]
+    intent: informational
+    indexable: true
+    render: ssg
+    schema: ["Article","BreadcrumbList"]
+    meta: { title: "How to Calculate CBM for Shipping | Indo Canadian Cargo Man", description: "Per kg, volumetric weight or CBM? How couriers, air freight and sea freight calculate chargeable weight, with worked examples and a free calculator." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/insights","/pricing-calculator","/services/air-freight","/services/ocean-freight","/services/courier","/routes/canada-to-india","/quote/freight"]
+  - path: "/insights/moving-to-dubai-shipping-household-goods"
+    template: article
+    purpose: "Informational spoke feeding routes/services; needs a real named author (Person) and review date."
+    primaryQuery: "shipping household goods to dubai"
+    secondaryQueries: ["moving to dubai from canada","uae customs personal effects","moving to dubai from usa"]
+    intent: informational
+    indexable: true
+    render: ssg
+    schema: ["Article","BreadcrumbList"]
+    meta: { title: "Shipping Household Goods to Dubai | Indo Canadian Cargo Man", description: "Planning a move to Dubai? How to ship household goods to the UAE: sea vs air, customs for used personal effects, documents, restricted items and costs." }
+    cta: "Calculate / Get a quote"
+    linksTo: ["/insights","/routes/canada-to-dubai","/routes/usa-to-dubai","/routes/india-to-dubai","/countries/dubai","/services/international-relocation","/quote/relocation"]
+  - path: "/quote"
+    template: quote-hub
+    purpose: "Menu target for 'Contact Us / Get a Quote'. Three cards -> 3 forms; contact details + WhatsApp link to /contact."
+    primaryQuery: "international shipping quote"
+    secondaryQueries: ["moving quote international","freight quote","courier quote canada to india"]
+    intent: transactional
+    indexable: true
+    render: ssg
+    schema: ["WebPage","BreadcrumbList"]
+    meta: { title: "Get a Shipping or Moving Quote | Indo Canadian Cargo Man", description: "Request a quote for an international move, a courier shipment or commercial freight between Canada, the USA, India and Dubai. Choose your form to begin." }
+    cta: "Choose a form"
+    linksTo: ["/quote/relocation","/quote/courier","/quote/freight","/contact","/pricing-calculator"]
+  - path: "/quote/relocation"
+    template: quote-form
+    purpose: "Form only. noindex,follow; excluded from sitemap; canonical = self without params."
+    intent: transactional
+    indexable: false
+    render: ssg
+    schema: ["WebPage"]
+    meta: { title: "Request a Relocation Quote | Indo Canadian Cargo Man", description: "Tell us about an international move: origin, destination, contents and dates. Our team replies with a confirmed quote." }
+    cta: "Submit / WhatsApp"
+    linksTo: ["/quote","/pricing-calculator","/contact"]
+  - path: "/quote/courier"
+    template: quote-form
+    purpose: "Form only. noindex,follow; excluded from sitemap; canonical = self without params."
+    intent: transactional
+    indexable: false
+    render: ssg
+    schema: ["WebPage"]
+    meta: { title: "Request a Courier Quote | Indo Canadian Cargo Man", description: "Tell us about a courier or small-package shipment: origin, destination, contents and dates. Our team replies with a confirmed quote." }
+    cta: "Submit / WhatsApp"
+    linksTo: ["/quote","/pricing-calculator","/contact"]
+  - path: "/quote/freight"
+    template: quote-form
+    purpose: "Form only. noindex,follow; excluded from sitemap; canonical = self without params."
+    intent: transactional
+    indexable: false
+    render: ssg
+    schema: ["WebPage"]
+    meta: { title: "Request a Freight Quote | Indo Canadian Cargo Man", description: "Tell us about air, ocean, road or commercial freight: origin, destination, contents and dates. Our team replies with a confirmed quote." }
+    cta: "Submit / WhatsApp"
+    linksTo: ["/quote","/pricing-calculator","/contact"]
+  - path: "/contact"
+    template: contact
+    purpose: "Contact channels, office cards, general enquiry form; links to the 3 quote forms."
+    primaryQuery: "indo canadian cargo man contact"
+    secondaryQueries: ["indo canadian cargo man whatsapp","indo canadian cargo man email"]
+    intent: navigational
+    indexable: true
+    render: ssg
+    schema: ["ContactPage","BreadcrumbList"]
+    meta: { title: "Contact Us | Indo Canadian Cargo Man", description: "Reach Indo Canadian Cargo Man by phone, WhatsApp or email, or visit an office in Canada, the USA, India or Dubai. Need a price? Request a quote online." }
+    cta: "WhatsApp / call"
+    linksTo: ["/offices","/quote","/quote/relocation","/quote/courier","/quote/freight"]
+  - path: "/privacy"
+    template: legal
+    purpose: "Legal; indexable but not optimised. Footer only."
+    intent: navigational
+    indexable: true
+    render: ssg
+    schema: ["WebPage"]
+    meta: { title: "Privacy Policy | Indo Canadian Cargo Man" }
+    cta: "-"
+    linksTo: ["/contact"]
+  - path: "/terms"
+    template: legal
+    purpose: "Legal; indexable but not optimised. Footer only."
+    intent: navigational
+    indexable: true
+    render: ssg
+    schema: ["WebPage"]
+    meta: { title: "Terms of Service | Indo Canadian Cargo Man" }
+    cta: "-"
+    linksTo: ["/contact"]
+  - path: "/admin/rates"
+    template: admin
+    purpose: "Browser-local rate editor. noindex,nofollow, not linked, not in sitemap (real build: behind auth)."
+    intent: navigational
+    indexable: false
+    render: ssg
+    schema: []
+    meta: { title: "Rate admin | Indo Canadian Cargo Man" }
+    cta: "-"
+    linksTo: []
+

@@ -1,0 +1,39 @@
+---
+import Icon from "./Icon.astro";
+import type { Office } from "../data/types";
+import { COUNTRY_NAMES, url } from "../lib/catalog";
+interface Props { office: Office; link?: boolean }
+const { office: o, link = true } = Astro.props;
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(o.address || o.mapQuery)}`;
+---
+<article class:list={["card office-card", { "card-link": link }]}>
+  <p class="eyebrow">{o.type === "office" ? "Office" : "Partner"} · {COUNTRY_NAMES[o.country]}</p>
+  <h3>{link ? <a class="cover" href={url(`offices/${o.slug}`)}>{o.city || COUNTRY_NAMES[o.country]}</a> : (o.city || COUNTRY_NAMES[o.country])}</h3>
+  <p class="small mono"><Icon name="clock" size={16} class="ic" /> <span data-localtime={o.timeZone}>{o.timeZone}</span></p>
+  {o.confirmed ? (
+    <address class="small">{o.address}</address>
+  ) : (
+    <p><span class="chip chip-warn">Address to be confirmed</span></p>
+  )}
+  <p class="small muted">{o.hours || "Working hours shared once the office details are confirmed."}</p>
+  <div class="row oc-actions">
+    {o.phone && <a href={`tel:${o.phone}`}><Icon name="phone" size={16} /> Call</a>}
+    {o.email && <a href={`mailto:${o.email}`}><Icon name="mail" size={16} /> Email</a>}
+    <a href={directions} rel="noopener"><Icon name="pin" size={16} /> Directions</a>
+  </div>
+</article>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-localtime]").forEach((el) => {
+    const tz = el.dataset.localtime!;
+    const tick = () => { el.textContent = `${new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", weekday: "short" }).format(new Date())} local time · ${tz.split("/")[1].replace("_", " ")}`; };
+    tick(); setInterval(tick, 30_000);
+  });
+</script>
+<style>
+  .office-card { display: grid; gap: var(--space-2); align-content: start; border-top: var(--rule-brand); }
+  .office-card .eyebrow { margin-bottom: 0; }
+  .office-card h3 { margin: 0; }
+  .office-card p { margin: 0; display: flex; gap: 6px; align-items: center; }
+  .oc-actions { position: relative; z-index: 1; font-size: var(--step--1); font-weight: 600; }
+  .oc-actions a { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+</style>

@@ -1,0 +1,43 @@
+---
+import Base from "../../layouts/Base.astro";
+import OfficeCard from "../../components/OfficeCard.astro";
+import RouteMap from "../../components/RouteMap.astro";
+import Sections from "../../components/Sections.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { PAGES } from "../../data/pages";
+import { OFFICES, PARTNERS } from "../../data/offices";
+const p = PAGES.offices;
+---
+<Base title={p.seo.title} description={p.seo.description} path="/offices" crumbs={[{ name: "Office locations", path: "offices" }]}>
+  <section class="hero"><div class="container"><p class="eyebrow">Global presence</p><h1>{p.h1}</h1><p class="lede">{p.lede}</p></div></section>
+  <section class="section section-alt"><div class="container">
+    <h2>Company offices</h2>
+    <div class="grid g4">{OFFICES.map((o) => <OfficeCard office={o} />)}</div>
+    <div class="notice notice-warn mt"><p>Office addresses, phone numbers and working hours are confirmed and approved by Indo Canadian Cargo Man before publication. Until then, use the quote form and we will connect you with the right team.</p></div>
+  </div></section>
+  <section class="section"><div class="container">
+    <h2>Map</h2>
+    <div class="mapbox" data-mapbox>
+      <RouteMap class="map-frame" />
+      <button class="btn btn-secondary map-load" type="button" data-load-map>Load interactive map (Google Maps)</button>
+    </div>
+    <p class="small muted">The interactive map loads only when you ask for it, so Google receives nothing until then.</p>
+  </div></section>
+  <section class="section section-alt"><div class="container">
+    <h2>Partner network</h2>
+    {PARTNERS.length ? <div class="grid g4">{PARTNERS.map((o) => <OfficeCard office={o} />)}</div> : <p class="muted">Partner locations (agents, warehouses and carriers we work with) are listed here separately from company offices once confirmed.</p>}
+  </div></section>
+  <Sections sections={p.sections} />
+  <CtaBand />
+</Base>
+<script>
+  const box = document.querySelector<HTMLElement>("[data-mapbox]")!;
+  box.querySelector("[data-load-map]")!.addEventListener("click", () => {
+    box.innerHTML = `<iframe title="Office locations map" src="https://www.google.com/maps?q=${encodeURIComponent("Toronto Canada")}&z=2&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;aspect-ratio:16/9;border:0"></iframe>`;
+  });
+</script>
+<style>
+  .mt { margin-top: var(--space-5); }
+  .mapbox { position: relative; border: var(--border); border-radius: var(--radius-2); padding: var(--space-4); background: var(--stone-50); }
+  .map-load { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+</style>

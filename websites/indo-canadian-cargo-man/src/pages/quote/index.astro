@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import QuoteForms from "../../components/QuoteForms.astro";
+import { PAGES } from "../../data/pages";
+import { url } from "../../lib/catalog";
+const p = PAGES.quote;
+const choices = [
+  { id: "relocation", icon: "home", t: "Relocation", d: "Household moves, corporate relocation, personal effects and part loads." },
+  { id: "courier", icon: "box", t: "Courier & parcels", d: "Documents, personal parcels, business and e-commerce packages." },
+  { id: "freight", icon: "container", t: "Freight & commercial", d: "Air, ocean FCL/LCL, Canada–USA trucking and commercial cargo." },
+];
+---
+<Base title={p.seo.title} description={p.seo.description} path="/quote" crumbs={[{ name: "Get a quote", path: "quote" }]} bar={false}>
+  <section class="hero section-alt"><div class="container">
+    <p class="eyebrow">Get a quote</p><h1>{p.h1}</h1><p class="lede">{p.lede}</p>
+    <div class="grid g3 qchoice">{choices.map((c) => (
+      <article class="card card-link card-rule"><span class="icon-tile"><Icon name={c.icon as any} /></span><h2 class="h3"><a class="cover" href={url(`quote/${c.id}`)}>{c.t}</a></h2><p class="small muted">{c.d}</p></article>
+    ))}</div>
+  </div></section>
+  <section class="section"><div class="container-text"><QuoteForms heading="Or fill it in here" /></div></section>
+  <section class="section section-alt"><div class="container-text">
+    <h2>What happens next</h2>
+    <ol class="steps" style="--cols:3"><li><strong>We review</strong><span class="small muted">The right team for your route and service picks up your request.</span></li><li><strong>We confirm</strong><span class="small muted">We check the details, survey volume if needed and confirm documents.</span></li><li><strong>You decide</strong><span class="small muted">You receive a confirmed quotation with inclusions, exclusions and validity.</span></li></ol>
+  </div></section>
+</Base>
+<style>.qchoice { margin-top: var(--space-6); } .h3 { font-size: var(--step-2); }</style>

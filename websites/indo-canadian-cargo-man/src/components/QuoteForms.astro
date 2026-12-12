@@ -1,0 +1,132 @@
+---
+import { COUNTRY_ORDER, COUNTRY_NAMES } from "../lib/catalog";
+import type { CountryId } from "../lib/pricing";
+type Kind = "relocation" | "courier" | "freight";
+interface Props { type?: Kind; origin?: CountryId; destination?: CountryId; only?: Kind; heading?: string }
+const { type = "relocation", origin = "canada", destination = "india", only, heading } = Astro.props;
+const kinds: { id: Kind; label: string }[] = [
+  { id: "relocation", label: "Relocation" },
+  { id: "courier", label: "Courier & parcels" },
+  { id: "freight", label: "Freight & commercial" },
+];
+const show = only ? kinds.filter((k) => k.id === only) : kinds;
+const uid = Math.random().toString(36).slice(2, 7);
+const sel = (name: string, value: CountryId, id: string) => ({ name, id, value });
+---
+<section class="quote" data-quote-form data-initial={type} aria-label={heading ?? "Request a quote"}>
+  {heading && <h2>{heading}</h2>}
+  {show.length > 1 && (
+    <div class="tablist" role="tablist" aria-label="Quote type">
+      {show.map((k) => <button type="button" role="tab" id={`tab-${k.id}-${uid}`} aria-controls={`panel-${k.id}-${uid}`} aria-selected={k.id === type ? "true" : "false"} tabindex={k.id === type ? 0 : -1} data-kind={k.id}>{k.label}</button>)}
+    </div>
+  )}
+  {show.map((k) => (
+    <div role={show.length > 1 ? "tabpanel" : undefined} id={`panel-${k.id}-${uid}`} aria-labelledby={show.length > 1 ? `tab-${k.id}-${uid}` : undefined} hidden={show.length > 1 && k.id !== type}>
+      <form class="form-grid two" novalidate data-kind-form={k.id}>
+        <div class="notice notice-danger full" role="alert" data-summary hidden></div>
+        {[sel("from", origin, "f"), sel("to", destination, "t")].map((s) => (
+          <div class="field"><label for={`${s.id}-${k.id}-${uid}`}>{s.name === "from" ? "From" : "To"} (country)</label>
+            <select class="input" id={`${s.id}-${k.id}-${uid}`} name={s.name}>{COUNTRY_ORDER.map((c) => <option value={c} selected={c === s.value}>{COUNTRY_NAMES[c]}</option>)}</select></div>
+        ))}
+        <div class="field"><label for={`fc-${k.id}-${uid}`}>From (city)</label><input class="input" id={`fc-${k.id}-${uid}`} name="fromCity" autocomplete="address-level2" /></div>
+        <div class="field"><label for={`tc-${k.id}-${uid}`}>To (city)</label><input class="input" id={`tc-${k.id}-${uid}`} name="toCity" /></div>
+
+        {k.id === "relocation" && (<>
+          <fieldset class="field full"><legend>Type of move</legend><div class="tiles">
+            {["Household move", "Corporate relocation", "Personal effects", "Part load / groupage"].map((v, i) => <label class="tile"><input type="radio" name="moveType" value={v} checked={i === 0} /><span>{v}</span></label>)}
+          </div></fieldset>
+          <fieldset class="field full"><legend>Approximate size</legend><div class="tiles">
+            {["A few boxes", "Studio / 1 bedroom", "2 bedrooms", "3+ bedrooms"].map((v, i) => <label class="tile"><input type="radio" name="size" value={v} checked={i === 1} /><span>{v}</span></label>)}
+          </div></fieldset>
+          <fieldset class="field full"><legend>Services needed <span class="opt">(optional)</span></legend><div class="row">
+            {["Packing", "Unpacking", "Storage", "Transit insurance", "Vehicle shipping"].map((v) => <label class="check"><input type="checkbox" name="extras" value={v} /> {v}</label>)}
+          </div></fieldset>
+        </>)}
+        {k.id === "courier" && (<>
+          <fieldset class="field full"><legend>What are you sending?</legend><div class="tiles">
+            {["Documents", "Personal parcel", "Business shipment", "E-commerce parcels"].map((v, i) => <label class="tile"><input type="radio" name="contents" value={v} checked={i === 1} /><span>{v}</span></label>)}
+          </div></fieldset>
+          <div class="field"><label for={`pk-${uid}`}>Number of pieces</label><input class="input" id={`pk-${uid}`} name="pieces" type="number" inputmode="numeric" min="1" value="1" /></div>
+          <div class="field"><label for={`kg-${uid}`}>Total weight (kg)</label><input class="input" id={`kg-${uid}`} name="weightKg" type="number" inputmode="decimal" min="0" step="0.1" /></div>
+          <label class="check full"><input type="checkbox" name="express" value="yes" /> Express / priority delivery</label>
+        </>)}
+        {k.id === "freight" && (<>
+          <div class="field"><label for={`mode-${uid}`}>Mode</label><select class="input" id={`mode-${uid}`} name="mode">
+            {["Air freight", "Ocean: FCL (full container)", "Ocean: LCL (shared container)", "Road: Canada ↔ USA", "E-commerce consolidation", "Not sure, advise me"].map((v) => <option>{v}</option>)}</select></div>
+          <div class="field"><label for={`ie-${uid}`}>Shipment type</label><select class="input" id={`ie-${uid}`} name="direction"><option>Export</option><option>Import</option><option>Cross-trade</option></select></div>
+          <div class="field full"><label for={`cargo-${uid}`}>Cargo description</label><input class="input" id={`cargo-${uid}`} name="cargo" placeholder="e.g. 6 pallets of packaged auto parts" /></div>
+          <div class="field"><label for={`fkg-${uid}`}>Total weight (kg) <span class="opt">(optional)</span></label><input class="input" id={`fkg-${uid}`} name="weightKg" type="number" inputmode="decimal" min="0" /></div>
+          <div class="field"><label for={`cbm-${uid}`}>Volume (CBM) <span class="opt">(optional)</span></label><input class="input" id={`cbm-${uid}`} name="cbm" type="number" inputmode="decimal" min="0" step="0.1" /></div>
+        </>)}
+
+        <div class="field"><label for={`d-${k.id}-${uid}`}>Preferred date <span class="opt">(optional)</span></label><input class="input" id={`d-${k.id}-${uid}`} name="date" type="date" /></div>
+        <div class="field"><label for={`n-${k.id}-${uid}`}>Full name</label><input class="input" id={`n-${k.id}-${uid}`} name="name" autocomplete="name" required aria-describedby={`ne-${k.id}-${uid}`} /><p class="err" id={`ne-${k.id}-${uid}`} data-err="name"></p></div>
+        <div class="field"><label for={`e-${k.id}-${uid}`}>Email</label><input class="input" id={`e-${k.id}-${uid}`} name="email" type="email" autocomplete="email" aria-describedby={`ce-${k.id}-${uid}`} /></div>
+        <div class="field"><label for={`p-${k.id}-${uid}`}>Phone or WhatsApp</label><input class="input" id={`p-${k.id}-${uid}`} name="phone" type="tel" autocomplete="tel" aria-describedby={`ce-${k.id}-${uid}`} /><p class="err" id={`ce-${k.id}-${uid}`} data-err="contact"></p></div>
+        <div class="field full"><label for={`m-${k.id}-${uid}`}>Anything else we should know? <span class="opt">(optional)</span></label><textarea class="input" id={`m-${k.id}-${uid}`} name="notes"></textarea></div>
+        <label class="check full"><input type="checkbox" name="consent" required /> <span>I agree to be contacted about this request. We use these details only to reply.</span></label>
+        <p class="err full" data-err="consent"></p>
+        <div class="full row"><button class="btn" type="submit">Get a {k.id === "relocation" ? "relocation" : k.id === "courier" ? "courier" : "freight"} quote</button><span class="small muted">One of email or phone is enough.</span></div>
+      </form>
+      <div class="notice notice-ok" data-ok hidden tabindex="-1"><p><b>Request received.</b> Reference <span class="mono" data-ref></span>.</p><p class="small" data-next></p></div>
+    </div>
+  ))}
+</section>
+
+<script>
+  import { submitLead } from "../lib/leads-client";
+  import { COUNTRY_NAMES } from "../lib/catalog";
+  import type { CountryId } from "../lib/pricing";
+  document.querySelectorAll<HTMLElement>("[data-quote-form]").forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (t: HTMLButtonElement, focus = false) => {
+      tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")!)!.hidden = !on; });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(t));
+      t.addEventListener("keydown", (e) => {
+        const n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (n) { e.preventDefault(); select(tabs[(i + n + tabs.length) % tabs.length], true); }
+      });
+    });
+    // Deep links: ?type=courier&from=india&to=canada
+    const qs = new URLSearchParams(location.search);
+    const want = tabs.find((t) => t.dataset.kind === qs.get("type"));
+    if (want) select(want);
+    root.querySelectorAll<HTMLFormElement>("[data-kind-form]").forEach((form) => {
+      for (const k of ["from", "to"]) { const v = qs.get(k); const el = form.elements.namedItem(k) as HTMLSelectElement; if (v && el && [...el.options].some((o) => o.value === v)) el.value = v; }
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const f = new FormData(form);
+        const get = (k: string) => String(f.get(k) ?? "").trim();
+        const errs: [string, string][] = [];
+        if (!get("name")) errs.push(["name", "Enter your full name."]);
+        if (!get("email") && !get("phone")) errs.push(["contact", "Add an email or a phone number so we can reply."]);
+        if (get("email") && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(get("email"))) errs.push(["contact", "Check the email address."]);
+        if (!f.get("consent")) errs.push(["consent", "Please confirm we may contact you about this request."]);
+        form.querySelectorAll<HTMLElement>("[data-err]").forEach((el) => { el.textContent = errs.find(([k]) => k === el.dataset.err)?.[1] ?? ""; });
+        (form.elements.namedItem("name") as HTMLInputElement).setAttribute("aria-invalid", String(errs.some(([k]) => k === "name")));
+        const summary = form.querySelector<HTMLElement>("[data-summary]")!;
+        summary.hidden = !errs.length;
+        summary.innerHTML = errs.length ? `<p><b>Please fix ${errs.length} thing${errs.length > 1 ? "s" : ""}:</b> ${errs.map(([, m]) => m).join(" ")}</p>` : "";
+        if (errs.length) { summary.focus?.(); return; }
+        const data: Record<string, string> = {};
+        for (const [k, v] of f.entries()) if (k !== "consent") data[k] = data[k] ? `${data[k]}, ${v}` : String(v);
+        const route = `${COUNTRY_NAMES[get("from") as CountryId]} → ${COUNTRY_NAMES[get("to") as CountryId]}`;
+        const res = submitLead(form.dataset.kindForm!, route, data);
+        form.hidden = true;
+        const ok = form.parentElement!.querySelector<HTMLElement>("[data-ok]")!;
+        ok.hidden = false;
+        ok.querySelector("[data-ref]")!.textContent = res.lead.id;
+        ok.querySelector("[data-next]")!.innerHTML = res.next;
+        ok.focus();
+      });
+    });
+  });
+</script>
+<style>
+  .quote h2 { margin-bottom: var(--space-4); }
+  .quote form { margin-top: var(--space-2); }
+  .quote .tiles { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+</style>

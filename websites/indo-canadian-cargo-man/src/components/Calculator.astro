@@ -1,0 +1,251 @@
+---
+import Icon from "./Icon.astro";
+import { COUNTRY_ORDER, COUNTRY_NAMES, SERVICE_LABELS, SERVICE_ORDER, HOME_CURRENCY } from "../lib/catalog";
+import { CURRENCIES, INDICATIVE_LABEL, type CountryId, type ServiceId } from "../lib/pricing";
+interface Props { origin?: CountryId; destination?: CountryId; service?: ServiceId }
+const { origin = "canada", destination = "india", service = "air" } = Astro.props;
+---
+<div class="calc" data-calc data-origin={origin} data-destination={destination} data-service={service}>
+  <form class="calc-form" novalidate data-calc-form>
+    <div class="notice notice-warn calc-mode" data-mode-banner hidden>
+      <p><b>Sample rates on.</b> Figures are illustrative demo data, not Indo Canadian Cargo Man prices. <button type="button" class="linkbtn" data-sample-off>Turn off</button></p>
+    </div>
+    <div class="notice calc-mode" data-empty-banner hidden>
+      <p><b>No approved rates are loaded yet.</b> Until the pricing team publishes rates, every calculation becomes a quote request, so no invented prices are ever shown. <button type="button" class="linkbtn" data-sample-on>Preview with sample rates</button></p>
+    </div>
+
+    <fieldset class="calc-step">
+      <legend><span class="mono">01</span> Route and service</legend>
+      <div class="form-grid two">
+        <div class="field"><label for="c-origin">From (country)</label>
+          <select class="input" id="c-origin" name="origin">{COUNTRY_ORDER.map((c) => <option value={c} selected={c === origin}>{COUNTRY_NAMES[c]}</option>)}</select></div>
+        <div class="field"><label for="c-ocity">From (city) <span class="opt">(optional)</span></label>
+          <input class="input" id="c-ocity" name="originCity" autocomplete="address-level2" placeholder="e.g. Brampton" /></div>
+        <div class="field"><label for="c-dest">To (country)</label>
+          <select class="input" id="c-dest" name="destination">{COUNTRY_ORDER.map((c) => <option value={c} selected={c === destination}>{COUNTRY_NAMES[c]}</option>)}</select></div>
+        <div class="field"><label for="c-dcity">To (city) <span class="opt">(optional)</span></label>
+          <input class="input" id="c-dcity" name="destinationCity" placeholder="e.g. Ludhiana" /></div>
+        <div class="field full"><label for="c-service">Type of service</label>
+          <select class="input" id="c-service" name="service">{SERVICE_ORDER.map((s) => <option value={s} selected={s === service}>{SERVICE_LABELS[s]}</option>)}</select>
+          <p class="help" data-service-help></p></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="calc-step">
+      <legend><span class="mono">02</span> Shipment</legend>
+      <div class="form-grid two">
+        <div class="field" data-show="courier small-package air ecommerce ocean-fcl road"><label for="c-pk" data-pk-label>Number of packages</label>
+          <input class="input" id="c-pk" name="packages" type="number" inputmode="numeric" min="1" step="1" value="1" /></div>
+        <div class="field" data-show="courier small-package air ecommerce relocation road"><label for="c-kg">Total weight (kg)</label>
+          <input class="input" id="c-kg" name="weightKg" type="number" inputmode="decimal" min="0" step="0.1" value="10" /></div>
+        <fieldset class="field full" data-show="air courier ocean-lcl"><legend>Dimensions per package (cm) <span class="opt">(optional, used for volumetric weight)</span></legend>
+          <div class="dims">
+            <input class="input" name="l" type="number" inputmode="decimal" min="0" aria-label="Length in cm" placeholder="L" />
+            <span aria-hidden="true">×</span>
+            <input class="input" name="w" type="number" inputmode="decimal" min="0" aria-label="Width in cm" placeholder="W" />
+            <span aria-hidden="true">×</span>
+            <input class="input" name="h" type="number" inputmode="decimal" min="0" aria-label="Height in cm" placeholder="H" />
+          </div></fieldset>
+        <div class="field" data-show="ocean-lcl relocation"><label for="c-vol">Volume</label>
+          <div class="vol"><input class="input" id="c-vol" name="volume" type="number" inputmode="decimal" min="0" step="0.1" value="6" />
+            <select class="input" name="volUnit" aria-label="Volume unit"><option value="cbm">CBM (m³)</option><option value="cft">CFT (ft³)</option></select></div>
+          <p class="help">Not sure? A 1-bedroom home is often 10–15 CBM. Your survey will confirm it.</p></div>
+        <div class="field" data-show="small-package"><label for="c-box">Box size</label>
+          <select class="input" id="c-box" name="boxId"><option value="small">Small (up to 10 kg)</option><option value="medium" selected>Medium (up to 20 kg)</option><option value="large">Large (up to 32 kg)</option></select></div>
+        <div class="field" data-show="ocean-fcl"><label for="c-cont">Container</label>
+          <select class="input" id="c-cont" name="container"><option value="20ft">20 ft</option><option value="40ft">40 ft</option><option value="40ft-hc">40 ft high cube</option></select></div>
+        <div class="field" data-show="road"><label for="c-load">Load type</label>
+          <select class="input" id="c-load" name="truckload"><option value="ltl">LTL (pallets)</option><option value="ftl">FTL (full truck)</option></select></div>
+        <div class="field" data-show="road"><label for="c-pal">Pallets</label>
+          <input class="input" id="c-pal" name="pallets" type="number" inputmode="numeric" min="1" step="1" value="2" /></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="calc-step">
+      <legend><span class="mono">03</span> Pickup and delivery</legend>
+      <div class="stack">
+        <label class="check"><input type="checkbox" name="pickup" checked /> Pick up from my address</label>
+        <label class="check"><input type="checkbox" name="delivery" checked /> Deliver to the destination address</label>
+      </div>
+    </fieldset>
+  </form>
+
+  <aside class="result" aria-live="polite" data-result>
+    <div class="result-head">
+      <p class="label-indicative">{INDICATIVE_LABEL}</p>
+      <div class="seg" role="group" aria-label="Currency">
+        {CURRENCIES.map((c) => <button type="button" aria-pressed={c === HOME_CURRENCY[origin] ? "true" : "false"} data-cur={c}>{c}</button>)}
+      </div>
+    </div>
+    <div class="result-body">
+      <div class="watermark" data-watermark hidden aria-hidden="true">SAMPLE</div>
+      <p class="result-route mono" data-r-route></p>
+      <div data-r-estimate hidden>
+        <p class="result-total num" data-r-total></p>
+        <p class="small muted" data-r-basis></p>
+        <p class="small" data-r-transit></p>
+        <table class="data breakdown"><caption class="visually-hidden">Cost breakdown</caption><tbody data-r-lines></tbody></table>
+        <details class="excl"><summary>Exclusions and additional charges</summary><ul data-r-excl></ul></details>
+        <p class="tiny muted" data-r-valid></p>
+      </div>
+      <div data-r-quote hidden>
+        <p class="result-q"><Icon name="doc" /> <span>We price this one individually</span></p>
+        <p class="small" data-r-reason></p>
+      </div>
+      <form class="result-contact" data-lead-form novalidate>
+        <h3 class="h-sm">Request a confirmed quote</h3>
+        <div class="field"><label for="r-name">Name</label><input class="input" id="r-name" name="name" autocomplete="name" required /><p class="err" data-err="name"></p></div>
+        <div class="field"><label for="r-email">Email</label><input class="input" id="r-email" name="email" type="email" autocomplete="email" /></div>
+        <div class="field"><label for="r-phone">Phone or WhatsApp</label><input class="input" id="r-phone" name="phone" type="tel" autocomplete="tel" /><p class="err" data-err="contact"></p></div>
+        <button class="btn btn-block" type="submit">Request a quote with these details</button>
+        <p class="tiny muted">We only use these details to reply to your request.</p>
+      </form>
+      <div class="notice notice-ok" data-lead-ok hidden tabindex="-1">
+        <p><b>Request received.</b> Reference <span class="mono" data-ref></span>. Our team will confirm the final charges.</p>
+        <p class="small" data-lead-next></p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+  import { estimate, money, CFT_PER_CBM, type Currency, type ServiceId, type CountryId, type ShipmentInput } from "../lib/pricing";
+  import { activeTable, sampleMode, setSampleMode, loadTable } from "../lib/rate-store";
+  import { submitLead } from "../lib/leads-client";
+  import { COUNTRY_NAMES, SERVICE_LABELS, SERVICE_FORMAT, HOME_CURRENCY, servicesFor } from "../lib/catalog";
+  import { routeCode } from "../lib/hubs";
+
+  const root = document.querySelector<HTMLElement>("[data-calc]")!;
+  const form = root.querySelector<HTMLFormElement>("[data-calc-form]")!;
+  const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  let currency: Currency = (root.querySelector('[data-cur][aria-pressed="true"]') as HTMLElement).dataset.cur as Currency;
+  let last = "";
+
+  // Prefill from ?from=&to=&service= (route pages link here)
+  const qs = new URLSearchParams(location.search);
+  const setSel = (name: string, v: string | null) => { const el = form.elements.namedItem(name) as HTMLSelectElement; if (v && [...el.options].some((o) => o.value === v)) el.value = v; };
+  setSel("origin", qs.get("from")); setSel("destination", qs.get("to")); setSel("service", qs.get("service"));
+
+  function syncFields() {
+    const o = (form.origin as HTMLSelectElement).value as CountryId, d = (form.destination as HTMLSelectElement).value as CountryId;
+    const svc = form.service as HTMLSelectElement;
+    const allowed = o === d ? [] : servicesFor(o, d);
+    [...svc.options].forEach((opt) => { opt.disabled = !allowed.includes(opt.value as ServiceId); });
+    if (svc.selectedOptions[0]?.disabled) svc.value = allowed[0] ?? svc.value;
+    const s = svc.value;
+    root.querySelectorAll<HTMLElement>("[data-show]").forEach((el) => { el.hidden = !el.dataset.show!.split(" ").includes(s); });
+    $("[data-pk-label]").textContent = s === "ocean-fcl" ? "Number of containers" : s === "small-package" ? "Number of boxes" : "Number of packages";
+    $("[data-service-help]").textContent = `Priced ${SERVICE_FORMAT[s as ServiceId].toLowerCase()}.`;
+  }
+
+  function read(): ShipmentInput {
+    const f = new FormData(form);
+    const n = (k: string) => Number(f.get(k)) || 0;
+    const vol = n("volume");
+    const dims = n("l") && n("w") && n("h") ? { l: n("l"), w: n("w"), h: n("h") } : undefined;
+    return {
+      origin: f.get("origin") as CountryId, destination: f.get("destination") as CountryId, service: f.get("service") as ServiceId,
+      packages: n("packages") || 1, weightKg: n("weightKg"), dims,
+      volumeCbm: vol ? (f.get("volUnit") === "cft" ? vol / CFT_PER_CBM : vol) : undefined,
+      boxId: String(f.get("boxId") ?? ""), container: (f.get("container") as ShipmentInput["container"]) ?? "20ft",
+      pallets: n("pallets") || 1, truckload: (f.get("truckload") as "ltl" | "ftl") ?? "ltl",
+      pickup: f.get("pickup") === "on", delivery: f.get("delivery") === "on", currency,
+    };
+  }
+
+  function render() {
+    syncFields();
+    const input = read();
+    const { table, allowSample } = activeTable();
+    const r = estimate(table, input, allowSample);
+    const hasApproved = loadTable().lanes.some((l) => l.status === "approved" && l.enabled);
+    $("[data-mode-banner]").hidden = !sampleMode();
+    $("[data-empty-banner]").hidden = sampleMode() || hasApproved;
+    $("[data-r-route]").textContent = `${routeCode(input.origin, input.destination)} · ${SERVICE_LABELS[input.service]}`;
+    $("[data-watermark]").hidden = !(r.kind === "estimate" && r.sample);
+    $("[data-r-estimate]").hidden = r.kind !== "estimate";
+    $("[data-r-quote]").hidden = r.kind !== "quote";
+    if (r.kind === "estimate") {
+      $("[data-r-total]").textContent = money(r.total, r.currency) + (r.currency !== currency ? ` (rates are only set in ${r.currency})` : "");
+      $("[data-r-basis]").textContent = r.basis + (r.currency !== r.laneCurrency ? ` · converted from ${r.laneCurrency}` : "");
+      $("[data-r-transit]").textContent = r.transit ? `Estimated transit: ${r.transit}` : "Transit time confirmed with your quote";
+      $("[data-r-lines]").innerHTML = [...r.lines.map((l) => `<tr><td>${l.label}</td><td class="n">${money(l.amount, r.currency)}</td></tr>`), `<tr class="tot"><td>Estimated total</td><td class="n">${money(r.total, r.currency)}</td></tr>`].join("");
+      $("[data-r-excl]").innerHTML = r.exclusions.map((e) => `<li>${e}</li>`).join("");
+      $("[data-r-valid]").textContent = `${r.sample ? "Sample rate, illustrative only. " : ""}Rate valid until ${r.validTo}. ${r.includes.length ? "Includes: " + r.includes.join(", ") + "." : ""}`;
+      last = `${money(r.total, r.currency)} (${r.sample ? "sample rate" : "indicative"})`;
+    } else {
+      $("[data-r-reason]").textContent = r.reason;
+      last = "Priced individually";
+    }
+  }
+
+  root.querySelectorAll<HTMLButtonElement>("[data-cur]").forEach((b) => b.addEventListener("click", () => {
+    currency = b.dataset.cur as Currency;
+    root.querySelectorAll("[data-cur]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  form.origin.addEventListener("change", () => {
+    const c = HOME_CURRENCY[(form.origin as HTMLSelectElement).value as CountryId] as Currency;
+    root.querySelector<HTMLButtonElement>(`[data-cur="${c}"]`)?.click();
+  });
+  form.addEventListener("input", render);
+  form.addEventListener("change", render);
+  $("[data-sample-on]").addEventListener("click", () => setSampleMode(true));
+  $("[data-sample-off]").addEventListener("click", () => setSampleMode(false));
+  window.addEventListener("rates-changed", render);
+  window.addEventListener("storage", render);
+
+  const lead = $<HTMLFormElement>("[data-lead-form]");
+  lead.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = new FormData(lead);
+    const name = String(f.get("name") ?? "").trim(), email = String(f.get("email") ?? "").trim(), phone = String(f.get("phone") ?? "").trim();
+    const errName = $("[data-err=name]"), errC = $("[data-err=contact]");
+    errName.textContent = name ? "" : "Enter your name.";
+    errC.textContent = email || phone ? "" : "Add an email or a phone number so we can reply.";
+    (lead.elements.namedItem("name") as HTMLInputElement).setAttribute("aria-invalid", String(!name));
+    if (!name || !(email || phone)) return;
+    const i = read();
+    const res = submitLead("calculator", `${COUNTRY_NAMES[i.origin]} → ${COUNTRY_NAMES[i.destination]}`, {
+      name, email, phone, service: SERVICE_LABELS[i.service], originCity: String(new FormData(form).get("originCity") ?? ""), destinationCity: String(new FormData(form).get("destinationCity") ?? ""),
+      packages: String(i.packages), weightKg: String(i.weightKg), volumeCbm: i.volumeCbm ? i.volumeCbm.toFixed(2) : "", pickup: String(i.pickup), delivery: String(i.delivery),
+    }, last);
+    lead.hidden = true;
+    const ok = $("[data-lead-ok]");
+    ok.hidden = false;
+    $("[data-ref]").textContent = res.lead.id;
+    $("[data-lead-next]").innerHTML = res.next;
+    ok.focus();
+  });
+
+  render();
+</script>
+
+<style>
+  .calc { display: grid; gap: var(--space-6); align-items: start; }
+  @media (min-width: 1024px) { .calc { grid-template-columns: 7fr 5fr; } .result { position: sticky; top: calc(var(--header-h) + 16px); } }
+  .calc-step { border-top: var(--rule-brand); padding-top: var(--space-4); margin-bottom: var(--space-6); }
+  .calc-step > legend { font: 750 var(--step-2) var(--font-display); font-variation-settings: "wdth" 112; padding: 0; margin-bottom: var(--space-4); }
+  .calc-step > legend .mono { color: var(--maroon-700); font-size: var(--step--1); margin-right: 8px; }
+  .calc-mode { margin-bottom: var(--space-5); }
+  .linkbtn { background: none; border: 0; padding: 0; color: var(--maroon-700); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; min-height: 24px; }
+  .dims { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 8px; align-items: center; }
+  .vol { display: grid; grid-template-columns: 1fr 140px; gap: 8px; }
+  [data-show][hidden] { display: none !important; }
+  .result { background: var(--white); border-radius: var(--radius-3); box-shadow: var(--shadow-3); overflow: hidden; border: var(--border); }
+  .result-head { background: var(--maroon-900); color: var(--white); padding: var(--space-4) var(--space-5); display: grid; gap: var(--space-3); }
+  .result-head .label-indicative { margin: 0; color: var(--maroon-100); }
+  .result-head .seg { border-color: rgb(255 255 255 / 0.45); justify-self: start; }
+  .result-body { position: relative; padding: var(--space-5); }
+  .result-route { font-size: var(--step--1); color: var(--muted); }
+  .result-total { font-family: var(--font-mono); font-size: var(--step-5); line-height: 1.1; margin: var(--space-2) 0; color: var(--ink-900); }
+  .breakdown { margin: var(--space-4) 0; }
+  .breakdown .tot td { font-weight: 700; border-bottom: 2px solid var(--ink-900); }
+  .excl summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  .excl ul { font-size: var(--step--1); color: var(--muted); }
+  .result-q { display: flex; gap: 10px; align-items: center; font: 750 var(--step-2) var(--font-display); font-variation-settings: "wdth" 112; color: var(--maroon-700); margin-top: var(--space-3); }
+  .result-contact { border-top: var(--border); margin-top: var(--space-5); padding-top: var(--space-5); display: grid; gap: var(--space-3); }
+  .h-sm { font-size: var(--step-1); margin: 0; }
+  .watermark { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: 800 clamp(3.5rem, 8vw, 6rem) var(--font-display); color: var(--amber-700); opacity: 0.12; transform: rotate(-18deg); letter-spacing: 0.1em; }
+  .watermark[hidden] { display: none; }
+</style>

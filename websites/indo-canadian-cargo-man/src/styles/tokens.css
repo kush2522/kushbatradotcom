@@ -1,0 +1,207 @@
+/* Indo Canadian Cargo Man: design tokens (direction "Manifest").
+   Owner: forge-designer. Contrast ratios are listed in forge/design.md §2.
+   Fonts (install in the app, import once in the layout):
+     @fontsource-variable/archivo  (wght 100-900 + wdth 62-125: import "@fontsource-variable/archivo/wdth.css")
+     @fontsource/ibm-plex-mono     (400 and 500 only: "@fontsource/ibm-plex-mono/400.css", ".../500.css")
+*/
+
+/* Size-adjusted system fallbacks to limit CLS while webfonts swap in.
+   Archivo values are approximate: verify with fontaine or @capsizecss/metrics before launch. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Roboto");
+  size-adjust: 104%;
+  ascent-override: 84%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Plex Mono Fallback";
+  src: local("Menlo"), local("Consolas"), local("Courier New");
+  size-adjust: 100%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* ---------- Raw palette ---------- */
+  --maroon-950: #1c0409;
+  --maroon-900: #2b070e;
+  --maroon-800: #4a0d18;
+  --maroon-700: #6e1423; /* brand primary */
+  --maroon-600: #8a1a2d;
+  --maroon-300: #d9a3ad;
+  --maroon-200: #e9c9cf;
+  --maroon-100: #f3dfe3;
+  --maroon-50: #f8ecee;
+
+  --red-700: #a60d27; /* CTA hover / error text */
+  --red-600: #c8102e; /* CTA fill. Sparingly: CTAs, alerts, route-arc dots */
+  --red-400: #ff5a6e; /* red text on dark surfaces only */
+  --red-50: #fbe9ec;
+
+  --ink-950: #0b0807;
+  --ink-900: #16110f; /* "black": warm ink, never #000 */
+  --ink-800: #241d1a;
+  --ink-700: #3a322e;
+
+  --stone-600: #5e5650; /* muted text */
+  --stone-500: #8e857d; /* strong lines / input borders (UI, 3:1+) */
+  --stone-300: #bdb4ac; /* muted text on dark */
+  --stone-200: #ddd6ce; /* hairlines */
+  --stone-100: #efeae3; /* sand panel */
+  --stone-50: #f7f4ef;  /* paper */
+  --white: #ffffff;
+
+  --green-700: #1b6b40;
+  --green-50: #e6f2ea;
+  --amber-700: #7a4f00;
+  --amber-50: #fff3d6;
+  --blue-focus: #1f5fd1;
+
+  /* ---------- Semantic aliases (light, default) ---------- */
+  --bg: var(--white);
+  --bg-alt: var(--stone-50);
+  --surface: var(--white);
+  --surface-sunk: var(--stone-100);
+  --surface-brand: var(--maroon-700);
+  --surface-deep: var(--maroon-900);
+  --surface-ink: var(--ink-900);
+  --text: var(--ink-900);
+  --text-brand: var(--maroon-700);
+  --muted: var(--stone-600);
+  --line: var(--stone-200);
+  --line-strong: var(--stone-500);
+  --cta: var(--red-600);
+  --cta-hover: var(--red-700);
+  --cta-ink: var(--white);
+  --secondary: var(--ink-900);
+  --secondary-ink: var(--white);
+  --link: var(--maroon-700);
+  --focus: var(--ink-900);
+  --focus-offset-color: var(--white);
+  --success: var(--green-700);
+  --success-bg: var(--green-50);
+  --warning: var(--amber-700);
+  --warning-bg: var(--amber-50);
+  --danger: var(--red-700);
+  --danger-bg: var(--red-50);
+  --sample-watermark: var(--amber-700);
+
+  /* ---------- Typography ---------- */
+  --font-display: "Archivo Variable", "Archivo Fallback", system-ui, sans-serif;
+  --font-text: "Archivo Variable", "Archivo Fallback", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Plex Mono Fallback", ui-monospace, monospace;
+  --wdth-display: 112; /* font-variation-settings: "wdth" var(--wdth-display) */
+  --wdth-text: 100;
+  --wdth-label: 108;
+
+  /* Fluid scale: 390px -> 1280px viewport */
+  --step--2: clamp(0.75rem, 0.73rem + 0.08vw, 0.8125rem);  /* 12-13 */
+  --step--1: clamp(0.8125rem, 0.79rem + 0.11vw, 0.875rem); /* 13-14 */
+  --step-0: clamp(1rem, 0.97rem + 0.11vw, 1.0625rem);      /* 16-17 body */
+  --step-1: clamp(1.125rem, 1.07rem + 0.22vw, 1.25rem);    /* 18-20 */
+  --step-2: clamp(1.3125rem, 1.2rem + 0.45vw, 1.5625rem);  /* 21-25 */
+  --step-3: clamp(1.5625rem, 1.37rem + 0.79vw, 2rem);      /* 25-32 */
+  --step-4: clamp(1.875rem, 1.53rem + 1.4vw, 2.6875rem);   /* 30-43 */
+  --step-5: clamp(2.25rem, 1.66rem + 2.42vw, 3.5rem);      /* 36-56 hero */
+  --step-6: clamp(2.625rem, 1.73rem + 3.65vw, 4.5rem);     /* 42-72 display (home only) */
+  --lh-tight: 1.05;
+  --lh-heading: 1.15;
+  --lh-body: 1.6;
+  --tracking-caps: 0.08em;
+  --tracking-display: -0.02em;
+  --measure: 66ch;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --section-y: clamp(3rem, 2rem + 4vw, 6rem);
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --container: 76rem;     /* 1216px */
+  --container-text: 44rem;
+  --header-h: 4rem;
+  --mobile-bar-h: 3.75rem;
+  --tap: 2.75rem;         /* 44px minimum touch target */
+
+  /* ---------- Radii: squared-off, freight-like ---------- */
+  --radius-0: 0;
+  --radius-1: 2px;  /* inputs, tags, table cells */
+  --radius-2: 4px;  /* buttons, cards */
+  --radius-3: 8px;  /* sticky result card, drawer, dialogs */
+  --radius-pill: 999px; /* status chips only */
+
+  /* ---------- Borders and shadows (warm-tinted, low) ---------- */
+  --border: 1px solid var(--line);
+  --border-strong: 1px solid var(--line-strong);
+  --rule-brand: 3px solid var(--maroon-700); /* top rule on cards/labels */
+  --shadow-1: 0 1px 2px rgb(22 17 15 / 0.06), 0 1px 1px rgb(22 17 15 / 0.04);
+  --shadow-2: 0 4px 12px -2px rgb(22 17 15 / 0.10), 0 2px 4px rgb(22 17 15 / 0.05);
+  --shadow-3: 0 18px 40px -12px rgb(43 7 14 / 0.28), 0 4px 10px rgb(22 17 15 / 0.08);
+  --shadow-bar: 0 -6px 18px rgb(22 17 15 / 0.12);
+  --focus-ring: 0 0 0 2px var(--focus-offset-color), 0 0 0 4px var(--focus);
+
+  /* ---------- Motion ---------- */
+  --dur-instant: 80ms;
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 360ms;
+  --dur-draw: 1600ms; /* one-time route-arc draw on home hero */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---------- Layers ---------- */
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-bar: 40;
+  --z-drawer: 50;
+  --z-toast: 60;
+}
+
+/* Dark surfaces (hero, footer, mega-menu feature column, admin header). Apply class to the section. */
+.theme-deep,
+.theme-ink {
+  --bg: var(--maroon-900);
+  --surface: var(--maroon-800);
+  --text: var(--white);
+  --text-brand: var(--maroon-200);
+  --muted: var(--maroon-200);
+  --line: rgb(255 255 255 / 0.14);
+  --line-strong: rgb(255 255 255 / 0.45);
+  --link: var(--white);
+  --danger: var(--red-400);
+  --focus: #f2b8c0;
+  --focus-offset-color: var(--maroon-900);
+}
+.theme-ink {
+  --bg: var(--ink-900);
+  --surface: var(--ink-800);
+  --muted: var(--stone-300);
+  --focus-offset-color: var(--ink-900);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms;
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-draw: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

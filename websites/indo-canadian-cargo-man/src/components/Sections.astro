@@ -1,0 +1,14 @@
+---
+// Renders copy sections from src/data/pages.ts
+interface Sec { id: string; eyebrow?: string; h2: string; body: string[]; bullets?: string[] }
+interface Props { sections: Sec[]; alt?: boolean }
+const { sections, alt = false } = Astro.props;
+---
+{sections.map((s, i) => (
+  <section class:list={["section", { "section-alt": alt ? i % 2 === 0 : i % 2 === 1 }]} id={s.id}>
+    <div class="container split">
+      <div>{s.eyebrow && <p class="eyebrow">{s.eyebrow}</p>}<h2>{s.h2}</h2></div>
+      <div class="prose">{s.body.map((p) => <p>{p}</p>)}{s.bullets && <ul class="checklist">{s.bullets.map((b) => <li>{b}</li>)}</ul>}</div>
+    </div>
+  </section>
+))}

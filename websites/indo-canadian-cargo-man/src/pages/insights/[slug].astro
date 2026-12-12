@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { ARTICLES } from "../../data/articles";
+import { BUSINESS } from "../../data/business";
+import { url } from "../../lib/catalog";
+export function getStaticPaths() { return ARTICLES.map((a) => ({ params: { slug: a.slug }, props: { a } })); }
+const { a } = Astro.props;
+const mid = Math.ceil(a.body.length * 0.6);
+const article = { "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.description, datePublished: a.date, dateModified: a.date, author: { "@type": "Organization", name: BUSINESS.name }, publisher: { "@type": "Organization", name: BUSINESS.name } };
+---
+<Base title={`${a.title.length > 34 ? a.title.slice(0, a.title.lastIndexOf(" ", 34)) : a.title} | Indo Canadian Cargo Man`} description={a.description} path={`/insights/${a.slug}`} crumbs={[{ name: "Insights", path: "insights" }, { name: a.title, path: `insights/${a.slug}` }]} schema={[article]}>
+  <article class="section">
+    <header class="container-text">
+      <p class="tags">Guide · {new Date(a.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} · {a.readMinutes} min read</p>
+      <h1>{a.title}</h1>
+      <p class="lede">{a.description}</p>
+    </header>
+    <div class="container-text prose art">
+      {a.body.map((s, i) => (
+        <>
+          <h2>{s.h2}</h2>
+          {s.paragraphs.map((p) => <p>{p}</p>)}
+          {s.bullets && <ul>{s.bullets.map((b) => <li>{b}</li>)}</ul>}
+          {i === mid - 1 && <aside class="card card-rule inline-cta"><p><b>Planning a shipment?</b> See an indicative cost for your route, then request a confirmed quote.</p><a class="btn btn-sm" href={url("pricing-calculator")}>Open the calculator</a></aside>}
+        </>
+      ))}
+      <h2>Sources</h2>
+      <ul class="small">{a.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
+      <p class="small muted">General information only, not legal or customs advice. Rules change; check the official source and confirm with us before you ship.</p>
+    </div>
+  </article>
+  <CtaBand />
+</Base>
+<style>
+  .art h2 { font-size: var(--step-3); margin-top: var(--space-7); }
+  .inline-cta { margin: var(--space-6) 0; display: grid; gap: var(--space-3); justify-items: start; }
+  .inline-cta p { margin: 0; }
+</style>

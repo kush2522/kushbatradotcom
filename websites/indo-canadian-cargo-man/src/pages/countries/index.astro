@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import RouteMap from "../../components/RouteMap.astro";
+import Sections from "../../components/Sections.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { PAGES } from "../../data/pages";
+import { COUNTRIES } from "../../data/countries";
+import { COUNTRY_ORDER, COUNTRY_NAMES, url, routeSlug } from "../../lib/catalog";
+import { routeCode } from "../../lib/hubs";
+const p = PAGES.countries;
+---
+<Base title={p.seo.title} description={p.seo.description} path="/countries" crumbs={[{ name: "Countries", path: "countries" }]}>
+  <section class="hero theme-deep texture"><div class="container hero-grid">
+    <div><p class="eyebrow">Countries &amp; destinations</p><h1>{p.h1}</h1><p class="lede">{p.lede}</p></div>
+    <RouteMap tone="deep" class="map-frame" />
+  </div></section>
+  <section class="section"><div class="container">
+    <h2>All 12 routes</h2>
+    <div class="matrix">
+      {COUNTRY_ORDER.map((o) => (
+        <div class="card card-rule">
+          <h3><a href={url(`countries/${o}`)}>{COUNTRY_NAMES[o]}</a></h3>
+          <p class="small muted">{COUNTRIES.find((c) => c.id === o)?.lede}</p>
+          <ul class="rl">{COUNTRY_ORDER.filter((d) => d !== o).map((d) => <li><a href={url(`routes/${routeSlug(o, d)}`)}><span class="mono">{routeCode(o, d)}</span> {COUNTRY_NAMES[o]} to {COUNTRY_NAMES[d]}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div></section>
+  <Sections sections={p.sections} alt />
+  <CtaBand />
+</Base>
+<style>
+  .matrix { display: grid; gap: var(--space-5); }
+  @media (min-width: 768px) { .matrix { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1200px) { .matrix { grid-template-columns: repeat(4, 1fr); } }
+  .rl { list-style: none; padding: 0; margin: 0; }
+  .rl a { display: block; padding: 10px 0; border-top: var(--border); text-decoration: none; color: var(--ink-900); font-size: var(--step--1); }
+  .rl .mono { display: block; color: var(--maroon-700); }
+</style>

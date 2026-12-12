@@ -1,0 +1,248 @@
+---
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import { BUSINESS, SERVICE_NAV } from "../data/business";
+import { COUNTRY_ORDER, COUNTRY_NAMES, url, routeSlug } from "../lib/catalog";
+import { routeCode } from "../lib/hubs";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // e.g. "/routes/canada-to-india" ("" for home)
+  schema?: Record<string, unknown>[];
+  crumbs?: { name: string; path: string }[];
+  bar?: boolean; // sticky mobile quote bar
+  bodyClass?: string;
+}
+const { title, description, path, schema = [], crumbs = [], bar = true, bodyClass } = Astro.props;
+const canonical = new URL(url(path), Astro.site).toString();
+const ogImage = new URL(url("og.png"), Astro.site).toString();
+const org = {
+  "@context": "https://schema.org", "@type": "Organization", name: BUSINESS.name,
+  url: new URL(url(""), Astro.site).toString(), slogan: BUSINESS.tagline,
+  ...(BUSINESS.officialWebsite ? { sameAs: [BUSINESS.officialWebsite, ...BUSINESS.socials.map((s) => s.url)] } : {}),
+};
+const breadcrumb = crumbs.length ? { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ name: "Home", path: "" }, ...crumbs].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: new URL(url(c.path), Astro.site).toString() })) } : null;
+const ld = [org, ...(breadcrumb ? [breadcrumb] : []), ...schema];
+const wa = BUSINESS.whatsapp ? `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent("Hello Indo Canadian Cargo Man, I'd like a shipping quote.")}` : "";
+const tel = BUSINESS.phone ? `tel:${BUSINESS.phone}` : "";
+const current = (p: string) => (path === p || path.startsWith(p + "/") ? "page" : undefined);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#6e1423" />
+  <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
+  {ld.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, "\\u003c")} />)}
+</head>
+<body class:list={[bodyClass, { "has-bar": bar }]}>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="demo-ribbon" role="note">Website demo by Forge · Not the live company site · Prices shown only from approved rate tables</div>
+  <header class="site-header" data-header>
+    <div class="container hdr">
+      <a class="logo" href={url("")} aria-label={`${BUSINESS.name}, home`}>
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" fill="#6e1423"/><path d="M6 21 Q16 5 26 21" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="6" cy="21" r="2.6" fill="#c8102e" stroke="#fff" stroke-width="1"/><circle cx="26" cy="21" r="2.6" fill="#c8102e" stroke="#fff" stroke-width="1"/></svg>
+        </span>
+        <span class="logo-text"><b>Indo Canadian</b> Cargo Man</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main">
+        <ul>
+          <li><button type="button" class="nav-btn" aria-expanded="false" aria-controls="mega-services" data-mega>Services</button></li>
+          <li><button type="button" class="nav-btn" aria-expanded="false" aria-controls="mega-countries" data-mega>Countries</button></li>
+          <li><a href={url("pricing-calculator")} aria-current={current("/pricing-calculator")}>Pricing calculator</a></li>
+          <li><a href={url("offices")} aria-current={current("/offices")}>Offices</a></li>
+          <li><a href={url("insights")} aria-current={current("/insights")}>Insights</a></li>
+          <li><a href={url("about")} aria-current={current("/about")}>About</a></li>
+        </ul>
+      </nav>
+      <div class="hdr-actions">
+        {tel && <a class="hdr-tel" href={tel}><Icon name="phone" size={18} /> {BUSINESS.phoneDisplay}</a>}
+        <a class="btn btn-sm hide-sm" href={url("quote")}>Get a quote</a>
+        <button type="button" class="burger" aria-label="Open menu" aria-controls="drawer" aria-expanded="false" data-open-drawer><Icon name="menu" /></button>
+      </div>
+    </div>
+    <div class="mega" id="mega-services" hidden>
+      <div class="container mega-grid">
+        <ul class="mega-items">
+          {SERVICE_NAV.map((s) => (
+            <li><a href={url(`services/${s.slug}`)}><span class="icon-tile"><Icon name={s.icon as any} /></span><span><b>{s.name}</b><small>{s.blurb}</small></span></a></li>
+          ))}
+        </ul>
+        <div class="mega-feature theme-deep">
+          <p class="eyebrow">Not sure which service?</p>
+          <p>Compare indicative costs for courier, air, ocean, road and relocation in one place.</p>
+          <a class="btn btn-secondary btn-sm" href={url("pricing-calculator")}>Open the calculator</a>
+        </div>
+      </div>
+    </div>
+    <div class="mega" id="mega-countries" hidden>
+      <div class="container mega-countries">
+        {COUNTRY_ORDER.map((c) => (
+          <div>
+            <a class="mc-hub" href={url(`countries/${c}`)}>{COUNTRY_NAMES[c]}</a>
+            <ul>{COUNTRY_ORDER.filter((d) => d !== c).map((d) => <li><a class="mono" href={url(`routes/${routeSlug(c, d)}`)}>{routeCode(c, d)} <span>{COUNTRY_NAMES[c]} to {COUNTRY_NAMES[d]}</span></a></li>)}</ul>
+          </div>
+        ))}
+        <a class="link-arrow mc-all" href={url("countries")}>All countries and routes</a>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="drawer" id="drawer" aria-label="Menu">
+    <div class="drawer-head">
+      <span class="logo-text"><b>Indo Canadian</b> Cargo Man</span>
+      <button type="button" class="burger" aria-label="Close menu" data-close-drawer><Icon name="close" /></button>
+    </div>
+    <nav class="drawer-nav acc" aria-label="Mobile">
+      <details><summary>Services</summary><ul>{SERVICE_NAV.map((s) => <li><a href={url(`services/${s.slug}`)}>{s.name}</a></li>)}</ul></details>
+      <details><summary>Countries &amp; routes</summary><ul>{COUNTRY_ORDER.map((c) => <li><a href={url(`countries/${c}`)}>{COUNTRY_NAMES[c]}</a></li>)}<li><a href={url("countries")}>All routes</a></li></ul></details>
+      <a href={url("pricing-calculator")}>Pricing calculator</a>
+      <a href={url("offices")}>Office locations</a>
+      <a href={url("insights")}>Industry insights</a>
+      <a href={url("about")}>About us</a>
+      <a href={url("contact")}>Contact us</a>
+    </nav>
+    <div class="drawer-foot">
+      <a class="btn btn-block" href={url("quote")}>Get a quote</a>
+      {wa && <a class="btn btn-wa btn-block" href={wa}><Icon name="whatsapp" size={18} /> WhatsApp</a>}
+      {tel && <a class="btn btn-outline btn-block" href={tel}><Icon name="phone" size={18} /> Call</a>}
+    </div>
+  </dialog>
+
+  {crumbs.length > 0 && (
+    <nav class="crumbs container" aria-label="Breadcrumb">
+      <ol><li><a href={url("")}>Home</a></li>{crumbs.map((c, i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={url(c.path)}>{c.name}</a>}</li>)}</ol>
+    </nav>
+  )}
+
+  <main id="main"><slot /></main>
+
+  <footer class="site-footer theme-deep texture">
+    <div class="container">
+      <p class="footer-claim">{BUSINESS.tagline}</p>
+      <div class="footer-cols">
+        <div><h2>Services</h2><ul>{SERVICE_NAV.map((s) => <li><a href={url(`services/${s.slug}`)}>{s.name}</a></li>)}</ul></div>
+        <div><h2>Countries</h2><ul>{COUNTRY_ORDER.map((c) => <li><a href={url(`countries/${c}`)}>{COUNTRY_NAMES[c]}</a></li>)}<li><a href={url("countries")}>All 12 routes</a></li></ul></div>
+        <div><h2>Company</h2><ul><li><a href={url("about")}>About us</a></li><li><a href={url("offices")}>Office locations</a></li><li><a href={url("insights")}>Industry insights</a></li><li><a href={url("contact")}>Contact us</a></li><li><a href={url("quote")}>Get a quote</a></li></ul></div>
+        <div><h2>Tools</h2><ul><li><a href={url("pricing-calculator")}>Pricing calculator</a></li><li><a href={url("admin/rates")}>Rate admin (demo)</a></li><li><a href={url("privacy")}>Privacy</a></li><li><a href={url("terms")}>Terms</a></li>{BUSINESS.officialWebsite && <li><a href={BUSINESS.officialWebsite} rel="noopener">Official website ↗</a></li>}</ul></div>
+      </div>
+      <p class="tiny footer-legal">© {new Date().getFullYear()} {BUSINESS.name}. Indicative Prices – Final Charges Subject to Confirmation. This is a demonstration website prepared for review and is not indexed by search engines.</p>
+    </div>
+  </footer>
+
+  {bar && (
+    <div class="mbar" data-mbar>
+      <a class="btn" href={url("quote")}>Get a quote</a>
+      {wa && <a class="mbar-alt" href={wa}><Icon name="whatsapp" size={20} />WhatsApp</a>}
+      {tel ? <a class="mbar-alt" href={tel}><Icon name="phone" size={20} />Call</a> : <a class="mbar-alt" href={url("pricing-calculator")}><Icon name="calc" size={20} />Estimate</a>}
+    </div>
+  )}
+
+  <script>
+    // Mega-menus: APG disclosure pattern (click/Enter, Esc closes, click outside closes).
+    const btns = [...document.querySelectorAll<HTMLButtonElement>("[data-mega]")];
+    const close = (except?: HTMLButtonElement) => btns.forEach((b) => { if (b !== except) { b.setAttribute("aria-expanded", "false"); document.getElementById(b.getAttribute("aria-controls")!)!.hidden = true; } });
+    btns.forEach((b) => b.addEventListener("click", () => {
+      const open = b.getAttribute("aria-expanded") !== "true";
+      close(b);
+      b.setAttribute("aria-expanded", String(open));
+      document.getElementById(b.getAttribute("aria-controls")!)!.hidden = !open;
+    }));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const o = btns.find((b) => b.getAttribute("aria-expanded") === "true"); if (o) { close(); o.focus(); } } });
+    document.addEventListener("click", (e) => { if (!(e.target as Element).closest("[data-header]")) close(); });
+    // Drawer: native modal dialog = focus trap + Esc for free.
+    const drawer = document.getElementById("drawer") as HTMLDialogElement;
+    const opener = document.querySelector<HTMLButtonElement>("[data-open-drawer]")!;
+    opener.addEventListener("click", () => { drawer.showModal(); opener.setAttribute("aria-expanded", "true"); document.body.style.overflow = "hidden"; });
+    const shut = () => { drawer.close(); };
+    drawer.addEventListener("close", () => { opener.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; opener.focus(); });
+    document.querySelector("[data-close-drawer]")!.addEventListener("click", shut);
+    drawer.addEventListener("click", (e) => { if (e.target === drawer) shut(); });
+    // Header hairline on scroll
+    const hdr = document.querySelector("[data-header]")!;
+    const onScroll = () => hdr.classList.toggle("scrolled", scrollY > 4);
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    // Mobile bar hides when an on-page quote form is visible
+    const bar = document.querySelector<HTMLElement>("[data-mbar]");
+    const form = document.querySelector("[data-quote-form]");
+    if (bar && form && "IntersectionObserver" in window) new IntersectionObserver(([en]) => bar.classList.toggle("off", en.isIntersecting)).observe(form);
+  </script>
+</body>
+</html>
+<style is:global>
+  .demo-ribbon { background: var(--ink-900); color: var(--stone-300); font-size: var(--step--2); text-align: center; padding: 6px var(--gutter); font-family: var(--font-mono); letter-spacing: 0.02em; }
+  .site-header { position: sticky; top: 0; z-index: var(--z-header); background: var(--white); border-bottom: 1px solid transparent; transition: border-color var(--dur-fast); }
+  .site-header.scrolled { border-bottom-color: var(--line); }
+  .hdr { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--header-h); }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink-900); }
+  .logo-text { font-size: var(--step--1); line-height: 1.1; font-variation-settings: "wdth" 112; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 500; }
+  .logo-text b { display: block; font-weight: 800; color: var(--maroon-700); }
+  .nav-desktop { display: none; }
+  @media (min-width: 1100px) { .nav-desktop { display: block; } .burger { display: none !important; } }
+  .nav-desktop ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
+  .nav-desktop a, .nav-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink-900); text-decoration: none; font: 600 var(--step--1) var(--font-text); background: none; border: 0; cursor: pointer; border-radius: var(--radius-1); }
+  .nav-btn::after { content: ""; width: 6px; height: 6px; border-right: 1.75px solid; border-bottom: 1.75px solid; transform: rotate(45deg) translate(-2px, -2px); margin-left: 8px; transition: transform var(--dur-fast); }
+  .nav-btn[aria-expanded="true"]::after { transform: rotate(225deg); }
+  .nav-desktop a:hover, .nav-btn:hover, .nav-btn[aria-expanded="true"] { background: var(--stone-100); }
+  .nav-desktop a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--maroon-700); }
+  .hdr-actions { display: flex; align-items: center; gap: var(--space-3); }
+  .hdr-tel { display: none; align-items: center; gap: 6px; font-weight: 600; text-decoration: none; color: var(--ink-900); }
+  @media (min-width: 1280px) { .hdr-tel { display: inline-flex; } }
+  .burger { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--ink-900); cursor: pointer; }
+  @media (max-width: 479px) { .hide-sm { display: none; } }
+  .mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--stone-50); border-top: var(--border); border-bottom: var(--border); box-shadow: var(--shadow-3); padding-block: var(--space-6); }
+  .mega-grid { display: grid; grid-template-columns: 1fr 300px; gap: var(--space-6); }
+  .mega-items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+  .mega-items a { display: flex; gap: var(--space-3); padding: var(--space-3); text-decoration: none; color: var(--ink-900); border-radius: var(--radius-2); }
+  .mega-items a:hover { background: var(--white); box-shadow: var(--shadow-1); }
+  .mega-items .icon-tile { margin: 0; flex: none; }
+  .mega-items b { display: block; font-size: var(--step-0); }
+  .mega-items small { color: var(--muted); font-size: var(--step--1); }
+  .mega-feature { padding: var(--space-5); border-radius: var(--radius-2); }
+  .mega-countries { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
+  .mc-hub { font: 750 var(--step-1) var(--font-display); font-variation-settings: "wdth" 112; color: var(--maroon-700); text-decoration: none; }
+  .mega-countries ul { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: 4px; }
+  .mega-countries li a { display: block; padding: 6px 0; text-decoration: none; color: var(--ink-900); font-size: var(--step--1); }
+  .mega-countries li a span { display: block; font-family: var(--font-text); color: var(--muted); font-size: var(--step--2); }
+  .mc-all { grid-column: 1 / -1; }
+  .drawer { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(420px, 100vw); border: 0; padding: 0; background: var(--white); display: none; flex-direction: column; }
+  .drawer[open] { display: flex; }
+  .drawer::backdrop { background: rgb(22 17 15 / 0.5); }
+  .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 10px var(--space-4); border-bottom: var(--border); }
+  .drawer-nav { flex: 1; overflow: auto; padding: 0 var(--space-4); border-top: 0; }
+  .drawer-nav > a { display: flex; align-items: center; min-height: 56px; border-bottom: var(--border); text-decoration: none; color: var(--ink-900); font-weight: 650; font-size: var(--step-1); }
+  .drawer-nav ul { list-style: none; padding: 0 0 var(--space-3) var(--space-3); margin: 0; }
+  .drawer-nav ul a { display: block; padding: 10px 0; color: var(--ink-900); text-decoration: none; }
+  .drawer-foot { display: grid; gap: var(--space-2); padding: var(--space-4); border-top: var(--border); }
+  .site-footer { padding-block: var(--space-8) var(--space-6); }
+  .footer-claim { font: 750 var(--step-4)/1.05 var(--font-display); font-variation-settings: "wdth" 112; max-width: 20ch; margin-bottom: var(--space-7); }
+  .footer-cols { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .footer-cols h2 { font-family: var(--font-mono); font-size: var(--step--2); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--maroon-200); font-weight: 500; }
+  .footer-cols ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .footer-cols a { color: var(--white); text-decoration: none; display: inline-block; padding: 6px 0; }
+  .footer-cols a:hover { text-decoration: underline; }
+  .footer-legal { margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--line); color: var(--maroon-200); }
+  .mbar { display: none; }
+  @media (max-width: 767px) {
+    .mbar { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: var(--space-2); align-items: center; position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-bar); background: var(--white); box-shadow: var(--shadow-bar); padding: 8px var(--space-3) calc(8px + env(safe-area-inset-bottom)); transition: transform var(--dur-base) var(--ease-out); }
+    .mbar.off { transform: translateY(110%); }
+    .mbar-alt { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: var(--step--2); font-weight: 600; color: var(--ink-900); text-decoration: none; min-height: 44px; justify-content: center; }
+  }
+</style>

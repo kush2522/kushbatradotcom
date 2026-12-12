@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import Sections from "../components/Sections.astro";
+import RouteMap from "../components/RouteMap.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { PAGES } from "../data/pages";
+import { BUSINESS } from "../data/business";
+const p = PAGES.about;
+---
+<Base title={p.seo.title} description={p.seo.description} path="/about" crumbs={[{ name: "About us", path: "about" }]}>
+  <section class="hero theme-deep texture"><div class="container hero-grid">
+    <div><p class="eyebrow">About us</p><h1>{p.h1}</h1><p class="lede">{p.lede}</p>
+      <p class="trust-line"><a href={BUSINESS.officialWebsite} rel="noopener">Visit the Indo Canadian Cargo Man website ↗</a></p></div>
+    <RouteMap tone="deep" animate class="map-frame" />
+  </div></section>
+  <Sections sections={p.sections} />
+  <CtaBand />
+</Base>

@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import QuoteForms from "../../components/QuoteForms.astro";
+import { PAGES } from "../../data/pages";
+type Kind = "relocation" | "courier" | "freight";
+export function getStaticPaths() {
+  return [
+    { params: { type: "relocation" }, props: { kind: "relocation" as Kind, key: "quoteRelocation" as const } },
+    { params: { type: "courier" }, props: { kind: "courier" as Kind, key: "quoteCourier" as const } },
+    { params: { type: "freight" }, props: { kind: "freight" as Kind, key: "quoteFreight" as const } },
+  ];
+}
+const { kind, key } = Astro.props;
+const p = PAGES[key];
+---
+<Base title={p.seo.title} description={p.seo.description} path={`/quote/${kind}`} crumbs={[{ name: "Get a quote", path: "quote" }, { name: p.h1, path: `quote/${kind}` }]} bar={false}>
+  <section class="hero section-alt"><div class="container-text"><p class="eyebrow">Get a quote</p><h1>{p.h1}</h1><p class="lede">{p.lede}</p></div></section>
+  <section class="section"><div class="container-text"><QuoteForms type={kind} only={kind} /></div></section>
+</Base>

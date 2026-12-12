@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { PAGES } from "../../data/pages";
+import { ARTICLES } from "../../data/articles";
+import { url } from "../../lib/catalog";
+const p = PAGES.insights;
+---
+<Base title={p.seo.title} description={p.seo.description} path="/insights" crumbs={[{ name: "Insights", path: "insights" }]}>
+  <section class="hero"><div class="container"><p class="eyebrow">Industry insights</p><h1>{p.h1}</h1><p class="lede">{p.lede}</p></div></section>
+  <section class="section section-alt"><div class="container grid g3">
+    {ARTICLES.map((a) => (
+      <article class="card card-link card-rule">
+        <p class="tags">Guide · {a.readMinutes} min read</p>
+        <h2 class="h3"><a class="cover" href={url(`insights/${a.slug}`)}>{a.title}</a></h2>
+        <p class="small muted">{a.description}</p>
+        <span class="link-arrow small">Read the guide</span>
+      </article>
+    ))}
+  </div></section>
+  <CtaBand />
+</Base>
+<style>.h3 { font-size: var(--step-2); }</style>

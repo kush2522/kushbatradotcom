@@ -1,0 +1,55 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import QuoteForms from "../../components/QuoteForms.astro";
+import { OFFICES } from "../../data/offices";
+import { ROUTES } from "../../data/routes";
+import { COUNTRY_NAMES, SERVICE_LABELS, url } from "../../lib/catalog";
+import { routeCode } from "../../lib/hubs";
+export function getStaticPaths() { return OFFICES.map((o) => ({ params: { slug: o.slug }, props: { o } })); }
+const { o } = Astro.props;
+const name = o.city ? `${o.city}, ${COUNTRY_NAMES[o.country]}` : COUNTRY_NAMES[o.country];
+const routes = ROUTES.filter((r) => r.origin === o.country || r.destination === o.country);
+const services = [...new Set(routes.flatMap((r) => r.services))];
+const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address || o.mapQuery)}`;
+const dirLink = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(o.address || o.mapQuery)}`;
+const local = o.confirmed ? [{ "@context": "https://schema.org", "@type": "LocalBusiness", name: `Indo Canadian Cargo Man, ${name}`, address: o.address, telephone: o.phone || undefined, email: o.email || undefined }] : [];
+---
+<Base title={`${COUNTRY_NAMES[o.country]} office | Indo Canadian Cargo Man`} description={`Contact Indo Canadian Cargo Man in ${name} for relocation, freight and courier shipments to and from ${COUNTRY_NAMES[o.country]}: hours, time zone, directions and local enquiries.`} path={`/offices/${o.slug}`} crumbs={[{ name: "Office locations", path: "offices" }, { name: COUNTRY_NAMES[o.country], path: `offices/${o.slug}` }]} schema={local}>
+  <section class="hero section-alt"><div class="container split">
+    <div><p class="eyebrow">{o.type === "office" ? "Company office" : "Partner location"}</p><h1>{name}</h1>
+      <p class="lede">Local enquiries, surveys and paperwork for shipments to and from {COUNTRY_NAMES[o.country]}.</p></div>
+    <dl class="facts card">
+      <div><dt>Address</dt><dd>{o.confirmed ? o.address : <span class="chip chip-warn">To be confirmed before publication</span>}</dd></div>
+      <div><dt>Hours</dt><dd>{o.hours || "Shared once confirmed"}</dd></div>
+      <div><dt>Local time</dt><dd class="mono" data-lt={o.timeZone}>{o.timeZone}</dd></div>
+      {o.phone && <div><dt>Phone</dt><dd><a href={`tel:${o.phone}`}>{o.phone}</a></dd></div>}
+      {o.email && <div><dt>Email</dt><dd><a href={`mailto:${o.email}`}>{o.email}</a></dd></div>}
+      <div><dt>Directions</dt><dd><a href={dirLink} rel="noopener"><Icon name="pin" size={16} class="ic" /> Get directions</a> · <a href={mapsLink} rel="noopener">Open in Maps</a></dd></div>
+    </dl>
+  </div></section>
+  <section class="section"><div class="container">
+    <h2>Map</h2>
+    <div class="mapbox" data-mapbox data-q={o.address || o.mapQuery}>
+      <p class="muted">The map loads from Google only when you ask for it.</p>
+      <button class="btn btn-secondary" type="button" data-load-map>Load map</button>
+    </div>
+  </div></section>
+  <section class="section section-alt"><div class="container split">
+    <div><h2>Services handled here</h2><ul class="checklist">{services.map((s) => <li>{SERVICE_LABELS[s]}</li>)}</ul></div>
+    <div><h2>Routes</h2><ul class="checklist">{routes.map((r) => <li><a href={url(`routes/${r.slug}`)}><span class="mono">{routeCode(r.origin, r.destination)}</span> {COUNTRY_NAMES[r.origin]} to {COUNTRY_NAMES[r.destination]}</a></li>)}</ul></div>
+  </div></section>
+  <section class="section"><div class="container-text"><QuoteForms origin={o.country} destination={o.country === "india" ? "canada" : "india"} heading={`Local enquiry: ${COUNTRY_NAMES[o.country]}`} /></div></section>
+</Base>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-lt]").forEach((el) => { const tz = el.dataset.lt!; const t = () => (el.textContent = `${new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", weekday: "short" }).format(new Date())} (${tz})`); t(); setInterval(t, 30000); });
+  const box = document.querySelector<HTMLElement>("[data-mapbox]")!;
+  box.querySelector("[data-load-map]")!.addEventListener("click", () => { box.innerHTML = `<iframe title="Office map" src="https://www.google.com/maps?q=${encodeURIComponent(box.dataset.q!)}&output=embed" loading="lazy" style="width:100%;aspect-ratio:16/9;border:0"></iframe>`; });
+</script>
+<style>
+  .facts { display: grid; gap: var(--space-3); margin: 0; border-top: var(--rule-brand); }
+  .facts div { display: grid; grid-template-columns: 110px 1fr; gap: var(--space-3); }
+  .facts dt { font-weight: 600; color: var(--muted); font-size: var(--step--1); }
+  .facts dd { margin: 0; }
+  .mapbox { display: grid; place-items: center; gap: var(--space-3); aspect-ratio: 16 / 9; max-height: 420px; width: 100%; border: var(--border); background: var(--stone-50); border-radius: var(--radius-2); }
+</style>

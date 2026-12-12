@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/catalog";
+---
+<Base title="Page not found | Indo Canadian Cargo Man" description="The page you were looking for could not be found." path="/404">
+  <section class="hero theme-deep texture nf"><div class="container">
+    <p class="eyebrow mono">ERR 404 · ROUTE NOT FOUND</p>
+    <h1>This shipment took a wrong turn.</h1>
+    <p class="lede">The page you were looking for doesn't exist or has moved.</p>
+    <div class="row"><a class="btn" href={url("")}>Back to home</a><a class="btn btn-secondary" href={url("countries")}>Browse routes</a><a class="btn btn-secondary" href={url("quote")}>Get a quote</a></div>
+  </div></section>
+</Base>
+<style>.nf { min-height: 60vh; display: grid; align-items: center; }</style>

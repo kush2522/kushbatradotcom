@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Sections from "../../components/Sections.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { PAGES } from "../../data/pages";
+import { SERVICES } from "../../data/services";
+import { SERVICE_NAV } from "../../data/business";
+import { url } from "../../lib/catalog";
+const p = PAGES.services;
+const icon = (slug: string) => SERVICE_NAV.find((s) => s.slug === slug)?.icon ?? "box";
+---
+<Base title={p.seo.title} description={p.seo.description} path="/services" crumbs={[{ name: "Services", path: "services" }]}>
+  <section class="hero"><div class="container"><p class="eyebrow">Services</p><h1>{p.h1}</h1><p class="lede">{p.lede}</p></div></section>
+  <section class="section section-alt"><div class="container grid g3">
+    {SERVICES.map((s) => (
+      <article class="card card-link">
+        <span class="icon-tile"><Icon name={icon(s.slug) as any} /></span>
+        <h2 class="h3"><a class="cover" href={url(`services/${s.slug}`)}>{s.name}</a></h2>
+        <p class="small muted">{s.lede}</p>
+        <p class="tags">{s.pricingFormat}</p>
+      </article>
+    ))}
+  </div></section>
+  <Sections sections={p.sections} />
+  <CtaBand />
+</Base>
+<style>.h3 { font-size: var(--step-2); }</style>

@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import OfficeCard from "../components/OfficeCard.astro";
+import QuoteForms from "../components/QuoteForms.astro";
+import { PAGES } from "../data/pages";
+import { OFFICES } from "../data/offices";
+import { BUSINESS } from "../data/business";
+const p = PAGES.contact;
+---
+<Base title={p.seo.title} description={p.seo.description} path="/contact" crumbs={[{ name: "Contact us", path: "contact" }]}>
+  <section class="hero section-alt"><div class="container"><p class="eyebrow">Contact us</p><h1>{p.h1}</h1><p class="lede">{p.lede}</p>
+    {(BUSINESS.phone || BUSINESS.email || BUSINESS.whatsapp) && <p class="row">{BUSINESS.phone && <a class="btn btn-outline" href={`tel:${BUSINESS.phone}`}>Call</a>}{BUSINESS.whatsapp && <a class="btn btn-outline" href={`https://wa.me/${BUSINESS.whatsapp}`}>WhatsApp</a>}{BUSINESS.email && <a class="btn btn-outline" href={`mailto:${BUSINESS.email}`}>Email</a>}</p>}
+  </div></section>
+  <section class="section"><div class="container split">
+    <div><QuoteForms heading="Send us your shipment details" /></div>
+    <div class="stack-4"><h2>Offices</h2>{OFFICES.map((o) => <OfficeCard office={o} />)}</div>
+  </div></section>
+</Base>
+<style>.stack-4 { display: grid; gap: var(--space-4); align-content: start; }</style>

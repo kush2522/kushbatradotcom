@@ -1,0 +1,376 @@
+{
+  "slug": "indo-canadian-cargo-man",
+  "dist": "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/dist",
+  "basePath": "/website/indo-canadian-cargo-man",
+  "testedAt": "2026-12-12T05:46:57.856Z",
+  "pass": true,
+  "counts": {
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
+  },
+  "totalKb": 2768,
+  "pages": [
+    {
+      "path": "/website/indo-canadian-cargo-man",
+      "title": "Global Relocation & Freight | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/offices",
+      "title": "Office Locations & Hours | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/insights",
+      "title": "Shipping & Relocation Insights | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/about",
+      "title": "About Us | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/quote",
+      "title": "Get a Shipping or Moving Quote | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/services/international-relocation",
+      "title": "International Relocation & Moving | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/services/air-freight",
+      "title": "Air Freight Services | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/services/ocean-freight",
+      "title": "Ocean Freight: LCL & FCL Shipping | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/services/road-transportation",
+      "title": "Canada–USA Cross-Border Trucking | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/services/courier",
+      "title": "International Courier Services | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/services/ecommerce-logistics",
+      "title": "Cross-Border E-commerce Logistics | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/services/commercial-cargo",
+      "title": "Commercial Cargo Shipping | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/countries/canada",
+      "title": "International Shipping in Canada | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/routes/canada-to-usa",
+      "title": "Canada to USA Shipping & Moving | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/routes/canada-to-india",
+      "title": "Canada to India Shipping & Courier | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/routes/canada-to-dubai",
+      "title": "Canada to Dubai Shipping & Moving | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/countries/usa",
+      "title": "International Shipping in the USA | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/routes/usa-to-canada",
+      "title": "USA to Canada Shipping & Moving | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/routes/usa-to-india",
+      "title": "USA to India Shipping & Courier | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/routes/usa-to-dubai",
+      "title": "USA to Dubai Shipping & Moving | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/countries/india",
+      "title": "International Cargo Services India | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/routes/india-to-canada",
+      "title": "India to Canada Courier & Cargo | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/routes/india-to-usa",
+      "title": "India to USA Courier & Cargo | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/routes/india-to-dubai",
+      "title": "India to Dubai Courier & Cargo | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/countries/dubai",
+      "title": "Dubai & UAE International Shipping | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/routes/dubai-to-canada",
+      "title": "Dubai to Canada Shipping & Moving | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/routes/dubai-to-usa",
+      "title": "Dubai to USA Shipping & Moving | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/routes/dubai-to-india",
+      "title": "Dubai to India Cargo & Courier | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/countries",
+      "title": "Countries & Shipping Routes | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/contact",
+      "title": "Contact Us | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/offices/canada",
+      "title": "Canada office | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/offices/usa",
+      "title": "USA office | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/offices/india",
+      "title": "India office | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/offices/dubai",
+      "title": "Dubai, UAE office | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/insights/transfer-of-residence-india",
+      "title": "Shipping Household Goods to India: | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/insights/cbm-vs-per-kg-shipping-cost",
+      "title": "CBM vs Per Kg: How International | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/insights/moving-to-dubai-shipping-household-goods",
+      "title": "Moving to Dubai: Shipping | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/admin/rates",
+      "title": "Rate admin (demo) | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/privacy",
+      "title": "Privacy Policy | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/terms",
+      "title": "Terms of use | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/quote/relocation",
+      "title": "Request a Relocation Quote | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/quote/courier",
+      "title": "Request a Courier Quote | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/quote/freight",
+      "title": "Request a Freight Quote | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/services",
+      "title": "Logistics & Relocation Services | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/quote",
+      "title": "Get a Shipping or Moving Quote | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    },
+    {
+      "path": "/website/indo-canadian-cargo-man/pricing-calculator",
+      "title": "Shipping Cost Calculator | Indo Canadian Cargo Man",
+      "status": 200
+    }
+  ],
+  "auditScore": 94,
+  "screenshots": [
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/home-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/pricing-calculator-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/offices-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/insights-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/about-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/quote-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/services-international-relocation-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/services-air-freight-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/services-ocean-freight-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/services-road-transportation-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/services-courier-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/services-ecommerce-logistics-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/services-commercial-cargo-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/countries-canada-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-canada-to-usa-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-canada-to-india-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-canada-to-dubai-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/countries-usa-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-usa-to-canada-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-usa-to-india-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-usa-to-dubai-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/countries-india-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-india-to-canada-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-india-to-usa-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-india-to-dubai-desktop.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/home-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/pricing-calculator-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/offices-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/insights-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/about-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/quote-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/services-international-relocation-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/services-air-freight-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/services-ocean-freight-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/services-road-transportation-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/services-courier-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/services-ecommerce-logistics-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/services-commercial-cargo-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/countries-canada-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-canada-to-usa-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-canada-to-india-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-canada-to-dubai-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/countries-usa-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-usa-to-canada-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-usa-to-india-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-usa-to-dubai-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/countries-india-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-india-to-canada-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-india-to-usa-mobile.png",
+    "/Users/Admin/Code/websitebuilder/sites/indo-canadian-cargo-man/forge/audits/screenshots/routes-india-to-dubai-mobile.png"
+  ],
+  "problems": [
+    {
+      "severity": "minor",
+      "check": "site-audit",
+      "where": "/website/indo-canadian-cargo-man/offices/india, /website/indo-canadian-cargo-man/offices/dubai",
+      "detail": "Meta description is 175 chars (and the same on 1 more page)"
+    }
+  ]
+}

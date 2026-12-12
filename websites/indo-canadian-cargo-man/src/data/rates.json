@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "updatedAt": "",
+  "updatedBy": "Awaiting approved rates from the pricing team",
+  "fx": { "asOf": "", "perUsd": { "USD": 1, "CAD": 0, "INR": 0, "AED": 0 } },
+  "surcharges": [],
+  "lanes": []
+}

@@ -1,0 +1,1 @@
+var e=(e,t)=>({x:(e+180)/360*1200,y:(84-t)/144*560}),t=(t,n,r,i)=>({code:t,city:n,...e(r,i)}),n={canada:[t(`YYZ`,`Toronto`,-79.4,43.7),t(`YVR`,`Vancouver`,-123.1,49.3)],usa:[t(`JFK`,`New York`,-74,40.7)],india:[t(`DEL`,`Delhi`,77.2,28.6),t(`BOM`,`Mumbai`,72.9,19.1)],dubai:[t(`DXB`,`Dubai`,55.3,25.2)]},r=e=>n[e][0],i=(e,t)=>`${r(e).code} → ${r(t).code}`;export{i as t};
