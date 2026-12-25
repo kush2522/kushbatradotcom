@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import StickyCTA from "@/components/StickyCTA";
 import MotionProvider from "@/components/MotionProvider";
 import { Analytics } from "@vercel/analytics/next";
+import { products } from "@/data/products";
 import { profile } from "@/data/profile";
 
 const spaceGrotesk = Space_Grotesk({
@@ -28,22 +29,22 @@ const jetbrainsMono = JetBrains_Mono({
 
 const siteTitle = `${profile.name} — ${profile.title}`;
 const siteDescription =
-  "AI strategy, agentic ecosystems, software factory and DevOps, cloud, data platforms, AI governance and managed engineering. Live demos for every offering. Former Director of GenAI & Engineering at Capital One.";
+  "AI Software Factory, AI coding tools launch, distroless image building, SRE, AI-powered chatbots, GenAI integrations and Recruova. Built by Kush Batra, former Director of GenAI & Engineering at Capital One.";
 
 export const metadata: Metadata = {
   title: { default: siteTitle, template: `%s — ${profile.name}` },
   description: siteDescription,
   metadataBase: new URL(profile.siteUrl),
   keywords: [
-    "GenAI consultant",
-    "AI consultant India",
-    "Claude Code consulting",
-    "AI coding agents rollout",
-    "enterprise RAG",
-    "AI governance",
-    "GenAI training",
-    "fractional head of AI",
-    "Bengaluru",
+    "AI software factory",
+    "AI coding tools",
+    "Claude Code rollout",
+    "distroless images",
+    "SRE",
+    "AI chatbot",
+    "GenAI integrations",
+    "Recruova",
+    "Kush Batra",
   ],
   openGraph: {
     title: siteTitle,
@@ -64,28 +65,15 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: `${profile.name} — GenAI Consulting & Training`,
+  "@type": "Person",
+  name: profile.name,
   url: profile.siteUrl,
+  jobTitle: "Product builder and platform engineer",
   email: profile.email,
   telephone: profile.phoneHref,
-  areaServed: "Worldwide",
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
-  founder: {
-    "@type": "Person",
-    name: profile.name,
-    jobTitle: profile.title,
-    sameAs: [profile.linkedin],
-    alumniOf: ["Capital One", "Paytm", "Mobileum", "Ericsson"],
-    knowsAbout: ["Generative AI", "AI coding agents", "Retrieval-augmented generation", "AI governance", "Platform engineering", "FinOps"],
-  },
-  serviceType: [
-    "Generative AI consulting",
-    "AI coding agents rollout",
-    "AI platform engineering",
-    "AI governance",
-    "Corporate AI training",
-  ],
+  sameAs: [profile.linkedin],
+  knowsAbout: products.map((p) => p.name),
 };
 
 export default function RootLayout({

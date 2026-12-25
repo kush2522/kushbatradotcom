@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
 import { products } from "@/data/products";
+import { profile } from "@/data/profile";
 
-const BASE_URL = "https://kushbatra.com";
+const BASE_URL = profile.siteUrl;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/offerings", "/products", "/services", "/training", "/case-studies", "/about", "/blog", "/contact"].map(
+  const staticRoutes = ["", "/products", "/training", "/case-studies", "/about", "/blog", "/contact"].map(
     (route) => ({
       url: `${BASE_URL}${route}`,
       lastModified: new Date(),

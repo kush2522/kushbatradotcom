@@ -1,21 +1,21 @@
-# kushbatra.com — GenAI Consulting & Training
-
+# kushbatra.com — AI & platform engineering products
 
 ## Structure
 
-Consulting & training site for Kush Batra — Next.js 15 (App Router), TypeScript, Tailwind CSS, Framer Motion.
+Product site for Kush Batra — Next.js 15 (App Router), TypeScript, Tailwind CSS, Framer Motion.
 
 - `src/data/profile.ts` — identity, contact details, career history, awards
-- `src/data/consulting.ts` — services, engagement models, training programs, case studies, FAQs, **booking link**
+- `src/data/products.ts` — the product catalogue; drives the home page, menus, product pages, contact form and sitemap
+- `src/data/content.ts` — process, training programs, case studies, FAQs, **booking link**
 - `src/data/blog.ts` — Insights posts (blocks: `## heading`, `- bullet`, `> quote`, plain paragraph)
-- Pages: `/` · `/services` · `/training` · `/case-studies` · `/about` · `/blog` · `/contact`
-- Old `/demos` and `/video-resume` URLs redirect (see `next.config.mjs`)
+- Pages: `/` · `/products` · `/products/<slug>` · `/case-studies` · `/training` · `/about` · `/blog` · `/contact`
+- Old `/services`, `/offerings`, `/demos` and `/video-resume` URLs redirect (see `next.config.mjs`)
 
 ## Booking calls (Google Calendar)
 
 1. In Google Calendar: **Create → Appointment schedule**, set a 30-min slot, availability and a Google Meet link.
 2. Open the schedule → **Share** → copy the booking-page link.
-3. In Vercel → Project → Settings → Environment Variables add `NEXT_PUBLIC_BOOKING_URL` = that link (or paste it into `BOOKING_URL` in `src/data/consulting.ts`) and redeploy.
+3. In Vercel → Project → Settings → Environment Variables add `NEXT_PUBLIC_BOOKING_URL` = that link (or paste it into `BOOKING_URL` in `src/data/content.ts`) and redeploy.
 
 Until it's set, "Book a call" buttons open a pre-filled Google Calendar invite addressed to er.kushbatra@gmail.com, so visitors can still send you an invite.
 
@@ -30,7 +30,8 @@ Visit http://localhost:3000.
 
 ## Updating content
 
-- **Services / training / case studies / FAQs:** edit `src/data/consulting.ts`.
+- **Products:** edit `src/data/products.ts`. Set `demoUrl` only while the demo works; without it the site shows "Request a demo".
+- **Training / case studies / FAQs:** edit `src/data/content.ts`.
 - **Write a post:** add an entry to `blogPosts` in `src/data/blog.ts`.
 - **Contact details:** edit `profile` in `src/data/profile.ts`.
 
@@ -46,7 +47,7 @@ Visit http://localhost:3000.
 - Backups if taken: `kushbatra.dev`, `heykush.com`.
 - Point the domain's DNS to Vercel per their custom-domain instructions (two CNAME/A records).
 
-Note: Vercel's Hobby tier is for non-commercial use. A consulting site that sells services should run on Vercel Pro.
+Note: Vercel's Hobby tier is for non-commercial use. A site that sells products should run on Vercel Pro.
 
 ## Forge demo sites (`/website/<slug>`)
 

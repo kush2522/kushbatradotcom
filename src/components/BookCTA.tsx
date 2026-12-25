@@ -3,8 +3,8 @@ import { ArrowRight, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { profile } from "@/data/profile";
 
 export default function BookCTA({
-  title = "Let's talk about where GenAI fits in your organisation.",
-  text = "A free 30-minute call to understand your context. If I'm not the right fit, I'll tell you, and point you to someone who is.",
+  title = "See which product fits your team.",
+  text = "Book a free 30-minute demo. If none of them is the right fit, I'll tell you.",
 }: {
   title?: string;
   text?: string;
@@ -22,15 +22,15 @@ export default function BookCTA({
         />
         <div className="relative grid lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-8">
-            <p className="eyebrow">Work with me</p>
+            <p className="eyebrow">Book a demo</p>
             <h2 className="mt-4 font-display text-3xl sm:text-[2.75rem] leading-[1.1] text-mist-100 font-medium tracking-[-0.02em]">
               {title}
             </h2>
             <p className="mt-5 text-mist-400 max-w-xl leading-relaxed">{text}</p>
           </div>
           <div className="lg:col-span-4 flex flex-col gap-3 lg:items-end">
-            <Link href="/contact#proposal" className="btn btn-lg btn-primary group w-full sm:w-auto">
-              Get a proposal in 48 hours
+            <Link href="/contact#demo" className="btn btn-lg btn-primary group w-full sm:w-auto">
+              Book a demo
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
             </Link>
             <div className="flex flex-wrap gap-2 lg:justify-end">

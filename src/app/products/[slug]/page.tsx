@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, BookOpen, Check, PlayCircle } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, PlayCircle } from "lucide-react";
 import BookCTA from "@/components/BookCTA";
-import { offeringBySlug, productBySlug, products } from "@/data/products";
+import { productBySlug, products } from "@/data/products";
 import { contactHref } from "@/data/topics";
 
 export function generateStaticParams() {
@@ -25,7 +25,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = productBySlug(slug);
   if (!p) notFound();
-  const related = p.offerings.map(offeringBySlug).filter((o) => !!o);
 
   return (
     <>
@@ -33,51 +32,41 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <Link href="/products" className="inline-flex items-center gap-1 text-sm text-mist-400 hover:text-accent-cyan">
           <ArrowLeft size={14} /> All products
         </Link>
-        <span className="mt-8 block font-mono text-xs uppercase tracking-[0.2em] text-accent-cyan">{p.status}</span>
+        <p className="mt-8 eyebrow">{p.kind}</p>
         <h1 className="mt-3 font-display text-4xl sm:text-5xl font-medium tracking-tight text-mist-100">{p.name}</h1>
         <p className="mt-3 text-xl text-mist-300 max-w-2xl">{p.tagline}</p>
         <div className="mt-8 flex flex-wrap gap-3 text-sm">
-          <a
-            href={p.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary"
-          >
-            <PlayCircle size={16} /> Open live demo
-          </a>
-          {p.status === "Sign-in required" && (
-            <Link
-              href={contactHref("Product demo or access request")}
-              className="btn btn-secondary"
-            >
-              Request access
-            </Link>
+          {p.demoUrl && (
+            <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              <PlayCircle size={16} /> Open live demo
+            </a>
           )}
-          <Link
-            href="#docs"
-            className="btn btn-secondary"
-          >
-            <BookOpen size={16} /> Documentation
+          <Link href={contactHref(p.name)} className={`btn ${p.demoUrl ? "btn-secondary" : "btn-primary"}`}>
+            {p.kind === "Custom build" ? "Discuss a build" : p.demoUrl ? "Book a walkthrough" : "Request a demo"}
           </Link>
-          <a
-            href={p.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-2 py-2.5 text-mist-300 hover:text-accent-cyan"
-          >
-            {p.url.replace("https://", "")} <ArrowUpRight size={14} />
-          </a>
+          {p.url && (
+            <a
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2 py-2.5 text-mist-300 hover:text-accent-cyan"
+            >
+              {p.url.replace("https://", "")} <ArrowUpRight size={14} />
+            </a>
+          )}
         </div>
       </section>
 
-      <section id="summary" className="mx-auto max-w-6xl px-6 py-10 scroll-mt-24 grid lg:grid-cols-5 gap-8">
+      <section className="mx-auto max-w-6xl px-6 py-10 grid lg:grid-cols-5 gap-8">
         <div className="lg:col-span-3 card-glass rounded-3xl p-7 sm:p-10">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-mist-400">Summary</p>
-          <p className="mt-4 text-lg text-mist-200 leading-relaxed">{p.summary}</p>
+          <h2 className="font-display text-2xl text-mist-100">The problem</h2>
+          <p className="mt-3 text-mist-300 leading-relaxed">{p.problem}</p>
+          <h2 className="mt-8 font-display text-2xl text-mist-100">What it does</h2>
+          <p className="mt-3 text-mist-300 leading-relaxed">{p.summary}</p>
         </div>
         <div className="lg:col-span-2 card-glass rounded-3xl p-7 sm:p-10">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-mist-400">Highlights</p>
-          <ul className="mt-4 space-y-3">
+          <h2 className="font-display text-2xl text-mist-100">What you get</h2>
+          <ul className="mt-5 space-y-3">
             {p.highlights.map((h) => (
               <li key={h} className="flex gap-2.5 text-sm text-mist-200 leading-relaxed">
                 <Check size={16} className="shrink-0 mt-0.5 text-accent-cyan" />
@@ -88,52 +77,36 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <section id="docs" className="mx-auto max-w-6xl px-6 py-10 scroll-mt-24">
-        <div className="card-glass rounded-3xl p-7 sm:p-10">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-mist-400">Documentation</p>
-          <h2 className="mt-3 font-display text-2xl text-mist-100">Getting started with {p.name}</h2>
-          <p className="mt-3 text-mist-300 leading-relaxed max-w-3xl">{p.docs.overview}</p>
-          <ol className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {p.docs.steps.map((s, i) => (
-              <li key={s.title} className="rounded-2xl border border-white/10 p-5">
-                <span className="font-mono text-sm text-gradient">0{i + 1}</span>
-                <h3 className="mt-2 font-display text-base text-mist-100">{s.title}</h3>
-                <p className="mt-2 text-sm text-mist-400 leading-relaxed">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-          <ul className="mt-8 space-y-2 text-sm text-mist-400 list-disc pl-5">
-            {p.docs.notes.map((n) => (
-              <li key={n}>{n}</li>
-            ))}
-          </ul>
-          {p.docsUrl && (
-            <a href={p.docsUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-1 text-sm text-accent-cyan">
-              Full documentation <ArrowUpRight size={14} />
-            </a>
-          )}
-        </div>
+      <section className="mx-auto max-w-6xl px-6 py-10">
+        <h2 className="font-display text-2xl text-mist-100">How it works</h2>
+        <ol className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {p.steps.map((s, i) => (
+            <li key={s.title} className="rounded-2xl border border-white/10 p-5">
+              <span className="font-mono text-sm text-accent-cyan">{i + 1}</span>
+              <h3 className="mt-2 font-display text-base text-mist-100">{s.title}</h3>
+              <p className="mt-2 text-sm text-mist-400 leading-relaxed">{s.text}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {related.length > 0 && (
-        <section className="mx-auto max-w-6xl px-6 py-10">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-mist-400">Related offerings</p>
-          <div className="mt-4 grid md:grid-cols-2 gap-5">
-            {related.map((o) => (
-              <Link
-                key={o!.slug}
-                href={`/offerings#${o!.slug}`}
-                className="group card-glass rounded-2xl p-6 hover:border-accent-cyan/30 transition-colors"
-              >
-                <h3 className="font-display text-base text-mist-100 group-hover:text-accent-cyan transition-colors">{o!.title}</h3>
-                <p className="mt-2 text-sm text-mist-400 leading-relaxed">{o!.getting}</p>
-              </Link>
-            ))}
+      <section className="mx-auto max-w-6xl px-6 py-10 grid md:grid-cols-2 gap-10">
+        <div className={p.proof ? "" : "md:col-span-2 max-w-3xl"}>
+          <h2 className="font-display text-2xl text-mist-100">How to get it</h2>
+          <p className="mt-3 text-mist-300 leading-relaxed">{p.delivery}</p>
+        </div>
+        {p.proof && (
+          <div>
+            <h2 className="font-display text-2xl text-mist-100">The experience behind it</h2>
+            <p className="mt-3 text-mist-300 leading-relaxed">{p.proof.text}</p>
+            <Link href={p.proof.href} className="mt-4 link-arrow">
+              {p.proof.label} <ArrowUpRight size={15} />
+            </Link>
           </div>
-        </section>
-      )}
+        )}
+      </section>
 
-      <BookCTA title={`Want ${p.name} in your organisation?`} text="Book a call and I'll walk you through it live." />
+      <BookCTA title={`Interested in ${p.name}?`} text="Book a free 30-minute call and I'll show you how it would work for your team." />
     </>
   );
 }

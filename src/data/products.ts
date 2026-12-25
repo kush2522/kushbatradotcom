@@ -1,248 +1,266 @@
-// Products (live subdomains) and portal offerings. Edit here; pages read from this file.
-// Docs live on this site (/products/[slug]#docs). Set `docsUrl` to point at an external docs site instead.
+// The product catalogue. Home, /products, the menus, the contact form and the sitemap all read from here.
+//
+// `demoUrl` puts a public "Live demo" button on the site, so set it only while that URL works.
+// Without it, pages offer "Request a demo" instead.
 
+export type ProductKind = "Live product" | "Deployable solution" | "Custom build";
+
+export type ProductIconName = "factory" | "code" | "container" | "activity" | "message" | "plug" | "users" | "store";
 
 export type Product = {
   slug: string;
   name: string;
+  icon: ProductIconName;
+  kind: ProductKind;
   tagline: string;
   summary: string;
-  url: string;
-  demoUrl: string;
-  docsUrl?: string;
-  status: "Live" | "Sign-in required";
+  problem: string;
   highlights: string[];
-  docs: {
-    overview: string;
-    steps: { title: string; text: string }[];
-    notes: string[];
-  };
-  offerings: string[]; // slugs from `offerings`
+  steps: { title: string; text: string }[];
+  delivery: string; // how a customer gets it
+  url?: string;
+  demoUrl?: string;
+  proof?: { text: string; href: string; label: string };
+  secondary?: boolean; // listed after the main line-up
+};
+
+export const kindNotes: Record<ProductKind, string> = {
+  "Live product": "Running today. Open it and try it.",
+  "Deployable solution": "Set up in your environment and fitted to your stack.",
+  "Custom build": "Designed and built around your systems.",
 };
 
 export const products: Product[] = [
   {
     slug: "factory",
-    name: "Software Factory",
-    tagline: "Ticket-to-PR delivery with agents, approval gates and release evidence.",
+    name: "AI Software Factory",
+    icon: "factory",
+    kind: "Deployable solution",
+    tagline: "From ticket to reviewed pull request, with a human in charge.",
     summary:
-      "An agentic software delivery platform. Work arrives as a ticket, agents plan and build it, checks run in CI, and a human approves the pull request. Every step leaves an audit trail.",
-    url: "https://factory.kushbatra.com",
-    demoUrl: "https://factory.kushbatra.com",
-    status: "Sign-in required",
+      "Work arrives as a ticket. Agents plan it, build it and run the checks in CI. An engineer approves the pull request, and every step leaves an audit trail.",
+    problem:
+      "Coding agents speed up individuals, but the work around the code stays manual: picking up tickets, running checks, collecting evidence and getting approval. The factory puts agents inside that delivery process, under the controls you already use.",
     highlights: [
       "Ticket-to-PR workflows with human approval gates",
       "Test automation and security checks in the pipeline",
       "Scoped identities for every agent run",
       "Release evidence captured for audit",
     ],
-    docs: {
-      overview:
-        "Software Factory turns a well-written ticket into a reviewed pull request, using the same CI/CD and GitOps controls your engineers already trust.",
-      steps: [
-        { title: "Sign in", text: "Use your Google account on factory.kushbatra.com." },
-        { title: "Pick a ticket", text: "Choose a work item and review the scope the agent will operate in." },
-        { title: "Watch the run", text: "Follow the agent's plan, edits and test results as they happen." },
-        { title: "Approve", text: "Review the diff and evidence, then approve or send it back." },
-      ],
-      notes: [
-        "Access is by Google sign-in. Ask for a walkthrough if you'd like a guided demo first.",
-        "Agents run on approved infrastructure with scoped credentials and evaluation checks.",
-      ],
+    steps: [
+      { title: "Pick a ticket", text: "Choose a work item and set the scope the agent may operate in." },
+      { title: "Agents plan and build", text: "Follow the plan, the edits and the test results as they happen." },
+      { title: "Checks run", text: "Tests and security checks run in your CI, as they would for any change." },
+      { title: "A human approves", text: "Review the diff and the evidence, then approve it or send it back." },
+    ],
+    delivery:
+      "Start with a guided demo, then a pilot on one repository. The factory connects to your ticketing, source control and CI/CD.",
+    proof: {
+      text: "At Capital One I led an AI code-review platform running across 50,000+ repositories.",
+      href: "/case-studies#ai-code-review-platform",
+      label: "Read the case study",
     },
-    offerings: ["software-factory-devops", "agentic-ecosystem"],
   },
   {
     slug: "ai-coding-tools",
-    name: "AI Coding Tools",
-    tagline: "Compare coding harnesses and models on a real story.",
+    name: "AI Coding Tools Launch",
+    icon: "code",
+    kind: "Deployable solution",
+    tagline: "Choose, secure and launch coding agents across your engineering team.",
     summary:
-      "Pick a JIRA story, choose an AI coding harness and model, watch the agent work, review the diff and open a PR. A hands-on way to evaluate tools before you commit to one.",
-    url: "https://aicodingtools.kushbatra.com",
-    demoUrl: "https://aicodingtools.kushbatra.com",
-    status: "Live",
+      "Everything needed to launch Claude Code, Codex, Cursor or Windsurf: a side-by-side comparison on your own stories, then the access, budget, guardrail and telemetry setup to run them at scale.",
+    problem:
+      "Installing a coding agent on one laptop takes minutes. Giving it to a whole engineering organisation raises harder questions: who can use it, what it can reach, what it costs and what it did yesterday.",
     highlights: [
-      "Choose the harness and the model per run",
-      "Live view of the agent working a real story",
-      "Diff review, then open a PR",
-      "Side-by-side evidence for tool and model evaluations",
+      "Compare tools and models on the same real stories",
+      "Gateway access with SSO, RBAC and token budgets",
+      "Managed settings, hooks and MCP allow-lists",
+      "OpenTelemetry dashboards for adoption, cost and audit",
     ],
-    docs: {
-      overview:
-        "AI Coding Tools gives teams a fair, repeatable way to try coding agents and models on their own kind of work before standardising.",
-      steps: [
-        { title: "Pick a story", text: "Select a JIRA story to work on." },
-        { title: "Choose harness and model", text: "Decide which coding tool and which model should do the work." },
-        { title: "Watch the agent", text: "See each step as the agent works through the story." },
-        { title: "Review and ship", text: "Inspect the diff and open a PR." },
-      ],
-      notes: [
-        "Use it to compare Claude Code, Codex and other tools on identical work.",
-        "Pairs with a model evaluation engagement under Technology strategy and AI advisory.",
-      ],
+    steps: [
+      { title: "Compare", text: "Run your own stories through each tool and model, and review the diffs." },
+      { title: "Secure", text: "Set up the gateway, identity, data guardrails and managed configuration." },
+      { title: "Pilot", text: "Launch to a first group, with telemetry on from day one." },
+      { title: "Scale", text: "Roll out widely, with a tested release path for new models." },
+    ],
+    delivery:
+      "Start with a comparison on your own work, then move to a pilot and an organisation-wide launch. Hands-on training for your engineers is available.",
+    proof: {
+      text: "I led this launch at Capital One, reaching 30,000+ users inside a regulated bank.",
+      href: "/case-studies#ai-coding-agents-at-a-bank",
+      label: "Read the case study",
     },
-    offerings: ["technology-strategy-ai-advisory", "cost-ai-governance"],
+  },
+  {
+    slug: "distroless-images",
+    name: "Distroless Image Building",
+    icon: "container",
+    kind: "Deployable solution",
+    tagline: "Container images with your app, its runtime and nothing else.",
+    summary:
+      "A build capability that gives every team minimal container images: no shell, no package manager and no unused operating-system packages. Images are scanned, signed and rebuilt through your pipeline.",
+    problem:
+      "General-purpose base images carry packages your application never uses. Each one can add scanner findings, patch work and attack surface, and every team ends up solving the same problem separately.",
+    highlights: [
+      "Minimal base images for the languages your teams use",
+      "SBOM, vulnerability scan and signature with each build",
+      "Scheduled rebuilds to pick up upstream fixes",
+      "Policy checks that keep unapproved images out of the cluster",
+    ],
+    steps: [
+      { title: "Baseline", text: "Inventory your current images, their packages and open findings." },
+      { title: "Build", text: "Create the distroless base images and the pipeline that produces them." },
+      { title: "Migrate", text: "Move the first services over, including a way to debug without a shell." },
+      { title: "Enforce", text: "Add signing and admission policy, then hand the pipeline to your platform team." },
+    ],
+    delivery:
+      "Start with a few representative services and a before-and-after comparison of size and findings. The pipeline runs in your own CI and registry.",
+    proof: {
+      text: "The AI code reviewer I led at Capital One ran on serverless infrastructure with distroless images.",
+      href: "/blog/ai-code-review-under-4-dollars-a-pr",
+      label: "Read how it was built",
+    },
+  },
+  {
+    slug: "sre",
+    name: "SRE Capability",
+    icon: "activity",
+    kind: "Deployable solution",
+    tagline: "Reliability your teams can measure, automate and own.",
+    summary:
+      "A working SRE practice for your platform: service-level objectives, observability, incident response and automation that removes repetitive operations work.",
+    problem:
+      "Teams often have plenty of dashboards and alerts but no shared view of what reliable means. Incidents repeat, on-call wears people down and routine requests take days.",
+    highlights: [
+      "SLOs and error budgets for the services that matter",
+      "Metrics, logs and traces on OpenTelemetry",
+      "Incident response, runbooks and post-incident reviews",
+      "Automated provisioning, access and patching",
+    ],
+    steps: [
+      { title: "Assess", text: "Review architecture, incidents, alerts and on-call load." },
+      { title: "Instrument", text: "Define SLOs and close the observability gaps." },
+      { title: "Automate", text: "Remove the manual work that costs your team the most time." },
+      { title: "Hand over", text: "Leave runbooks, dashboards and trained owners in place." },
+    ],
+    delivery:
+      "Start with a reliability assessment of one platform or product. Setup happens with your engineers, using your cloud and tools.",
+    proof: {
+      text: "At Paytm I led SRE for a 55PB data estate, cutting provisioning from days to about an hour.",
+      href: "/case-studies#paytm-cloud-savings",
+      label: "Read the case study",
+    },
+  },
+  {
+    slug: "ai-chatbot",
+    name: "AI-Powered Chatbot",
+    icon: "message",
+    kind: "Deployable solution",
+    tagline: "Answers from your own content, and a human when it isn't sure.",
+    summary:
+      "A chatbot for customers or employees, grounded in your documents and past conversations. It checks whether your sources support an answer, and hands over to a person when they don't.",
+    problem:
+      "Your answers already exist, spread across documents, tickets and chat threads. A basic chatbot fills the gaps by guessing, and people stop trusting it.",
+    highlights: [
+      "Answers grounded in your approved content",
+      "Declines and hands over when confidence is low",
+      "Web, Slack or in-product channels",
+      "Accuracy, coverage and cost tracked from launch",
+    ],
+    steps: [
+      { title: "Connect", text: "Bring in your documents, help content and past conversations." },
+      { title: "Test", text: "Measure answers against real questions before anyone relies on them." },
+      { title: "Shadow", text: "Run quietly beside your team and compare its answers with theirs." },
+      { title: "Launch", text: "Go live on your channels, with human hand-over built in." },
+    ],
+    delivery:
+      "Start with one use case and one set of content. The chatbot runs in your cloud or a hosted setup, with the model that suits your constraints.",
+    proof: {
+      text: "I led DeX at Capital One, an assistant that resolved 80% of repeated support queries.",
+      href: "/case-studies#dex-agentic-rag",
+      label: "Read the case study",
+    },
+  },
+  {
+    slug: "genai-integrations",
+    name: "GenAI Integrations",
+    icon: "plug",
+    kind: "Custom build",
+    tagline: "Add GenAI to the products and systems you already run.",
+    summary:
+      "Custom integrations that put language models to work inside your software: document processing, search, summaries, voice and agents that act through your APIs.",
+    problem:
+      "A model on its own can't see your data or act in your systems. The value comes from the integration: the right context, safe access to tools, and results you can check.",
+    highlights: [
+      "Anthropic, OpenAI, Google and open-weight models",
+      "Connections to your APIs, databases and SaaS through MCP or direct integration",
+      "Evaluations, guardrails and access control built in",
+      "Caching and model routing to control cost",
+    ],
+    steps: [
+      { title: "Choose", text: "Pick one workflow where a model would clearly help." },
+      { title: "Prototype", text: "Build a working version against real examples of your data." },
+      { title: "Harden", text: "Add evaluations, guardrails, monitoring and cost limits." },
+      { title: "Ship", text: "Release it inside your product and hand over the code." },
+    ],
+    delivery:
+      "Start with a scoped prototype for one workflow. You get a written scope with a fixed or capped price before work begins.",
+  },
+  {
+    slug: "recruova",
+    name: "Recruova",
+    icon: "users",
+    kind: "Live product",
+    tagline: "AI-assisted, human-decided job search and recruitment.",
+    summary:
+      "Candidates find live jobs scored against their CV. Recruiters and agencies search the CVs they already hold and share a shortlist clients can act on.",
+    problem:
+      "Candidates apply without knowing whether a role fits, and recruiters lose good people in CVs they already have. Recruova matches both sides on experience and shows how each match was made.",
+    highlights: [
+      "Live jobs from employers' own career sites",
+      "CV matching that shows what fits and what's missing",
+      "CV search and shareable shortlists for agencies",
+      "Interview preparation and practice for candidates",
+    ],
+    steps: [
+      { title: "Try the demo", text: "Walk through a candidate or recruiter workflow without an account." },
+      { title: "Add CVs", text: "Candidates add their own. Recruiters bring the ones they've collected." },
+      { title: "See the match", text: "Check how each score is built before you act on it." },
+      { title: "Decide", text: "Apply or share a shortlist. People make every decision." },
+    ],
+    delivery: "Recruova is live at recruova.com. Try the interactive demo, or ask for a walkthrough for your agency or hiring team.",
+    url: "https://recruova.com",
+    demoUrl: "https://recruova.com/demo",
   },
   {
     slug: "brain",
     name: "Brain",
+    icon: "store",
+    kind: "Live product",
+    secondary: true,
     tagline: "The operating system for restaurants.",
     summary:
-      "Launch a website, bookings, QR ordering, an AI voice agent and growth tools in minutes. Works in any country, any currency and any language.",
-    url: "https://business-automation.kushbatra.com",
-    demoUrl: "https://business-automation.kushbatra.com",
-    status: "Live",
+      "Launch a website, bookings, QR ordering, an AI voice agent and growth tools from one place. Works in any country, currency and language.",
+    problem:
+      "Restaurants juggle separate tools for their website, bookings, ordering and calls. Changing the opening hours means changing them everywhere. Brain runs it all from one source.",
     highlights: [
       "Website, bookings and QR ordering in one place",
       "AI voice agent for calls and reservations",
       "Growth tools built in",
       "Any country, currency and language",
     ],
-    docs: {
-      overview:
-        "Brain is a business-automation platform for restaurants. It replaces a stack of separate tools with one operating system.",
-      steps: [
-        { title: "Open Brain", text: "Visit business-automation.kushbatra.com and start a restaurant." },
-        { title: "Set up the basics", text: "Add your menu, hours, currency and language." },
-        { title: "Turn on channels", text: "Enable bookings, QR ordering and the AI voice agent." },
-        { title: "Grow", text: "Use the growth tools to bring guests back." },
-      ],
-      notes: [
-        "Brain is the reference build for managed engineering and operations: a product run end to end.",
-      ],
-    },
-    offerings: ["managed-engineering-operations", "agentic-ecosystem"],
-  },
-  {
-    slug: "recruova",
-    name: "Recruova",
-    tagline: "Hire on the whole career.",
-    summary:
-      "Global recruitment, AI-assisted and human-decided. Deep CV understanding, tier-aware search, AI screening and privacy-first outreach.",
-    url: "https://recruova.com",
-    demoUrl: "https://recruova.com/demo",
-    status: "Live",
-    highlights: [
-      "Deep CV understanding across the full career",
-      "Tier-aware candidate search",
-      "AI screening with humans making the decision",
-      "Privacy-first outreach",
+    steps: [
+      { title: "Describe", text: "Enter your name, country, cuisine and style." },
+      { title: "Review", text: "Adjust the generated copy, menu, hours and prices." },
+      { title: "Go live", text: "Share your link, print table QR codes and forward your phone line." },
+      { title: "Grow", text: "Use the growth tools to bring guests back." },
     ],
-    docs: {
-      overview:
-        "Recruova helps hiring teams find and screen candidates globally. AI does the reading and ranking; people make every hiring decision.",
-      steps: [
-        { title: "Browse", text: "Explore open roles at recruova.com/careers without signing in." },
-        { title: "Try the demo", text: "Walk through search and screening at recruova.com/demo." },
-        { title: "Search", text: "Find candidates with tier-aware search." },
-        { title: "Screen and reach out", text: "Review AI screening, then contact candidates privately." },
-      ],
-      notes: [
-        "Built around data-privacy-first design, with decisions kept with the recruiter.",
-      ],
-    },
-    offerings: ["agentic-ecosystem", "data-platforms"],
+    delivery: "Brain is live. Open it and start a restaurant, or ask for a walkthrough.",
+    url: "https://business-automation.kushbatra.com",
+    demoUrl: "https://business-automation.kushbatra.com",
   },
 ];
 
-export type Offering = {
-  slug: string;
-  title: string;
-  getting: string;
-  icon: "compass" | "bot" | "factory" | "cloud" | "database" | "coins" | "wrench";
-  demoProducts: string[]; // product slugs
-  walkthroughTopic: string;
-};
-
-export const offerings: Offering[] = [
-  {
-    slug: "technology-strategy-ai-advisory",
-    title: "Technology strategy and AI advisory",
-    getting:
-      "Target architecture, implementation roadmap, operating model, investment priorities, and Claude Code, Codex, Cowork and model evaluations.",
-    icon: "compass",
-    demoProducts: ["ai-coding-tools"],
-    walkthroughTopic: "Demo: technology strategy and AI advisory",
-  },
-  {
-    slug: "agentic-ecosystem",
-    title: "Agentic ecosystem",
-    getting:
-      "Headless agents running on approved infrastructure, triggered by events, schedules or CI with scoped identities, evaluations and approval gates.",
-    icon: "bot",
-    demoProducts: ["factory", "brain"],
-    walkthroughTopic: "Demo: agentic ecosystem",
-  },
-  {
-    slug: "software-factory-devops",
-    title: "Software factory and DevOps",
-    getting:
-      "Ticket-to-PR workflows, test automation, security checks, CI/CD, GitOps and release evidence.",
-    icon: "factory",
-    demoProducts: ["factory", "ai-coding-tools"],
-    walkthroughTopic: "Demo: software factory and DevOps",
-  },
-  {
-    slug: "cloud-infrastructure",
-    title: "Cloud and infrastructure",
-    getting:
-      "Cloud architecture, Terraform, Kubernetes, GCP and AWS migration planning, reliability, and infrastructure automation.",
-    icon: "cloud",
-    demoProducts: [],
-    walkthroughTopic: "Demo: cloud and infrastructure",
-  },
-  {
-    slug: "data-platforms",
-    title: "Data platforms",
-    getting:
-      "Warehousing, ingestion, data quality, workload design, and delivery plans grounded in Paytm experience.",
-    icon: "database",
-    demoProducts: ["recruova"],
-    walkthroughTopic: "Demo: data platforms",
-  },
-  {
-    slug: "cost-ai-governance",
-    title: "Cost and AI governance",
-    getting:
-      "Cloud and model spend baselines, sizing, team budgets, identity, audit logs, retention, egress and residency design.",
-    icon: "coins",
-    demoProducts: ["ai-coding-tools"],
-    walkthroughTopic: "Demo: cost and AI governance",
-  },
-  {
-    slug: "managed-engineering-operations",
-    title: "Managed engineering and operations",
-    getting:
-      "Scoped teams, platform support, observability, maintenance, incident escalation and a documented handover.",
-    icon: "wrench",
-    demoProducts: ["brain"],
-    walkthroughTopic: "Demo: managed engineering and operations",
-  },
-];
-
+export const mainProducts = products.filter((p) => !p.secondary);
+export const secondaryProducts = products.filter((p) => p.secondary);
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
-export const offeringBySlug = (slug: string) => offerings.find((o) => o.slug === slug);
-
-export const packages = [
-  {
-    title: "AI coding agents readiness assessment",
-    length: "2 weeks · fixed fee",
-    text: "A clear view of whether, where and how to roll out coding agents in your organisation.",
-    outputs: ["Security and data-classification review", "Tool and model shortlist", "Rollout roadmap and cost model"],
-    topic: "Technology strategy and AI advisory",
-  },
-  {
-    title: "Model and harness evaluation",
-    length: "2–3 weeks · fixed fee",
-    text: "Claude Code, Codex and other tools compared on your own stories, with evidence rather than opinion.",
-    outputs: ["Side-by-side runs on your work", "Quality, cost and speed findings", "Recommendation and next steps"],
-    topic: "Technology strategy and AI advisory",
-  },
-  {
-    title: "AI governance and cost baseline",
-    length: "3–4 weeks · fixed fee",
-    text: "Know what you spend, who has access and what is logged, then set the controls.",
-    outputs: ["Cloud and model spend baseline", "Identity, audit-log and retention design", "Team budgets and sizing"],
-    topic: "Cost and AI governance",
-  },
-];

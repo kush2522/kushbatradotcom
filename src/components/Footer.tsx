@@ -5,24 +5,17 @@ import { products } from "@/data/products";
 
 const cols = [
   {
-    title: "Work with me",
-    links: [
-      { href: "/offerings", label: "Offerings" },
-      { href: "/services", label: "Services" },
-      { href: "/training", label: "Training" },
-      { href: "/case-studies", label: "Case studies" },
-      { href: "/contact", label: "Contact" },
-    ],
-  },
-  {
     title: "Products",
     links: products.map((p) => ({ href: `/products/${p.slug}`, label: p.name })),
   },
   {
     title: "More",
     links: [
+      { href: "/case-studies", label: "Case studies" },
       { href: "/blog", label: "Insights" },
       { href: "/about", label: "About" },
+      { href: "/training", label: "Team training" },
+      { href: "/contact", label: "Contact" },
     ],
   },
 ];
@@ -39,7 +32,7 @@ export default function Footer() {
             {profile.name}
           </Link>
           <p className="mt-5 text-mist-400 max-w-sm leading-relaxed">
-            Advisory, implementation and training for enterprises putting generative AI into production.
+            AI and platform products for teams that build, run and hire.
           </p>
           <div className="mt-6 flex gap-2">
             {[
@@ -62,7 +55,7 @@ export default function Footer() {
           </div>
         </div>
         {cols.map((c) => (
-          <div key={c.title} className="lg:col-span-2">
+          <div key={c.title} className="lg:col-span-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-mist-400">{c.title}</p>
             <ul className="mt-4 space-y-2.5">
               {c.links.map((l) => (

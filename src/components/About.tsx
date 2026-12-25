@@ -9,7 +9,7 @@ export default function About() {
     <section id="about" className="mx-auto max-w-6xl px-6 py-28">
       <SectionHeading
         eyebrow="The short version"
-        title="An operator who has done it — not a slide deck."
+        title="An engineer who builds and runs things."
       />
 
       <div className="grid lg:grid-cols-5 gap-12">

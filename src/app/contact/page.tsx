@@ -4,12 +4,12 @@ import { CalendarDays, CalendarPlus, Clock, Linkedin, Mail, MapPin, MessageCircl
 import PageHeader from "@/components/PageHeader";
 import ContactForm from "@/components/ContactForm";
 import { profile } from "@/data/profile";
-import { BOOKING_URL, calendarInviteUrl, faqs } from "@/data/consulting";
+import { BOOKING_URL, calendarInviteUrl, faqs } from "@/data/content";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
-  title: "Contact & Book a Call",
-  description: "Book a free 30-minute call with Kush Batra, or get in touch by email, phone or WhatsApp.",
+  title: "Book a Demo",
+  description: "Book a free 30-minute product demo with Kush Batra, or get in touch by email, phone or WhatsApp.",
 };
 
 export default function ContactPage() {
@@ -35,8 +35,8 @@ export default function ContactPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <PageHeader
         eyebrow="Contact"
-        title="Get a scoped proposal in 48 hours."
-        description="Tell me what you need, or book a free 30-minute call. Either way you'll get a written scope, timeline and fixed or capped price."
+        title="Book a demo."
+        description="Pick a product and tell me about your team. I'll show you how it would work for you, and send a written scope if you want to go further."
       />
 
       <section className="mx-auto max-w-6xl px-6 pb-12">
@@ -46,7 +46,7 @@ export default function ContactPage() {
               <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-accent-cyan">
                 <CalendarDays size={14} /> Schedule
               </span>
-              <h2 className="mt-3 font-display text-2xl text-mist-100">Free 30-minute discovery call</h2>
+              <h2 className="mt-3 font-display text-2xl text-mist-100">Free 30-minute demo</h2>
               <p className="mt-2 text-mist-400 leading-relaxed">
                 {BOOKING_URL
                   ? "Pick a slot below — you'll get a Google Calendar invite with a Meet link straight away."
@@ -86,7 +86,7 @@ export default function ContactPage() {
             <div className="mt-8 rounded-2xl overflow-hidden bg-white">
               <iframe
                 src={BOOKING_URL}
-                title="Book a call with Kush Batra"
+                title="Book a demo with Kush Batra"
                 className="w-full h-[640px] border-0"
                 loading="lazy"
               />
@@ -95,9 +95,9 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section id="proposal" className="scroll-mt-24 mx-auto max-w-6xl px-6 pb-12 grid lg:grid-cols-5 gap-6">
+      <section id="demo" className="scroll-mt-24 mx-auto max-w-6xl px-6 pb-12 grid lg:grid-cols-5 gap-6">
         <div className="lg:col-span-3 card-glass rounded-3xl p-7 sm:p-10">
-          <h2 className="font-display text-xl text-mist-100">Request a proposal</h2>
+          <h2 className="font-display text-xl text-mist-100">Request a demo</h2>
           <p className="mt-2 mb-6 text-sm text-mist-400">A few lines is plenty. I&apos;ll come back with questions or a time to talk.</p>
           <Suspense fallback={null}>
             <ContactForm />

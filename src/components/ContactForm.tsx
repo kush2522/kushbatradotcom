@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { CalendarDays, CheckCircle2, Send } from "lucide-react";
 import { track } from "@vercel/analytics";
 import { profile } from "@/data/profile";
-import { bookingHref } from "@/data/consulting";
+import { bookingHref } from "@/data/content";
 import { budgets, teamSizes, timelines, topics } from "@/data/topics";
 
 const field =
@@ -162,7 +162,7 @@ export default function ContactForm() {
         disabled={status === "sending"}
         className="btn btn-lg btn-primary disabled:opacity-60"
       >
-        <Send size={15} /> {status === "sending" ? "Sending…" : "Request my proposal"}
+        <Send size={15} /> {status === "sending" ? "Sending…" : "Request a demo"}
       </button>
       {status === "error" && (
         <p role="alert" className="text-sm text-red-300">
@@ -176,7 +176,7 @@ export default function ContactForm() {
       {status === "fallback" && (
         <p className="text-sm text-mist-300">Opening your email app with the details filled in.</p>
       )}
-      <p className="text-xs text-mist-400">You&apos;ll get a reply within one business day and a written proposal within 48 hours of our first call.</p>
+      <p className="text-xs text-mist-400">You&apos;ll get a reply within one business day and if you need one, a written scope within 48 hours of our first call.</p>
     </form>
   );
 }

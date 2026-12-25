@@ -12,11 +12,11 @@ export default function StickyCTA() {
   return (
     <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/10 bg-ink-950/90 backdrop-blur-lg px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
       <Link
-        href="/contact#proposal"
+        href="/contact#demo"
         onClick={() => track("cta_click", { from: "sticky_mobile" })}
         className="btn btn-lg btn-primary w-full"
       >
-        <CalendarDays size={16} /> Get a proposal in 48 hours
+        <CalendarDays size={16} /> Book a demo
       </Link>
     </div>
   );

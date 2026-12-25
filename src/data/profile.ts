@@ -1,37 +1,29 @@
-// Identity, contact and career facts. Consulting offers live in ./consulting.ts,
+// Identity, contact and career facts. Products live in ./products.ts,
 // writing lives in ./blog.ts.
 
 export const profile = {
   name: "Kush Batra",
   initials: "KB",
-  title: "Enterprise GenAI Advisor & Trainer",
-  shortTitle: "GenAI Advisor & Trainer",
-  headline: "AI strategy, agents and engineering delivery, run to enterprise standards.",
+  title: "AI & Platform Engineering Products",
+  shortTitle: "AI & Platform Products",
+  headline: "AI and platform products, built for production.",
   subhead:
-    "I help technology leaders set AI strategy, roll out agents and coding tools, build the software factory, cloud and data platforms behind them, and run it all with the security, evaluation and cost controls a regulated enterprise needs.",
+    "I build products that help engineering teams ship faster, run reliably and put AI to work: a software factory, coding tools, distroless images, SRE, chatbots and Recruova.",
   location: "Bengaluru, India · working globally",
-  availability: "Taking on new advisory, delivery and training engagements",
   email: "er.kushbatra@gmail.com",
   phone: "+91 72041 89357",
   phoneHref: "+917204189357",
   whatsapp: "https://wa.me/917204189357",
   linkedin: "https://www.linkedin.com/in/kush-batra",
-  siteUrl: "https://kushbatra.com",
+  siteUrl: "https://www.kushbatra.com",
   timezone: "IST (UTC+05:30) — overlaps with Europe, the Middle East and US East mornings",
   summary: [
     "I spent the last three years at Capital One leading the Engineering, DevOps and ML engineering teams that put generative AI into the hands of tens of thousands of engineers — inside one of the most heavily regulated industries there is.",
     "That meant rolling out AI coding agents (Claude Code, Codex, Windsurf, Cowork) to 30,000+ users, building an agentic code-review platform across 50,000+ repositories, and shipping DeX, a multi-tenant agentic RAG assistant used across 70+ platforms — all with Risk, Cyber and the Model Risk Office as partners, not blockers.",
     "Before that I ran SRE, DevOps and platform engineering for Paytm's 55PB central data estate, delivering $1.8M+ in monthly cloud savings, and spent a decade keeping telecom platforms alive across Europe and India.",
-    "Today I work independently: advising leadership teams, reviewing architectures, standing up AI developer platforms, and running hands-on training. I'm opinionated about one thing — GenAI is an engineering and operations problem first, and a model problem second.",
+    "Today I build my own products, from an AI software factory to Recruova, and set them up inside other companies. I'm opinionated about one thing: GenAI is an engineering and operations problem first, and a model problem second.",
   ],
 };
-
-export const stats = [
-  { label: "Engineers enabled with AI coding agents", value: "30,000+" },
-  { label: "Repositories under AI code review", value: "50,000+" },
-  { label: "Median cost per AI-reviewed PR", value: "< $4" },
-  { label: "Monthly cloud savings delivered", value: "$1.8M+" },
-];
 
 export const expertiseGroups = [
   {

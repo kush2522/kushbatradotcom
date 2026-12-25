@@ -16,7 +16,7 @@ export default function BlogPage() {
     <>
       <PageHeader
         eyebrow="Insights"
-        title="Field notes from enterprise GenAI."
+        title="Field notes from building at scale."
         description="What actually works when you take AI from demo to thousands of users — written from the inside."
       />
       <section className="mx-auto max-w-5xl px-6 pb-20 space-y-5">
