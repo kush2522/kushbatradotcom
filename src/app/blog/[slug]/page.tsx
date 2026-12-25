@@ -141,7 +141,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         </section>
       )}
-      <BookCTA title="Working on something similar?" text="I help teams solve exactly these problems. Book a free 30-minute call." />
+      <BookCTA title="Working on something similar?" text="My products are built for exactly these problems. Book a free 30-minute demo." />
     </>
   );
 }

@@ -101,8 +101,8 @@ export async function POST(req: Request) {
         from: `Kush Batra <${from}>`,
         to: [lead.email],
         reply_to: to,
-        subject: "Got your message — proposal within 48 hours",
-        text: `Hi ${oneLine(lead.name)},\n\nThanks for getting in touch about "${lead.topic}". I'll reply within one business day, and a written proposal follows within 48 hours of our first call.\n\nKush Batra\n${profile.siteUrl}`,
+        subject: "Got your message",
+        text: `Hi ${oneLine(lead.name)},\n\nThanks for getting in touch about "${lead.topic}". I'll reply within one business day to set up a demo or answer your question.\n\nKush Batra\n${profile.siteUrl}`,
       });
     } catch (err) {
       console.error("lead.confirm failed:", err);

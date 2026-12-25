@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import BookCTA from "@/components/BookCTA";
-import { caseStudies } from "@/data/consulting";
+import { caseStudies } from "@/data/content";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/case-studies" },
   title: "Case Studies",
   description:
-    "Enterprise GenAI outcomes: AI coding agents for 30,000+ engineers, AI code review across 50,000+ repos, agentic RAG across 70+ platforms, and $1.8M/month cloud savings.",
+    "Engineering outcomes: AI coding agents for 30,000+ users, AI code review across 50,000+ repos, agentic RAG across 70+ platforms, and $1.8M/month cloud savings.",
 };
 
 export default function CaseStudiesPage() {
@@ -17,7 +17,7 @@ export default function CaseStudiesPage() {
       <PageHeader
         eyebrow="Case studies"
         title="Work I've led, and what it delivered."
-        description="These are programs I led as an engineering leader. The same playbooks now power my client engagements."
+        description="These are programs I led as an engineering leader. They shaped the products I build now."
       />
 
       <section className="mx-auto max-w-6xl px-6 pb-12 space-y-6">

@@ -46,7 +46,7 @@ export const blogPosts: BlogPost[] = [
       "- Measure adoption and outcomes separately — seats are not impact.",
       "- Run a champions programme. Peer examples beat training decks.",
       "- Budget for model churn. Your rollout is never \"done\".",
-      "If you're planning a rollout of AI coding agents and want a second pair of eyes on the architecture, that's exactly the kind of work I do now.",
+      "If you're planning a rollout of AI coding agents, this control plane is what my AI Coding Tools Launch sets up.",
     ],
   },
   {

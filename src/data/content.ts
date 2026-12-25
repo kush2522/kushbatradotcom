@@ -1,4 +1,4 @@
-// Consulting & training offers. Edit here; pages read from this file.
+// Booking link, process, training, case studies and FAQs. Products live in ./products.ts.
 
 import { profile } from "./profile";
 
@@ -11,12 +11,12 @@ import { profile } from "./profile";
 // invite addressed to you (works for anyone with a Google account).
 export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? "";
 
-export function calendarInviteUrl(topic = "Intro call") {
+export function calendarInviteUrl(topic = "Product demo") {
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: `${topic} — Kush Batra`,
     details:
-      "Agenda: your GenAI context, what you're trying to achieve, and whether I can help.\n\nPlease propose a time that works for you; I'll confirm or suggest an alternative.\n\nhttps://kushbatra.com",
+      "Agenda: the product you're interested in, how your team works today, and what you'd like to see.\n\nPlease propose a time that works for you; I'll confirm or suggest an alternative.\n\nhttps://www.kushbatra.com",
     add: profile.email,
     ctz: "Asia/Kolkata",
   });
@@ -25,157 +25,26 @@ export function calendarInviteUrl(topic = "Intro call") {
 
 export const bookingHref = BOOKING_URL || calendarInviteUrl();
 
-// ── Services ───────────────────────────────────────────────────────────────
-export type Service = {
-  slug: string;
-  icon: "code" | "compass" | "layers" | "shield" | "users";
-  title: string;
-  promise: string;
-  forWho: string;
-  deliverables: string[];
-  duration: string;
-  proof: string;
-};
-
-export const services: Service[] = [
-  {
-    slug: "ai-coding-agents",
-    icon: "code",
-    title: "AI Coding Agents Rollout",
-    promise:
-      "Roll out Claude Code, Codex, Cursor or Windsurf to hundreds or thousands of engineers — with the controls your CISO and risk team will sign off on.",
-    forWho: "CTOs, VPs of Engineering, Developer Experience and Platform leads",
-    deliverables: [
-      "Tool evaluation & security review against your data classification",
-      "Gateway integration (Bedrock, Vertex, Azure or direct API) with SSO and RBAC",
-      "Managed settings, CLAUDE.md / AGENTS.md standards, hooks and MCP allow-lists",
-      "Per-user token budgets, model routing and caching for cost control",
-      "OpenTelemetry telemetry and an adoption & productivity dashboard",
-      "Champions programme, enablement content and a release cadence for new models",
-    ],
-    duration: "6–10 weeks · pilot to org-wide",
-    proof: "Scaled to 30,000+ users at a top-10 US bank.",
-  },
-  {
-    slug: "strategy-architecture",
-    icon: "compass",
-    title: "GenAI Strategy & Architecture Review",
-    promise:
-      "A clear-eyed read on where GenAI will pay off for you, what to build vs. buy, and the reference architecture to get there without rework.",
-    forWho: "CEOs, CTOs, CIOs and Chief AI Officers starting or resetting a GenAI program",
-    deliverables: [
-      "Readiness assessment across data, platform, security and skills",
-      "Prioritised use-case portfolio with value, risk and effort scoring",
-      "Reference architecture and build / buy / partner recommendations",
-      "Risk & compliance mapping (model risk, DPDP, sector regulators)",
-      "90-day roadmap, operating model and success metrics",
-      "Architecture Review Board for in-flight GenAI designs",
-    ],
-    duration: "2–4 weeks · fixed scope",
-    proof: "10+ years running Architecture Review Boards.",
-  },
-  {
-    slug: "agentic-rag-platforms",
-    icon: "layers",
-    title: "Agentic RAG & AI Platform Build",
-    promise:
-      "Design and ship knowledge assistants, code-review agents and internal AI platforms that hold up in production — not just in the demo.",
-    forWho: "Platform, ML and product engineering teams",
-    deliverables: [
-      "Retrieval design: ingestion, chunking, embeddings, reranking, freshness",
-      "Agentic flows with answerability checks, query rewriting and critique",
-      "Offline & online evals — accuracy, false-positive and dissatisfaction rates",
-      "Guardrails, observability and multi-tenant access control",
-      "Shadow-mode rollout plan and human hand-off paths",
-      "Hands-on pairing with your engineers so the capability stays in-house",
-    ],
-    duration: "8–12 weeks · or as a fractional lead",
-    proof: "Built DeX (70+ platforms) and an AI code reviewer across 50,000+ repos.",
-  },
-  {
-    slug: "governance-security-cost",
-    icon: "shield",
-    title: "AI Governance, Security & LLM Cost",
-    promise:
-      "Make GenAI auditable, secure and affordable — before the regulator, the incident or the invoice forces the issue.",
-    forWho: "CISOs, CROs, GRC, FinOps and platform security teams",
-    deliverables: [
-      "Threat model for LLM apps, agents and MCP tool chains",
-      "Cyber logging, attribution headers and SOC detection patterns for AI usage",
-      "Sensitive-data guardrails and policy-to-runtime controls",
-      "AI incident-response runbook and tabletop exercise",
-      "Token FinOps: caching, routing, effort tuning, budgets and showback",
-      "Evidence packs aligned to ISO 42001, NIST AI RMF and DPDP",
-    ],
-    duration: "3–6 weeks",
-    proof: "Partnered with Cyber to turn AI usage logs into live SOC alerts.",
-  },
-  {
-    slug: "fractional",
-    icon: "users",
-    title: "Fractional Head of AI Engineering",
-    promise:
-      "Senior AI engineering leadership one to two days a week — strategy, architecture, hiring and delivery oversight — without a full-time executive hire.",
-    forWho: "Scale-ups, GCCs and mid-size enterprises building their first AI team",
-    deliverables: [
-      "AI roadmap ownership and leadership-team reporting",
-      "Architecture and vendor decisions",
-      "Hiring plans, interview loops and team design",
-      "Delivery governance and engineering metrics",
-    ],
-    duration: "Monthly retainer · 3-month minimum",
-    proof: "Led a ~50-person AI org across India and US time zones.",
-  },
-];
-
-// ── Engagement models ──────────────────────────────────────────────────────
-export const engagementModels = [
-  {
-    name: "Advisory call",
-    length: "60 minutes",
-    description:
-      "A focused working session on one problem — a rollout plan, an architecture, a vendor decision. You leave with written recommendations.",
-  },
-  {
-    name: "Assessment sprint",
-    length: "2–4 weeks · fixed fee",
-    description:
-      "Readiness or architecture review with a prioritised roadmap. The fastest way to de-risk a GenAI program.",
-  },
-  {
-    name: "Implementation partnership",
-    length: "6–12 weeks",
-    description:
-      "I lead or pair with your team to ship a specific outcome — an AI coding-agent rollout, a RAG platform, a governance control plane.",
-  },
-  {
-    name: "Fractional retainer",
-    length: "1–2 days / week",
-    description:
-      "Ongoing senior AI engineering leadership for teams that need judgement more than headcount.",
-  },
-];
-
 export const processSteps = [
   {
     step: "01",
-    title: "Discovery call",
-    text: "30 minutes to understand your context, constraints and what success looks like. No pitch deck.",
+    title: "See it",
+    text: "Open a live demo, or book a 30-minute walkthrough of the product you're interested in.",
   },
   {
     step: "02",
-    title: "Proposal in 48 hours",
-    text: "A short written scope with outcomes, timeline, team involvement and a fixed or capped price.",
+    title: "Scope it",
+    text: "Get a short written scope within 48 hours, with outcomes, timeline and a fixed or capped price.",
   },
   {
     step: "03",
-    title: "Deliver with your team",
-    text: "Weekly check-ins, working artefacts in your repos and tools, and decisions documented as we go.",
+    title: "Pilot it",
+    text: "Start with one team, repository or workflow, and agree how you'll judge the result.",
   },
   {
     step: "04",
-    title: "Hand over, not hand off",
-    text: "Runbooks, dashboards and trained owners so the capability outlives the engagement.",
+    title: "Own it",
+    text: "Roll it out with runbooks, dashboards and trained owners on your side.",
   },
 ];
 
@@ -307,7 +176,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "ai-coding-agents-at-a-bank",
     client: "Capital One",
-    title: "AI coding agents for 30,000+ engineers, inside a regulated bank",
+    title: "AI coding agents for 30,000+ users, inside a regulated bank",
     metric: "30,000+",
     metricLabel: "users on Claude Code, Codex, Cowork & Windsurf",
     challenge:
@@ -393,23 +262,31 @@ export const caseStudies: CaseStudy[] = [
 // ── FAQ ────────────────────────────────────────────────────────────────────
 export const faqs = [
   {
-    q: "Do you work with companies outside India?",
-    a: "Yes. I'm based in Bengaluru and work remotely with teams in Europe, the Middle East, APAC and the US, and travel for on-site workshops.",
+    q: "Which products can I try today?",
+    a: "Recruova and Brain are live, and you can open both without booking a call. For the others, ask for a demo and I'll walk you through how it would work in your environment.",
+  },
+  {
+    q: "Where does it run?",
+    a: "Deployable solutions and custom builds can run in your own cloud, with your accounts and tooling. Recruova and Brain are hosted.",
   },
   {
     q: "Are you tied to a particular AI vendor?",
-    a: "No. I've deployed Anthropic, OpenAI, Google and open-weight models side by side. Recommendations follow your constraints, not a reseller margin.",
+    a: "No. I've deployed Anthropic, OpenAI, Google and open-weight models side by side. The choice follows your constraints, not a reseller margin.",
   },
   {
-    q: "How do you price engagements?",
-    a: "Assessments and training are fixed-fee; implementation work is fixed or capped; fractional work is a monthly retainer. You get a written proposal within 48 hours of a discovery call.",
+    q: "How does pricing work?",
+    a: "Deployable solutions and custom builds have a fixed or capped price, set out in a written scope within 48 hours of our first call. For Recruova, see recruova.com.",
   },
   {
     q: "Can you work under NDA and our security requirements?",
-    a: "Of course. I'm used to bank-grade controls, and can work inside your environment with your accounts and tooling.",
+    a: "Yes. I'm used to bank-grade controls and can work inside your environment.",
   },
   {
-    q: "Can training be customised to our codebase?",
-    a: "That's the default. Hands-on sessions use your repositories, tools and policies wherever your security team allows it.",
+    q: "Do you work with companies outside India?",
+    a: "Yes. I'm based in Bengaluru and work with teams in Europe, the Middle East, APAC and the US.",
+  },
+  {
+    q: "Do you train teams too?",
+    a: "Yes. Hands-on training is available alongside a launch or on its own.",
   },
 ];

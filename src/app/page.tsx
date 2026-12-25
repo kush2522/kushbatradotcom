@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Hero from "@/components/Hero";
-import ServicesGrid from "@/components/ServicesGrid";
 import SectionHeading from "@/components/SectionHeading";
 import CaseStudyCard from "@/components/CaseStudyCard";
-import ProductCard from "@/components/ProductCard";
+import ProductGrid from "@/components/ProductGrid";
 import BookCTA from "@/components/BookCTA";
-import { caseStudies, processSteps, trainingPrograms } from "@/data/consulting";
+import { caseStudies, processSteps } from "@/data/content";
 import { blogPosts } from "@/data/blog";
-import { products } from "@/data/products";
+import { mainProducts } from "@/data/products";
 
 const differentiators = [
   {
@@ -22,11 +21,11 @@ const differentiators = [
   },
   {
     title: "Vendor-neutral",
-    text: "Anthropic, OpenAI, Google and open-weight models, side by side. Recommendations follow your constraints.",
+    text: "Anthropic, OpenAI, Google and open-weight models, side by side. The choice follows your constraints.",
   },
   {
-    title: "I leave capability behind",
-    text: "Your engineers pair with me, own the runbooks and dashboards, and keep shipping after I've gone.",
+    title: "You own what gets built",
+    text: "Your engineers get the runbooks and dashboards, and can run it without me.",
   },
 ];
 
@@ -40,11 +39,21 @@ export default function Home() {
     <>
       <Hero />
 
-      {/* Proof first: outcomes before offerings. */}
+      <section id="products" className="scroll-mt-20 mx-auto max-w-6xl px-6 py-16 sm:py-20">
+        <SectionHeading
+          eyebrow="Products"
+          title="What I build."
+          description="Try the live ones now. The rest are set up in your environment or built around your systems."
+          link={{ href: "/products", label: "All products" }}
+        />
+        <ProductGrid items={mainProducts} />
+      </section>
+
       <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
         <SectionHeading
-          eyebrow="Case studies"
-          title="Outcomes, with numbers attached."
+          eyebrow="Track record"
+          title="Built on work done at scale."
+          description="I led these programs at Capital One and Paytm. The products draw on what they taught me."
           link={{ href: "/case-studies", label: "All case studies" }}
         />
         <div className="grid md:grid-cols-2 gap-5">
@@ -54,8 +63,6 @@ export default function Home() {
         </div>
       </section>
 
-      <ServicesGrid />
-
       <section className="relative border-y border-white/[0.06] bg-ink-900/40">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 grid lg:grid-cols-12 gap-14">
           <div className="lg:col-span-5">
@@ -64,7 +71,7 @@ export default function Home() {
               &ldquo;GenAI is an engineering and operations problem first, and a model problem second.&rdquo;
             </blockquote>
             <p className="mt-6 text-mist-400 leading-relaxed">
-              Advice from someone who has carried the pager, sat in the risk committee and owned the cloud bill.
+              Products from someone who has carried the pager, sat in the risk committee and owned the cloud bill.
             </p>
             <Link href="/about" className="mt-6 link-arrow">
               My background <ArrowUpRight size={15} />
@@ -83,46 +90,7 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-        <SectionHeading
-          eyebrow="Products"
-          title="Working products, not slideware."
-          description="Live builds you can open today. Each has a demo and docs."
-          link={{ href: "/products", label: "All products" }}
-        />
-        <div className="grid md:grid-cols-2 gap-5">
-          {products.map((p) => (
-            <ProductCard key={p.slug} p={p} />
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-        <SectionHeading
-          eyebrow="Training"
-          title="Upskill your teams on the work they'll actually do."
-          link={{ href: "/training", label: "All programs" }}
-        />
-        <div className="grid md:grid-cols-2 border-t border-l border-white/[0.08] rounded-3xl overflow-hidden">
-          {trainingPrograms.map((t) => (
-            <Link
-              key={t.slug}
-              href={`/training#${t.slug}`}
-              className="group border-r border-b border-white/[0.08] p-7 sm:p-8 hover:bg-white/[0.025] transition-colors"
-            >
-              <span className="font-mono text-[11px] text-accent-violet">{t.format}</span>
-              <h3 className="mt-3 flex items-start justify-between gap-4 font-display text-xl text-mist-100">
-                {t.title}
-                <ArrowUpRight size={18} className="shrink-0 mt-1 text-mist-400 group-hover:text-accent-violet transition-colors" />
-              </h3>
-              <p className="mt-2 text-sm text-mist-400 leading-relaxed">{t.summary}</p>
-              <p className="mt-4 text-xs text-mist-400">For {t.audience.charAt(0).toLowerCase() + t.audience.slice(1)}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-        <SectionHeading eyebrow="How it works" title="Simple to start. Built to hand over." />
+        <SectionHeading eyebrow="How it works" title="From demo to running in your team." />
         <ol className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           <span aria-hidden className="hidden lg:block absolute left-0 right-0 top-[11px] h-px bg-gradient-to-r from-accent-cyan/60 via-white/10 to-transparent" />
           {processSteps.map((p) => (
@@ -140,7 +108,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
         <SectionHeading
           eyebrow="Insights"
-          title="Field notes from enterprise GenAI."
+          title="Field notes from building this at scale."
           link={{ href: "/blog", label: "All posts" }}
         />
         <div className="grid md:grid-cols-3 gap-5">

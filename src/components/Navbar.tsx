@@ -6,12 +6,11 @@ import { useEffect, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { profile } from "@/data/profile";
 import { products } from "@/data/products";
+import { contactHref } from "@/data/topics";
 
 const productLinks = products.map((p) => ({ href: `/products/${p.slug}`, label: p.name, tagline: p.tagline }));
 
 const links = [
-  { href: "/offerings", label: "Offerings" },
-  { href: "/training", label: "Training" },
   { href: "/case-studies", label: "Case Studies" },
   { href: "/blog", label: "Insights" },
   { href: "/about", label: "About" },
@@ -59,10 +58,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-7 text-sm text-mist-300">
-          <Link href={links[0].href} className={navLink(links[0].href)} aria-current={isActive(links[0].href) ? "page" : undefined}>
-            {links[0].label}
-          </Link>
+        <div className="hidden md:flex items-center gap-6 lg:gap-7 whitespace-nowrap text-sm text-mist-300">
           <div className="relative group">
             <Link
               href="/products"
@@ -72,9 +68,9 @@ export default function Navbar() {
               Products <ChevronDown size={14} className="transition-transform group-hover:rotate-180" />
             </Link>
             <div className="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all absolute left-1/2 -translate-x-1/2 top-full pt-3">
-              <div className="w-80 rounded-2xl border border-white/10 bg-ink-900/95 backdrop-blur-xl p-2 shadow-2xl shadow-black/50">
+              <div className="w-80 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-white/10 bg-ink-900/95 backdrop-blur-xl p-2 shadow-2xl shadow-black/50">
                 {productLinks.map((l) => (
-                  <Link key={l.href} href={l.href} className="block rounded-xl px-3.5 py-2.5 hover:bg-white/5">
+                  <Link key={l.href} href={l.href} className="block rounded-xl px-3.5 py-2 hover:bg-white/5">
                     <span className="block text-mist-100">{l.label}</span>
                     <span className="block text-xs text-mist-400 truncate">{l.tagline}</span>
                   </Link>
@@ -83,18 +79,18 @@ export default function Navbar() {
                   href="/products"
                   className="mt-1 flex items-center justify-between rounded-xl border-t border-white/5 px-3.5 py-2.5 text-xs text-accent-cyan hover:bg-white/5"
                 >
-                  All products, demos and docs <ArrowRight size={13} />
+                  All products <ArrowRight size={13} />
                 </Link>
               </div>
             </div>
           </div>
-          {links.slice(1).map((l) => (
+          {links.map((l) => (
             <Link key={l.href} href={l.href} className={navLink(l.href)} aria-current={isActive(l.href) ? "page" : undefined}>
               {l.label}
             </Link>
           ))}
-          <Link href="/contact#proposal" className="btn btn-primary py-2 px-4">
-            Get a proposal
+          <Link href={contactHref()} className="btn btn-primary py-2 px-4">
+            Book a demo
           </Link>
         </div>
 
@@ -113,13 +109,11 @@ export default function Navbar() {
       {open && (
         <div id="mobile-menu" className="md:hidden border-t border-white/5 px-6 pt-2 pb-6 max-h-[calc(100dvh-4rem)] overflow-y-auto">
           <ul className="flex flex-col text-base text-mist-200">
-            {[links[0], { href: "/products", label: "Products" }].map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="block py-3 border-b border-white/5">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
+            <li>
+              <Link href="/products" className="block py-3 border-b border-white/5">
+                Products
+              </Link>
+            </li>
             {productLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="block py-2.5 pl-4 text-sm text-mist-400 border-b border-white/5">
@@ -127,7 +121,7 @@ export default function Navbar() {
                 </Link>
               </li>
             ))}
-            {links.slice(1).map((l) => (
+            {links.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="block py-3 border-b border-white/5">
                   {l.label}
@@ -135,8 +129,8 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <Link href="/contact#proposal" className="mt-6 btn btn-lg btn-primary w-full">
-            Get a proposal in 48 hours
+          <Link href={contactHref()} className="mt-6 btn btn-lg btn-primary w-full">
+            Book a demo
           </Link>
         </div>
       )}

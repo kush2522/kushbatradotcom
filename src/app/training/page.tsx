@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Check, GraduationCap, Users } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import BookCTA from "@/components/BookCTA";
-import { trainingFormats, trainingPrograms } from "@/data/consulting";
+import { trainingFormats, trainingPrograms } from "@/data/content";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/training" },
@@ -16,7 +16,7 @@ export default function TrainingPage() {
     <>
       <PageHeader
         eyebrow="Training"
-        title="Hands-on GenAI training, taught by a practitioner."
+        title="Hands-on training to go with your launch."
         description="Programs built from shipping AI to tens of thousands of engineers. Every session is practical, customised to your stack, and ends with something your team has actually built."
       />
 

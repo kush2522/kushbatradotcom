@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import type { CaseStudy } from "@/data/consulting";
+import type { CaseStudy } from "@/data/content";
 
 export default function CaseStudyCard({ cs }: { cs: CaseStudy }) {
   return (
